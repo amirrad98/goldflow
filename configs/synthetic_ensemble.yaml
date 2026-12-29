@@ -1,0 +1,13 @@
+# Synthetic sensitivity experiment. Same particle and flow settings as normal in the demo.
+project: {name: synthetic_ensemble, mode: synthetic, random_seed: 42}
+hydrology: {scenarios: [normal], discharge_m3_s: {normal: 3}}
+particles:
+  count: 2000
+  density_kg_m3: 19320
+  diameters_mm: [0.05, 0.1, 0.5, 1, 3]
+  shape_factor: 0.8
+  representative_mass_kg: 0.001
+  release_window_s: 20
+simulation: {duration_seconds: 900, timestep_seconds: 1, frames: 120}
+analysis: {uncertainty: true, samples: 12, relative_spread: 0.2}
+visualization: {enabled: false}

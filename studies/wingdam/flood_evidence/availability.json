@@ -1,0 +1,28 @@
+[
+  {
+    "query": "https://api.weather.gc.ca/collections/hydrometric-stations/items?bbox=-122.01,53.01,-121.90,53.09&limit=100&f=json",
+    "response_utc": "2026-12-28T11:22:36.929639Z",
+    "matched": 1,
+    "station_numbers": [
+      "08KE004"
+    ]
+  },
+  {
+    "query": "https://api.weather.gc.ca/collections/hydrometric-annual-peaks/items?STATION_NUMBER=08KE004&limit=100&f=json",
+    "response_utc": "2026-12-28T11:22:37.191182Z",
+    "matched": 0,
+    "station_numbers": []
+  },
+  {
+    "query": "https://api.weather.gc.ca/collections/hydrometric-annual-statistics/items?STATION_NUMBER=08KE004&limit=100&f=json",
+    "response_utc": "2026-12-28T11:22:37.505356Z",
+    "matched": 0,
+    "station_numbers": []
+  },
+  {
+    "query": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=08KE004&limit=100&f=json",
+    "response_utc": "2026-12-28T11:22:37.777751Z",
+    "matched": 0,
+    "station_numbers": []
+  }
+]

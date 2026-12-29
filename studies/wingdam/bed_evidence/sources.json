@@ -1,0 +1,14 @@
+{
+  "fish_wfs.json": {
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.10,53.00,-121.80,53.11,EPSG%3A4326",
+    "sha256": "da339079fe4741232f81f3435ac090c5f16670f851dbe6baa4ce7ea994403588"
+  },
+  "fish_meta.json": {
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=e616864b-8991-42d1-a2f9-4d4402c32be8",
+    "sha256": "8a97ead7ba493ad6678f79da346bfcfcdf03e5736182e4fc95a8551c0448098b"
+  },
+  "fwa_upstream.json": {
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP&srsName=EPSG:26910&bbox=569500,5878800,580500,5882000,EPSG:26910&outputFormat=application/json&maxFeatures=3000",
+    "sha256": "192568cf4a89f1478692b5a42fc1223c59be6e2baa27a87ca2296f0b33e5e33f"
+  }
+}

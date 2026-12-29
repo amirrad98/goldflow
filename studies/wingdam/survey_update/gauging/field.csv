@@ -1,0 +1,11 @@
+date,site,watercourse,position,q_m3_s,pH,temperature_c,conductivity_uS_cm
+1987-06-16,1,Everton Creek,single,0.01,8.1,8.0,129
+1987-06-16,2,Lightning Creek,left,,7.7,9.5,77
+1987-06-16,2,Lightning Creek,center,3.95,7.8,9.5,77
+1987-06-16,2,Lightning Creek,right,,,,
+1987-06-16,3,Lightning Creek,left,,7.0,11.0,89
+1987-06-16,3,Lightning Creek,center,4.70,7.8,11.0,88
+1987-06-16,3,Lightning Creek,right,,7.0,11.0,89
+1987-06-16,4,Lightning Creek,left,,7.9,13.0,94
+1987-06-16,4,Lightning Creek,center,,7.8,13.0,94
+1987-06-16,4,Lightning Creek,right,,7.8,13.0,94

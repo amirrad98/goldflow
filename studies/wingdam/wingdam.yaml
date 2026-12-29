@@ -1,0 +1,53 @@
+# Actual terrain and archival observations with hypothetical parcel release.
+project: {name: wingdam_lightning, mode: real, random_seed: 42026}
+study_area:
+  name: Lightning Creek near Wingdam, British Columbia
+  target_crs: EPSG:3157
+data:
+  elevation:
+    provider: local
+    local_file: derived/elevation.tif
+    licence: "LidarBC OP24BMRS001, 2024-06-08, Open Government Licence – British Columbia"
+    resolution_m: 1
+  network:
+    enabled: true
+    local_file: derived/network.csv
+    licence: "Estimated geometry from GeoBC LiDAR and Freshwater Atlas, OGL-BC"
+  geology:
+    enabled: true
+    local_file: derived/geology.json
+    licence: "BC Geological Survey Bedrock Geology, OGL-BC"
+  boreholes:
+    enabled: true
+    local_file: derived/logs.csv
+    licence: "Interpreted log codes from ARIS 35071, 36142 and 32764. Source reports access only."
+  geophysics:
+    enabled: true
+    local_file: derived/magnetic_profile.csv
+    kind: "Digitized 2011 normalized ground magnetics"
+    units: nT
+    licence: "Approximation from ARIS 32493 p.17 and GPS pp.26-27. Source report access only."
+hydrology:
+  model: reach_based
+  scenarios: [p10, p50, p90, record_max]
+  discharge_source: configured
+  # Pooled daily data, 337 days with partial seasonal coverage and 35 estimates.
+  discharge_m3_s: {p10: 0.51, p50: 3.37, p90: 13.68, record_max: 49.3}
+particles:
+  count: 5000
+  density_kg_m3: 19320
+  diameters_mm: [0.05, 0.1, 0.5, 1, 3]
+  shape_factor: 0.8
+  representative_mass_kg: 0.0002
+  source_reaches: [0]
+  release_window_s: 300
+simulation:
+  duration_seconds: 3600
+  timestep_seconds: 2
+  deposition: true
+  remobilization: true
+  frames: 241
+analysis:
+  accumulation_map: true
+  uncertainty: false
+visualization: {enabled: true, animate_particles: true}

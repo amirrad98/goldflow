@@ -1,0 +1,7 @@
+sample_id,aris,sheet,excel_row,visible_gold_in_pan_raw,contamination,total_colours,fine_n,medium_n,coarse_n
+48298,40787,survey_0,54,Yes_,Possible,,,,
+59503,40787,survey_0,99,Yes_,Possible,8,4,2,2
+59504,40787,survey_0,100,Yes_,Possible,7,5,2,
+59505,40787,survey_0,101,Yes_,Possible,15,5,5,5
+59506,40787,survey_0,102,Yes_,Possible,3,2,1,
+59507,40787,survey_0,103,Yes_,Possible,5,4,1,

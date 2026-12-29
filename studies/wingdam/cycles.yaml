@@ -1,0 +1,19 @@
+# Forced by the Wingdam gauge. Blocks 2 and 3 repeat the same hydrograph as a stress test.
+base_config: wingdam.yaml
+daily_file: derived/daily.csv
+station: 08KE004
+start_date: 1939-04-27
+end_date: 1939-05-31
+anchor_date: 1939-04-28
+blocks: 3
+refresh_between_blocks: true
+release_window_s: 172800
+host_profile: bed_profiles.csv
+# Open, close-packed gravel experiment. The local connected fraction is unknown.
+open_fraction: 1
+layers: 1
+scour_span_m: 150
+# No verified active channel slots in the study footprint. Never infer them from holes.
+pockets: []
+# Explicitly require imported flow fields at every discharge. No fallback on missing files.
+hydraulic_file: hydro2d/fields.csv

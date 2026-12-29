@@ -1,0 +1,4 @@
+site,date,time,lat_raw,lon_raw,appendix_pdf_page,width_method,channel_width_m,wet_width_m,avg_max_riffle_cm,avg_max_pool_cm,gradient_pct,pool_pct,riffle_pct,run_pct,cover_pct,boulder_of_cover_pct,fines_below2_pct,gravel_2_64_pct,large_64_256_pct,bedrock_pct,d90_cm_raw,compaction,temperature_c,species
+1,1995-09-08,11:24,53 01 072,122 05 064,2,GE,15,7.5,20,100,2.5,10,50,40,20,5,50,40,10,,40,L,12.5,CH RB
+5,1995-09-08,12:34,53 03 291,121 57 179,19,GE,15,9,30,80,3,10,60,30,15,35,30,20,50,,90,M,11.5,BT CH RB
+23,1995-09-26,10:17,53 00 86,121 37 50,91,GE,10,3.5,25,40,3,40,30,30,30,10,10,20,70,,60,H,4.5,BT

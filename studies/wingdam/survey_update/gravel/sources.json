@@ -1,0 +1,270 @@
+{
+  "retrieved_utc": "2026-12-28",
+  "sources": [
+    {
+      "file": "eco7460_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r7460/FishHabitatInventoryofSwiftRvrWatershed1995-CA964_1153506896825_373a51358c6047808e2bebf423781f28.pdf",
+      "use": "1995 field cards, PDF 2–3, 19–21, 91–92. Transcribed numerical observations only.",
+      "bytes": 68204932,
+      "sha256": "d3ac5da3da38724a386185a5edd8d53deb509d2b68785bdcca85eb2e9cf0391e"
+    },
+    {
+      "file": "eco7460_1.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r7460/FishHabitatInventoryofSwiftRvrWatershed1995-CA964_1153506872578_373a51358c6047808e2bebf423781f28.pdf",
+      "use": "1995 field methods, site map, width, slope, species records. PDF 8–9, 13–14 and 19.",
+      "bytes": 10612373,
+      "sha256": "3dd23ed9577ff632aa6385551afadbb1016dc98de8a87fc73ca3c74582ecb678"
+    },
+    {
+      "file": "field_guide.pdf",
+      "url": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/104390.pdf",
+      "use": "DFO field codes, depth and bed material methods, PDF 15, 20, 22 and 33.",
+      "bytes": 1523618,
+      "sha256": "298a1237c68ce9415e680c84d282218ab00b3135d0c341a0c22eed146bf80791"
+    },
+    {
+      "file": "fiss_points.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP&srsName=EPSG:26910&CQL_FILTER=SOURCE_REF%20ILIKE%20%27%25SWIFT%20RIVER%20STREAM%20INVENTORY%20RECONNAISSANCE%201995%25%27&outputFormat=application/json&maxFeatures=1000",
+      "use": "1995 inventory matching species sets.",
+      "bytes": 88138,
+      "sha256": "aece6990b83c2c04b1cb5a5819fdf9d3aea279bbd7173a321cdee2fa40273ced",
+      "count": 89,
+      "service_timestamp": "2026-12-28T23:35:46.033Z",
+      "feature_sha256": "6c781107132614955250cdfdc33ed07a180de34158086a0c75136da2e8d842fa"
+    },
+    {
+      "file": "fiss_lc.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP&srsName=EPSG:26910&CQL_FILTER=WBODY_ID%3D11215&outputFormat=application/json&maxFeatures=1000",
+      "use": "All FISS fish observation rows for WBODY_ID 11215.",
+      "bytes": 24124,
+      "sha256": "3e7d1f8a18866d9d6b5c897b80783eefec4047da708157e2d84a9d203d07ca04",
+      "count": 23,
+      "service_timestamp": "2026-12-28T23:37:46.676Z",
+      "feature_sha256": "90f97040d4c5219917b4e6ecd480fc6a0346939634b3a7cc0cee856a029b7e10"
+    },
+    {
+      "file": "samples_lc.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP&srsName=EPSG:26910&CQL_FILTER=WBODY_ID%3D11215&outputFormat=application/json&maxFeatures=1000",
+      "use": "All FISS stream site rows for WBODY_ID 11215.",
+      "bytes": 22007,
+      "sha256": "89ef463efe45d129e4b5d4e8d757e1be3935318f81590e1b16c95e0d5ced1f13",
+      "count": 8,
+      "service_timestamp": "2026-12-28T23:37:48.502Z",
+      "feature_sha256": "ee85472717b43a92aa52377099259b4c8314a59916ceea6b93b42845c1eabf43"
+    },
+    {
+      "file": "acat_titles.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.ACAT_REPORT_POINT_PUB_SVW&srsName=EPSG:26910&CQL_FILTER=TITLE%20ILIKE%20%27%25Swift%20River%25%27%20OR%20TITLE%20ILIKE%20%27%25Lightning%20Creek%25%27%20OR%20TITLE%20ILIKE%20%27%25Cottonwood%20River%25%27&outputFormat=application/json&maxFeatures=1000",
+      "use": "EcoCat search by title, including Swift and Cottonwood.",
+      "bytes": 48981,
+      "sha256": "11faa6a40b0e4ea2399bf0b40cd184b3f5ec71f5a5f82b2504ed6addbb41dc2d",
+      "count": 29,
+      "service_timestamp": "2026-12-28T23:32:54.091Z",
+      "feature_sha256": "ccf8204e58977072c969b2c946c76a68e07a375bdec9e96e745f4e0be069b5fc"
+    },
+    {
+      "file": "acat_long.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.ACAT_REPORT_POINT_PUB_SVW&srsName=EPSG:26910&CQL_FILTER=TITLE%20ILIKE%20%27%25Lightning%25%27%20OR%20SHORT_DESCRIPTION%20ILIKE%20%27%25Lightning%20Creek%25%27%20OR%20LONG_DESCRIPTION%20ILIKE%20%27%25Lightning%20Creek%25%27%20OR%20REPORT_ID%3D51982%20OR%20TITLE%20ILIKE%20%27%25Lightening%20Creek%25%27&outputFormat=application/json&maxFeatures=1000",
+      "use": "EcoCat search by alternate spelling, title, text and report ID.",
+      "bytes": 27448,
+      "sha256": "6ae2eafc0698d4af415bfc87aacf10116443ccc9bc7418a7a988772491a296de",
+      "count": 23,
+      "service_timestamp": "2026-12-28T23:37:45.480Z",
+      "feature_sha256": "418e1bf51ea487c9e8883d15c56a718162ca1b2c182ab15121abe83f0e8926be"
+    },
+    {
+      "file": "acat_wsc.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.ACAT_REPORT_POINT_PUB_SVW&srsName=EPSG:26910&CQL_FILTER=WATERSHED_CODE%20LIKE%20%27100-481100-389%25%27%20OR%20TITLE%20ILIKE%20%27%25Swift%20River%25%27&outputFormat=application/json&maxFeatures=1000",
+      "use": "EcoCat search by watershed code or Swift River title.",
+      "bytes": 28848,
+      "sha256": "ef928bde09ef9465eadb4babdc4f3ff423d0e057428528000b9b2b752aafd6e4",
+      "count": 17,
+      "service_timestamp": "2026-12-28T23:37:49.104Z",
+      "feature_sha256": "2220f8ea44b939b4b9944ab28edf77edb5c6b43faf3a0b699a18f8ec89e5b7c9"
+    },
+    {
+      "file": "rgs_wfs.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_MINERAL_TENURE.GEOL_REG_GEOCHMCL_SURV_PNT_SP&srsName=EPSG:26910&bbox=566500,5875000,573000,5882000,EPSG:26910&outputFormat=application/json&maxFeatures=500",
+      "use": "Local regional geochemistry sample screen.",
+      "bytes": 18504,
+      "sha256": "03bb43e253c0fb3e653c5a84e890cf758a4577c5c238a167a91c5496a4c68c27",
+      "count": 5,
+      "service_timestamp": "2026-12-28T23:30:22.741Z",
+      "feature_sha256": "2c541cb67188426cd547ad5ef88897d2042cc6fb959c02dd4d97befa735aa97f"
+    },
+    {
+      "file": "cabin_study.csv",
+      "url": "https://cabin-rcba.ec.gc.ca/Cabin/opendata/cabin_study_data_mda08_1987-present.csv",
+      "use": "ECCC CABIN Pacific visits, coordinate screen.",
+      "bytes": 4681114,
+      "sha256": "686c8970ddc56b94c698f3367fd520e112de5c2d167b5f2786714286261c6bbe"
+    },
+    {
+      "file": "aris40923Z.zip",
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/40923Z.zip/",
+      "use": "2022 stream sample coordinate screen.",
+      "bytes": 333698,
+      "sha256": "85075d8691a39ee4974dd4496bb1d069dcfc8b8d2764ade6e37a1d6d3820c9f5"
+    },
+    {
+      "file": "aris_region.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_MINERAL_TENURE.ARIS_MINERAL_REPORTS&srsName=EPSG:26910&bbox=556000,5868000,583000,5888500,EPSG:26910&outputFormat=application/json&maxFeatures=1000",
+      "use": "Regional ARIS title and work type search.",
+      "bytes": 330037,
+      "sha256": "0ed3b2bf46776275c820bf0c277f461ea37bcf3285a83543394742e4421e507a",
+      "count": 187,
+      "service_timestamp": "2026-12-28T23:31:43.736Z",
+      "feature_sha256": "bf06b0c707c47850f6ef63578c702efad7bab3532b4694f8eb306f38365d87cb"
+    },
+    {
+      "file": "aris06295.pdf",
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/06295.pdf/",
+      "use": "1977 pebble count on Wingdam Creek and gullies. Excluded.",
+      "bytes": 2223417,
+      "sha256": "8ee406decc75db9ee7f516467bc37ff05e719cd7e333f6a625b27817f64a4e9c"
+    },
+    {
+      "file": "eco52541_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r52541/CottonwoodRBk_1497912806375_7912403212.pdf",
+      "use": "Cottonwood fisheries synthesis, regional context.",
+      "bytes": 1497548,
+      "sha256": "87c77b59b53018ec473fec530668269c79786c80f935e13bbaa48dbe8dc8efac"
+    },
+    {
+      "file": "eco52542_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r52542/CottonwoodRRisk_1497913885515_7912403212.pdf",
+      "use": "Cottonwood risk analysis, regional context.",
+      "bytes": 1795278,
+      "sha256": "4a1fb6c76e031a1da7f36f2eaf0de36c84efde4e0e93a56fd42aecc3bcc40c34"
+    },
+    {
+      "file": "eco57915_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r57915/12_ReportEC57915_1579401290010_9401010893.pdf",
+      "use": "1301 Road crossing, different area.",
+      "bytes": 16658298,
+      "sha256": "eff3b8522f0e319141d1a9cf84b917ac24694127b74b1a54c81c34a4c636d368"
+    },
+    {
+      "file": "eco8563_1.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r8563/cottonwood_SedimentSource_1267041980076_5a03661d551e62cc06d94be93f27da512d7aec9a3bc6e5f9d8940d858b898a48.pdf",
+      "use": "Regional sediment source inventory.",
+      "bytes": 4506263,
+      "sha256": "78b99509f742464a5f42fd95db1bbae1d78cc09849b1f336ea87682e5ab963e7"
+    },
+    {
+      "file": "eco51945_0.xlsx",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r51945/WL14_149839_1484982330262_4978848676.xlsx",
+      "use": "Forestry site coordinate screen.",
+      "bytes": 4007219,
+      "sha256": "a42b97b121584d43563e13c788a1c88a1a9265df5b7797ba6d38387e71ee0d16"
+    },
+    {
+      "file": "eco62261_0.xlsm",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r62261/WL21_624771_1694282343908_DA8CBE740E.xlsm",
+      "use": "Tributary site coordinate screen.",
+      "bytes": 3453073,
+      "sha256": "a0975ef83a37879d58e5b9c2bda3c224c09513ed0666985c497813efa0930a3b"
+    },
+    {
+      "file": "eco64663_0.xlsm",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r64663/WL24_853636_1779207974326_7C1B028CB8.xlsm",
+      "use": "2024 COFI stream site coordinate screen.",
+      "bytes": 3763647,
+      "sha256": "a0de522dbe4da850a6717efedbd9cc57ca8fe5874e00d88444b392a71617c715"
+    },
+    {
+      "file": "eco64679_0.xlsm",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r64679/WL25_916976_1779214697581_13349AC9DA.xlsm",
+      "use": "2025 COFI stream site coordinate screen.",
+      "bytes": 3814734,
+      "sha256": "8106551d59bd7bc99c41b7ccd15a6a4f6f5c7cd6e6c86819e9794c744b2fc9bc"
+    },
+    {
+      "file": "eco53654_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r53654/Scan_18-EC-53654_1519417358547_9416822803.pdf",
+      "use": "Barkerville Hwy tributary crossing report.",
+      "bytes": 4550391,
+      "sha256": "a2c05ba30594900ab9226ce9ac4d0e04eb6961143ec451288b0e5a2ac360dfd9"
+    },
+    {
+      "file": "dra.json",
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP&srsName=EPSG:26910&bbox=568700,5876850,570390,5879350,EPSG:26910&outputFormat=application/json&maxFeatures=1000",
+      "use": "Bridge crossing locational check.",
+      "bytes": 100342,
+      "sha256": "39fd10844a4b3319892e9fe0915a4cc673d0a256786fe011a1b90aa5784f08db",
+      "count": 77,
+      "service_timestamp": "2026-12-28T23:35:46.324Z",
+      "feature_sha256": "2a26ca16122c3c66108a76b88ff0b57794d05029710e8eb5919fd6817f4dbd8e"
+    },
+    {
+      "file": "dfo40601468.pdf",
+      "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/40601468.pdf",
+      "use": "1989 DFO stream summary, PDF 44–45. Mining, siltation and fish habitat context.",
+      "bytes": 8427023,
+      "sha256": "70595ace7b58e59437de5b4a281b82c28042f5d971c176a18e1e64e08a944a82"
+    },
+    {
+      "file": "eco62277_0.xlsm",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r62277/WL21_646927_1694361087857_CA5C4BCDB4.xlsm",
+      "use": "2021 forestry tributary site coordinate screen.",
+      "bytes": 3819951,
+      "sha256": "16c72193387ddc688416eab9c7ad100f3cd28bdab0e22b148e340b56f16967d6"
+    },
+    {
+      "file": "eco52364_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r52364/27_Appendicies_1491939257219_1938570822.pdf",
+      "use": "1998 habitat overview Appendix C6, PDF 29. Broad reach classification only.",
+      "bytes": 1423849,
+      "sha256": "4607cbc439db19f48b251c87579f9b76a7bfd24bf0e7b383d9a600d54fe9732c"
+    },
+    {
+      "file": "eco52364_1.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r52364/27_Report_1491939233553_1938570822.pdf",
+      "use": "1998 habitat overview, PDF 53 and 57. Secondary interpretation of 1995 field cards.",
+      "bytes": 34166844,
+      "sha256": "b5ba61bb3506a041d35a4ee44bb29ae2699683f42c4cbae08e9b30c46982b66f"
+    },
+    {
+      "file": "eco43864_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r43864/Report_1485675445231_5670874606.pdf",
+      "use": "Site assessment report, PDF 47. No field completion of identified Lightning Creek sites.",
+      "bytes": 26626141,
+      "sha256": "42cc14e59e92fdaa31706a5ceaa325dd8e9633c49fd2eeaf8499b6d06e9c51b5"
+    },
+    {
+      "file": "eco52426_1.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r52426/cottonwoodwatershedlevelrapp_1514411560067_4403660238.pdf",
+      "use": "Watershed riparian assessment, PDF 31–32. Site numbers 18–21 identify separate study units.",
+      "bytes": 569480,
+      "sha256": "663967a9fc2d0aeec4cf095fa626ea9c875912298a72a2135f0d1cd0c6293a89"
+    },
+    {
+      "file": "eco13216_1.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r13216/StreamCrossingAssessmentintheSwiftRiverWatershedE_1206987614349_8e248a68ce6ba97da9d8b7e46279aec9fe2eb53b173.pdf",
+      "use": "Swift River stream crossing report. No identified in-zone measurements.",
+      "bytes": 6416450,
+      "sha256": "a9ca76ee077670bb3e91e3dd087fe8ea8322c335760ea7574cd47b30bb434091"
+    },
+    {
+      "file": "eco8563_0.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r8563/cottonwood_iwap_1996_1166637942452_20255924966e4e048e459824d24cdf21.pdf",
+      "use": "1996 watershed assessment. General context only.",
+      "bytes": 6355364,
+      "sha256": "a3b878ed6e65b0e62b75502c7b38951989964f671ee91ca30f7d9980a4d2b255"
+    },
+    {
+      "file": "eco8563_2.pdf",
+      "url": "https://a100.gov.bc.ca/pub/acat/documents/r8563/Cottonwood_Level1WSAssessment_1267052765043_69ab82cdc0343fb75856065c614e368e33b7c00508c6fef1ce94f9eb9bfc77d0.pdf",
+      "use": "1999 watershed assessment, PDF 39–40 and 57. Historical placer impacts.",
+      "bytes": 8720855,
+      "sha256": "e07fb75e7c8c6d76e3f3a008a2d5b5f02617e1a84c5884ff5d58b4303fd9112e"
+    },
+    {
+      "file": "rgsmeta.xlsx",
+      "url": "https://catalogue.data.gov.bc.ca/dataset/49a73c36-4a25-4be5-b6d1-abd020fb031a/resource/cda9ab00-dc20-4b7d-95ea-5e4f54abf369/download/rgs2020_metadata.xlsx",
+      "use": "BC RGS2020 metadata. litho rows 18–21, 32–33 and 38 document NAD83, width, variable depth units and sand/fines/organic codes.",
+      "bytes": 3732878,
+      "sha256": "ffcfe772127e48930148eebfb355072b88559391271e73ea003c28fa7f850049"
+    }
+  ]
+}

@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lightning Creek | Flood persistence · GoldFlow</title>
+    <style>
+      :root {
+        --ink: #132f34;
+        --muted: #4f696a;
+        --line: #d6dfd9;
+        --paper: #f6f7f2;
+        --teal: #096960;
+        --lite: #e6f1ed;
+        --tangerine: #bd511c;
+        --sand: #daa246;
+        --soft: #eef1ec;
+        --blue: #155b82;
+        --shade: 0 2px 4px #14323407;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          14px/1.46 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        accent-color: var(--teal);
+      }
+      button,
+      select {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        background: #f2f6f2;
+        border-color: #91b4a8;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid #e49130;
+        outline-offset: 2px;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+      }
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      figure {
+        margin: 0;
+      }
+      p {
+        color: var(--muted);
+      }
+      h1 {
+        font:
+          550 clamp(28px, 3vw, 42px) / 1.16 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.26;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 15px;
+        line-height: 1.32;
+      }
+      small,
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cap {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .wrap {
+        width: min(1360px, 95%);
+        margin: auto;
+      }
+      .top {
+        color: #fff;
+        background: #112f32;
+      }
+      .top .wrap,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .top .wrap {
+        min-height: 52px;
+      }
+      .identity,
+      .inline,
+      .legend,
+      .actions,
+      nav,
+      .seg {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .identity {
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: 1.7px;
+      }
+      .identity span {
+        margin-left: 9px;
+        padding-left: 18px;
+        border-left: 1px solid #ffffff45;
+        font-weight: 450;
+        color: #c6d9d4;
+        font-size: 13px;
+        letter-spacing: 0.1px;
+      }
+      .top button {
+        background: transparent;
+        color: #f8fffb;
+        border-color: #577174;
+        font-size: 12px;
+      }
+      .top button:hover {
+        background: #305459;
+      }
+      .heading {
+        padding: 20px 0 17px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .heading p {
+        font-size: 14px;
+        max-width: 640px;
+        margin-top: 5px;
+      }
+      nav {
+        background: #e4ebe5;
+        padding: 4px;
+        border-radius: 10px;
+        gap: 3px;
+      }
+      nav button,
+      .seg button {
+        border: none;
+        background: transparent;
+        font-size: 13px;
+        white-space: nowrap;
+        color: var(--muted);
+        font-weight: 650;
+      }
+      nav button {
+        padding: 10px 16px;
+      }
+      nav button[aria-pressed="true"] {
+        background: white;
+        color: var(--ink);
+        box-shadow: 0 1px 4px #3145371f;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(375px, 0.9fr) minmax(510px, 1.13fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+      .card {
+        border: 1px solid var(--line);
+        box-shadow: var(--shade);
+        background: white;
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .mapcard {
+        display: flex;
+        flex-direction: column;
+      }
+      .maphead {
+        padding: 12px 15px;
+        flex-wrap: wrap;
+      }
+      .maphead select {
+        font-size: 13px;
+        max-width: 100%;
+      }
+      .mapbox {
+        position: relative;
+        flex: 1;
+        min-height: 533px;
+        isolation: isolate;
+        background: #c2ceba;
+        overflow: hidden;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      #map:active {
+        cursor: grabbing;
+      }
+      .zoom {
+        position: absolute;
+        right: 13px;
+        top: 42%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+      .zoom button,
+      .sitecheck {
+        box-shadow: 0 1px 3px #17393133;
+        background: #ffffffed;
+        border: 1px solid #fff9;
+      }
+      .zoom button {
+        padding: 4px 0;
+        width: 34px;
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .sitecheck {
+        position: absolute;
+        left: 47%;
+        transform: translateX(-50%);
+        bottom: 12px;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 6px 9px 5px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #hover {
+        position: absolute;
+        pointer-events: none;
+        background: #112d31ee;
+        color: white;
+        font-size: 12px;
+        max-width: 235px;
+        border-radius: 7px;
+        padding: 9px 12px;
+        box-shadow: 0 3px 14px #0d282844;
+      }
+      .maptail {
+        padding: 12px 16px 13px;
+      }
+      .maptail .legend {
+        font-size: 12px;
+        flex-wrap: wrap;
+        gap: 6px 11px;
+        margin-bottom: 5px;
+      }
+      .swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+        vertical-align: -1px;
+        margin-right: 5px;
+      }
+      .ramp {
+        height: 11px;
+        display: inline-block;
+        border-radius: 3px;
+        width: 32%;
+      }
+      .actions {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .seg {
+        background: var(--soft);
+        padding: 3px;
+        gap: 1px;
+        border-radius: 8px;
+      }
+      .seg button {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .seg button[aria-pressed="true"],
+      .actions button[aria-pressed="true"] {
+        color: white;
+        background: var(--teal);
+        box-shadow: var(--shade);
+      }
+      .actions button {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .block {
+        padding: 17px 20px;
+      }
+      .block.fill {
+        flex: 1;
+      }
+      .time .row {
+        flex-wrap: wrap;
+      }
+      .time .seg {
+        margin-left: auto;
+      }
+      .time input {
+        width: 100%;
+        height: 15px;
+        margin: 0;
+        display: block;
+      }
+      .time .inline {
+        min-height: 32px;
+      }
+      .time .inline button {
+        padding: 6px 10px;
+        white-space: nowrap;
+        font-size: 12px;
+      }
+      .time input:active {
+        cursor: grabbing;
+      }
+      #hydro {
+        display: block;
+        width: 100%;
+        aspect-ratio: 650 / 102;
+        margin: 9px 0 2px;
+        cursor: pointer;
+        touch-action: pan-y;
+      }
+      #hydro text,
+      #section text {
+        font-family: inherit;
+        fill: var(--muted);
+        font-size: 12px;
+      }
+      #date {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      #flowQ {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      #phase {
+        margin-top: 6px;
+        font-size: 12px;
+      }
+      #time .timefoot {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .timefoot > span {
+        min-width: 73px;
+        text-align: right;
+        font-size: 12px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1fr;
+        gap: 12px;
+        margin: 15px 0;
+      }
+      .metric {
+        border-left: 1px solid var(--line);
+        padding-left: 15px;
+      }
+      .metric:first-child {
+        padding-left: 0;
+        border: none;
+      }
+      .metric b {
+        letter-spacing: -0.05em;
+        display: block;
+        font-size: clamp(22px, 2.3vw, 33px);
+        font-weight: 660;
+        line-height: 1.2;
+        margin: 3px 0;
+      }
+      .metric:first-child b {
+        color: var(--teal);
+      }
+      .metric span {
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--muted);
+      }
+      .metric small {
+        display: block;
+        margin-top: 4px;
+      }
+      .strip {
+        background: #edf5f1;
+        color: #2b5652;
+        border-radius: 7px;
+        padding: 9px 12px;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .divider {
+        height: 1px;
+        background: var(--line);
+        margin: 16px 0;
+      }
+      .padtop {
+        margin-top: 14px;
+      }
+      .key {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      #bars {
+        display: grid;
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+        gap: 2px;
+        height: 118px;
+        margin-top: 13px;
+        align-items: stretch;
+      }
+      #bars button {
+        padding: 0 1px;
+        border: none;
+        display: flex;
+        background: transparent;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 550;
+        color: var(--muted);
+        border-radius: 4px;
+        gap: 0;
+        position: relative;
+      }
+      #bars button:hover,
+      #bars button[aria-pressed="true"] {
+        background: #e7eeea;
+        color: var(--ink);
+        font-weight: bold;
+      }
+      #bars i {
+        display: block;
+        width: 78%;
+        border-radius: 1px;
+      }
+      .barsLabel {
+        padding: 4px 0 0;
+      }
+      #bars .hold {
+        background: #21857b;
+      }
+      #bars .arrive {
+        background: #e1ad52;
+      }
+      #bars button[aria-pressed="true"] .hold {
+        background: #064641;
+      }
+      #bars button[aria-pressed="true"] .barsLabel {
+        border-bottom: 2px solid #064641;
+      }
+      .zoneInfo {
+        padding: 12px 0 0;
+        margin-top: 15px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .zoneInfo p {
+        margin-top: 6px;
+      }
+      .zoneInfo .inline button {
+        padding: 3px 9px;
+      }
+      .zoneID {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .highlight {
+        color: var(--tangerine);
+      }
+      .bold {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      #section {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 8px 0 6px;
+      }
+      aside p,
+      .note {
+        font-size: 13px;
+      }
+      aside p + p {
+        margin-top: 9px;
+      }
+      #variant {
+        max-width: 100%;
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+        margin-top: 12px;
+      }
+      .compare {
+        margin-top: 15px;
+      }
+      .compare button {
+        display: grid;
+        grid-template-columns: 153px 1fr 56px;
+        gap: 9px;
+        align-items: center;
+        border: none;
+        background: white;
+        font-size: 12px;
+        text-align: left;
+        width: 100%;
+        padding: 5px 6px;
+      }
+      .compare button:hover,
+      .compare button[aria-pressed="true"] {
+        background: var(--lite);
+      }
+      .compare i {
+        height: 10px;
+        border-radius: 2px;
+        display: block;
+        background: #6ba69b;
+      }
+      .compare button[aria-pressed="true"] i {
+        background: #004f4b;
+      }
+      .compare b {
+        text-align: right;
+      }
+      .tableWrap {
+        overflow: auto;
+        margin-top: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 12px;
+        color: var(--muted);
+        width: 100%;
+        text-align: right;
+      }
+      th {
+        color: var(--ink);
+        font-weight: 650;
+        background: var(--soft);
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 6px 7px;
+      }
+      td {
+        border-bottom: 1px solid #e5e9e4;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        padding: 3px 7px;
+        color: var(--teal);
+        font-size: 12px;
+      }
+      tr.active td {
+        background: var(--lite);
+      }
+      #beta {
+        width: 100%;
+      }
+      .rockstat {
+        color: var(--teal);
+        font-size: 25px;
+        font-weight: bold;
+        letter-spacing: -0.5px;
+      }
+      footer {
+        margin: 15px auto 24px;
+        color: #4c6364;
+        font-size: 12px;
+      }
+      footer .row {
+        flex-wrap: wrap;
+        margin: 8px 0;
+      }
+      dialog {
+        border: none;
+        padding: 0;
+        width: min(725px, 94vw);
+        max-height: 86vh;
+        border-radius: 12px;
+        color: var(--ink);
+        box-shadow: 0 8px 120px #001c2654;
+      }
+      dialog::backdrop {
+        background: #10272a91;
+      }
+      dialog header {
+        background: white;
+        position: sticky;
+        top: 0;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .notesbody {
+        padding: 10px 24px 24px;
+      }
+      .notesbody h3 {
+        margin: 14px 0 5px;
+      }
+      .notesbody p {
+        font-size: 14px;
+        margin: 4px 0 12px;
+      }
+      .notesbody li {
+        margin: 8px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 1450px) {
+        .mapbox {
+          min-height: 595px;
+        }
+        .block {
+          padding: 20px 24px;
+        }
+        #bars {
+          height: 138px;
+        }
+      }
+      @media (max-width: 1130px) {
+        .wrap {
+          width: 96.5%;
+        }
+        .heading {
+          align-items: center;
+        }
+        .heading p {
+          max-width: 500px;
+        }
+        .layout {
+          gap: 12px;
+        }
+        .block {
+          padding: 14px;
+        }
+        .metric {
+          padding-left: 10px;
+        }
+        .metrics {
+          gap: 6px;
+        }
+        .metric span {
+          font-size: 12px;
+        }
+        .maphead {
+          padding: 11px;
+        }
+        .maphead h3 {
+          font-size: 13px;
+        }
+        .maphead select {
+          font-size: 12px;
+          padding: 7px;
+        }
+        .grainlabel {
+          display: none;
+        }
+        nav button {
+          padding: 9px 11px;
+        }
+      }
+      @media (max-width: 945px) {
+        .wrap {
+          max-width: 780px;
+          width: 94%;
+        }
+        .heading {
+          padding: 16px 0 12px;
+        }
+        .heading p {
+          font-size: 13px;
+          max-width: none;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+        }
+        .right {
+          display: contents;
+        }
+        .mapcard {
+          order: 2;
+        }
+        #time {
+          order: 1;
+        }
+        #body {
+          order: 3;
+        }
+        .mapbox {
+          flex: none;
+          height: min(65vh, 630px);
+          min-height: 386px;
+        }
+        .time .seg {
+          margin-left: 0;
+        }
+        .grainlabel {
+          display: block;
+        }
+        .actions button {
+          padding: 5px 9px;
+        }
+        #hydro {
+          max-height: 116px;
+          margin-top: 6px;
+        }
+        .maptail {
+          padding: 10px 14px;
+        }
+        .maptail .legend {
+          margin-bottom: 4px;
+        }
+      }
+      @media (max-width: 540px) {
+        .wrap {
+          width: 94%;
+        }
+        .identity span {
+          display: none;
+        }
+        .top .wrap {
+          min-height: 46px;
+        }
+        .heading {
+          padding: 13px 0 10px;
+        }
+        .heading p {
+          font-size: 12.5px;
+        }
+        nav {
+          justify-content: space-between;
+          width: 100%;
+          gap: 0;
+        }
+        nav button {
+          flex: auto;
+          padding: 8px 4px;
+          font-size: 12px;
+        }
+        .maphead {
+          gap: 5px;
+          flex-wrap: nowrap;
+        }
+        .maphead select {
+          max-width: 62%;
+          text-overflow: ellipsis;
+        }
+        .mapbox {
+          height: 54vh;
+          min-height: 351px;
+        }
+        #time .timefoot {
+          gap: 6px;
+        }
+        #hydro {
+          aspect-ratio: 650/137;
+        }
+        #time .inline {
+          gap: 4px;
+        }
+        .time .inline button {
+          padding: 5px 8px;
+        }
+        #time .inline #play {
+          min-width: 45px;
+        }
+        .timefoot > span {
+          min-width: 65px;
+        }
+        .grainlabel {
+          display: none;
+        }
+        .actions {
+          gap: 3px;
+        }
+        .actions button {
+          font-size: 11px;
+          padding: 5px 6px;
+        }
+        #grains {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          width: 100%;
+        }
+        .seg button {
+          padding: 6px 8px;
+        }
+        .metric b {
+          font-size: 23px;
+        }
+        .metric span {
+          font-size: 11px;
+        }
+        .metric small {
+          font-size: 11px;
+        }
+        .metric {
+          padding-left: 7px;
+        }
+        .mobileblock {
+          display: block;
+        }
+        .key {
+          font-size: 11px;
+        }
+        #bars {
+          gap: 0;
+        }
+        #bars button {
+          font-size: 10px;
+          padding: 0;
+        }
+        .compare button {
+          grid-template-columns: 119px 1fr 49px;
+          gap: 5px;
+          font-size: 11px;
+        }
+        .tableWrap td,
+        .tableWrap th {
+          padding: 6px 4px;
+        }
+        .maptail .legend {
+          gap: 6px;
+        }
+        .small {
+          font-size: 11.5px;
+        }
+        .block {
+          padding: 13px;
+        }
+        .identity {
+          font-size: 13px;
+        }
+        .heading h1 {
+          font-size: 30px;
+        }
+        .top button {
+          font-size: 11px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .time .row {
+          gap: 6px;
+        }
+      }
+      .top a {
+        color: #c2f4e4;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .top a:hover {
+        text-decoration: underline;
+      }
+      .top .inline {
+        gap: 18px;
+      }
+      .top .compact {
+        display: none;
+      }
+      @media (max-width: 680px) {
+        .top .compact {
+          display: inline;
+        }
+        .top .full,
+        .top .identity span {
+          display: none;
+        }
+        .top .inline {
+          gap: 9px;
+        }
+      }
+      @media (max-width: 380px) {
+        .identity {
+          font-size: 12px;
+        }
+        .top .inline {
+          gap: 6px;
+        }
+        .top button {
+          padding: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="identity">
+          <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-width="2.4">
+              <path d="M3 12 Q9 6 16 12 T28 12 M3 19 Q9 13 16 19 T28 19" stroke="#8ed0bd" />
+              <circle cx="19" cy="5" r="3" fill="#e6b457" stroke="none" />
+              <path d="M3 26 Q9 20 16 26" stroke="white" />
+            </g>
+          </svg>
+          GOLDFLOW <span>Uncalibrated transport experiment</span>
+        </div>
+        <div class="inline">
+          <a href="Paths.html" aria-label="Open direct 2D particle paths"
+            ><span class="full">2D particle paths ↗</span
+            ><span class="compact">2D paths ↗</span></a
+          ><button id="openNotes">
+            <span class="full">Data &amp; assumptions</span><span class="compact">Assumptions</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Lightning Creek at Wingdam</h1>
+          <p>Where did simulated gold stay through three spring crests and two replays?</p>
+        </div>
+        <nav aria-label="Explore the simulations">
+          <button data-tab="stay">Persistence</button><button data-tab="water">2D flow</button
+          ><button data-tab="unc">Sensitivity</button><button data-tab="rock">Bedrock</button>
+        </nav>
+      </div>
+      <div class="layout">
+        <section class="card mapcard" aria-label="Study map">
+          <div class="row maphead">
+            <h3 id="maphead">2.88 km study reach</h3>
+            <select id="layer" aria-label="Displayed map variable"></select>
+          </div>
+          <div class="mapbox" id="mapbox">
+            <canvas
+              id="map"
+              tabindex="0"
+              aria-label="Channel on shaded LiDAR terrain. Select a zone, drag to pan, or use arrows to change zones."
+            ></canvas>
+            <div class="zoom">
+              <button id="zin" aria-label="Zoom in">+</button
+              ><button id="zout" aria-label="Zoom out">−</button
+              ><button id="home" aria-label="Fit full reach" title="Fit full reach">⌖</button>
+            </div>
+            <label class="sitecheck"
+              ><input type="checkbox" id="points" checked /><span style="color: #853762">●</span>
+              2021 sites</label
+            >
+            <div id="hover" hidden></div>
+          </div>
+          <div class="maptail">
+            <div class="legend" id="legend"></div>
+            <p class="small" id="hint"></p>
+          </div>
+        </section>
+        <div class="right">
+          <section id="time" class="card block time">
+            <div class="row">
+              <div class="inline"><span id="date"></span><span id="flowQ"></span></div>
+              <div class="seg">
+                <button data-block="0">1939 record</button><button data-block="1">Repeat 1</button
+                ><button data-block="2">Repeat 2</button>
+              </div>
+            </div>
+            <svg
+              id="hydro"
+              viewBox="0 0 650 102"
+              role="img"
+              aria-label="Daily discharges in cubic metres per second. The slider below selects any simulation day."
+            ></svg>
+            <div class="timefoot">
+              <div class="inline">
+                <button id="reset" aria-label="Restart playhead" title="First day">↺</button
+                ><button id="prev" aria-label="Previous day">‹</button
+                ><button id="play">▶ Play</button
+                ><button id="next" aria-label="Next day">›</button>
+              </div>
+              <input
+                type="range"
+                id="day"
+                min="1"
+                max="105"
+                value="105"
+                aria-label="Simulation day"
+              /><span id="dayout"></span>
+            </div>
+            <p id="phase"></p>
+          </section>
+          <section class="card block fill" id="body">
+            <div id="stay">
+              <div class="row" style="flex-wrap: wrap; margin-bottom: 12px">
+                <h3>Particle routing</h3>
+                <div class="seg">
+                  <button data-routing="anuga">Reach means</button
+                  ><button data-routing="paths">2D paths</button>
+                </div>
+              </div>
+              <div class="row" style="flex-wrap: wrap; margin-bottom: 12px">
+                <h3>Track from</h3>
+                <div class="seg">
+                  <button data-anchor="1">Day 2 · before crests</button
+                  ><button data-anchor="34">Day 35 · after crests</button>
+                </div>
+              </div>
+              <div class="row" style="flex-wrap: wrap">
+                <h3 class="grainlabel">Gold size</h3>
+                <div id="grains" class="actions" aria-label="Filter by grain size"></div>
+              </div>
+              <div class="metrics" id="summary"></div>
+              <div class="strip" id="persistenceNote"></div>
+              <p
+                id="events"
+                class="small"
+                style="margin-top: 8px; font-variant-numeric: tabular-nums"
+              ></p>
+              <div class="divider"></div>
+              <div class="row" style="flex-wrap: wrap">
+                <h3>Inventory by zone</h3>
+                <div class="key">
+                  <span class="swatch" style="background: #21857b"></span>Stayed &nbsp;
+                  <span class="swatch" style="background: #e1ad52"></span>Other at rest
+                </div>
+              </div>
+              <div id="bars"></div>
+              <div class="row small">
+                <span>Inlet</span><span>Distance downstream →</span><span>Outlet</span>
+              </div>
+              <div class="zoneInfo" id="ztext"></div>
+              <p class="small padtop" id="mechanisms"></p>
+              <div class="row padtop" style="gap: 10px">
+                <p class="small">
+                  <b>Near 0.612 km</b> a short reach temporarily stops 3 mm grains when shear is
+                  averaged. Faster cells provide a possible route through.
+                </p>
+                <button data-inspect="yes" style="flex-shrink: 0; font-size: 12px">
+                  Inspect cells ↗
+                </button>
+              </div>
+            </div>
+            <div id="water" hidden>
+              <div class="row">
+                <h2>Depth-averaged flow</h2>
+                <span class="small">ANUGA · DE1</span>
+              </div>
+              <div class="metrics" id="waterStats"></div>
+              <div class="strip" id="waterNote"></div>
+              <div id="r41" class="padtop note" hidden></div>
+              <div class="zoneInfo" id="waterZone"></div>
+              <svg
+                id="section"
+                viewBox="0 0 640 164"
+                role="img"
+                aria-label="LiDAR surface and simulated water level across the selected zone"
+              ></svg>
+              <p class="small">
+                Cross-section at the zone midpoint, looking downstream. The model uses the LiDAR
+                surface as a bed proxy. The elevation survey does not resolve underwater relief.
+              </p>
+              <p class="strip padtop" id="waterSupport"></p>
+            </div>
+            <div id="unc" hidden>
+              <div class="row" style="flex-wrap: wrap">
+                <h2>What changes the result?</h2>
+                <button id="nearToggle">Compare 2D locations</button>
+              </div>
+              <div class="row padtop" style="flex-wrap: wrap">
+                <div class="seg">
+                  <button data-end="35">After 35 days</button
+                  ><button data-end="105">After 105 days</button>
+                </div>
+                <span class="small" id="seedInfo"></span>
+              </div>
+              <div id="nearPanel" hidden>
+                <p class="note padtop">
+                  Count parcels at rest continuously from day 2 in a circle at each map point. The
+                  map shows the <b>smallest of eight model means</b>. The grain IDs and the limiting
+                  model can change between places.
+                </p>
+                <div class="row padtop" style="flex-wrap: wrap">
+                  <h3>Radius</h3>
+                  <div class="seg">
+                    <button data-radius="12.5">12.5 m</button>
+                    <button data-radius="25">25 m</button>
+                    <button data-radius="50">50 m</button>
+                  </div>
+                </div>
+                <div id="nearZone" class="zoneInfo"></div>
+                <div class="strip padtop" id="nearNote"></div>
+                <div class="row padtop">
+                  <h3>Average minimum along the centreline</h3>
+                  <span class="small">Parcels per circle</span>
+                </div>
+                <div class="compare" id="nearBars"></div>
+                <p class="small padtop">
+                  Each zone has 29 equally spaced centres. Nearby circles overlap. Never sum their
+                  counts. All cases assume accessible gravel and upstream release. The comparison
+                  shows sensitivity to the mesh, bed height and stress calculation only. It gives no
+                  lower bound on real gold.
+                </p>
+              </div>
+              <div id="scenarioPanel">
+                <select id="variant" aria-label="Sensitivity scenario"></select>
+                <p id="scenarioNote" class="padtop"></p>
+                <div id="scenarioStats" class="metrics"></div>
+                <div class="strip" id="scenarioChange"></div>
+                <div class="divider"></div>
+                <div class="row">
+                  <h3>Mean number that stayed</h3>
+                  <span class="small">5,000 released</span>
+                </div>
+                <div class="compare" id="compare"></div>
+                <p class="small padtop">
+                  Bars use a shared scale. Ranges reflect the random seeds in each case. Scenarios
+                  have no assigned probabilities.
+                </p>
+                <div class="zoneInfo" id="scenarioZone"></div>
+                <details class="padtop">
+                  <summary id="siteHeader"></summary>
+                  <p class="small padtop">
+                    Mean continuous residents in this zone across 16 seeds after omitting each 2021
+                    sediment record. Unchanged texture profiles reuse the reference counts. This
+                    test uses open gravel and the main flow grid.
+                  </p>
+                  <div id="siteTable" class="tableWrap"></div>
+                </details>
+                <details class="padtop">
+                  <summary>How much do the six estimated flows matter?</summary>
+                  <p class="small padtop">
+                    Mean continuous residents in the selected zone, over 16 releases. The two checks
+                    use the previous or following unflagged daily flow throughout each flagged
+                    interval. They preserve all three recorded crests. These are sensitivity tests,
+                    with no information about unobserved peaks.
+                  </p>
+                  <div id="gaugeTable" class="tableWrap"></div>
+                </details>
+                <p id="springLink" hidden class="padtop">
+                  <a href="Springs.png">Compare the 1938 and 1939 springs over 28 days ↗</a>
+                </p>
+              </div>
+            </div>
+            <div id="rock" hidden>
+              <h2>How much shelter would a grain need?</h2>
+              <p class="note padtop">
+                A conditional calculation for a grain already lodged in an open slot. The six sites
+                below reported no exposed bedrock. The map cannot say where slots occur.
+              </p>
+              <div class="row padtop" style="flex-wrap: wrap">
+                <h3>Grain size</h3>
+                <div id="rockSizes" class="actions"></div>
+              </div>
+              <div class="zoneInfo" id="rockZone"></div>
+              <div class="strip padtop" id="rockExplain"></div>
+              <div class="row padtop">
+                <label for="beta"><b>Shear reaching the grain</b></label
+                ><output id="betaOut" class="rockstat"></output>
+              </div>
+              <input type="range" id="beta" min="0" max="100" step=".5" value="10" />
+              <p class="note" id="rockResult"></p>
+              <details class="padtop">
+                <summary>How long could a fitted grain stay?</summary>
+                <div id="rockHistory" class="metrics"></div>
+                <p class="small">
+                  This separate test uses reach averages along the whole route. It estimates the
+                  mean chance of no pickup since day 2 for a grain already lodged at a random
+                  distance along the channel. It assumes a bare slot with constant shelter and no
+                  extra resistance to rolling. The repeat flows are identical. A value close to zero
+                  or one can round to the same number in every block.
+                </p>
+              </details>
+              <div class="divider"></div>
+              <h3>Six channel observations · 2021</h3>
+              <div id="samples" class="tableWrap"></div>
+              <p class="small padtop">
+                Five bar sites and one vegetation trap. All include possible contamination flags.
+                Field percentages describe site material. Boulders were recorded separately. These
+                were not sieve curves or bedrock fracture surveys.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <div class="row">
+          <strong id="foot"></strong
+          ><span>BC, Canada &nbsp; · &nbsp; NAD83(CSRS) / UTM 10N &nbsp; · &nbsp; EPSG:3157</span>
+        </div>
+        <p>
+          Uncalibrated transport experiment. Counts refer to the normalized model release. Actual
+          gold supply, grades, accessible fractures and burial depths are unknown. No bedrock slots
+          were assigned to this reach.
+        </p>
+        <p>
+          <a href="Persistence.pdf">Print report</a> &nbsp; · &nbsp;
+          <a href="Paths.html">2D grain paths</a> &nbsp; · &nbsp;
+          <a href="Zones.png">Compare zones</a> &nbsp; · &nbsp;
+          <a href="Nearby.png">Nearby counts</a> &nbsp; · &nbsp;
+          <a href="Burial.png">Burial history</a> &nbsp; · &nbsp;
+          <a href="Springs.png">Two springs</a> &nbsp; · &nbsp;
+          <a href="Grids.png">Mesh tests</a> &nbsp; · &nbsp;
+          <a href="Contours.png">Bend close-up</a> &nbsp; · &nbsp;
+          <a href="zones.csv">Zone counts</a> &nbsp; · &nbsp;
+          <a href="zones.geojson">Zone lines</a> &nbsp; · &nbsp;
+          <a href="Persistence.gpkg">GeoPackage</a>
+        </p>
+      </footer>
+    </main>
+    <dialog id="notes">
+      <header class="row">
+        <h2>Data, interpretation and assumptions</h2>
+        <button id="closeNotes">Close ×</button>
+      </header>
+      <div class="notesbody">
+        <h3>What counts as persistence?</h3>
+        <p>
+          GoldFlow releases 5,000 equal-mass parcels over the first two days at the upstream
+          boundary. They represent one hypothetical kilogram split equally across five sizes. At the
+          end of 28 April, only parcels that had moved and then rested enter the comparison. A
+          parcel leaves that group forever if it restarts, even if it settles again in the same
+          zone. The amber inventory includes later arrivals and redeposition. Switch to Day 35 to
+          follow the entire post-transport inventory at the end of the recorded spring, including
+          all later stops by that date. The sensitivity comparisons always begin on Day 2.
+        </p>
+        <h3>Three rises in one spring</h3>
+        <p>
+          <a
+            href="https://wateroffice.ec.gc.ca/station_metadata/reference_index_e.html?stnNum=08KE004"
+            target="_blank"
+            rel="noopener"
+            >Water Survey of Canada 08KE004</a
+          >
+          supplied 35 daily means, 27 April–31 May 1939. Six carry estimates, marked with hollow
+          points. These are three crests in two high-flow intervals. Overbank flooding is
+          unverified. Repeats 1 and 2 apply the sequence again without fresh input. They are stress
+          tests with renewed scour variability, outside the observed chronology.
+        </p>
+        <h3>Flow over modern terrain</h3>
+        <p>
+          GoldFlow uses 2024 GeoBC LiDAR and the BC Freshwater Atlas.
+          <a href="https://anuga.readthedocs.io/en/stable/" target="_blank" rel="noopener">ANUGA</a>
+          solves the depth-averaged flow until it stabilizes on a triangular grid, with Manning
+          roughness 0.045. Forward flow weights local depth, speed and Manning stress over 193
+          reaches. Choose reach means to follow the centreline or 2D paths to use the flow in
+          individual triangles. Map colours for gold summarize 20 equal length zones, each about 144
+          m. Water cells do not locate gold across the channel.
+        </p>
+        <h3>Gravel cover and bedrock shelter</h3>
+        <p>
+          Six stream observations in
+          <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/40787" target="_blank" rel="noopener"
+            >BC ARIS 40787</a
+          >
+          constrain pebble and cobble mixtures. The assumed coarse framework median spans 64–91 mm.
+          The open reference uses ideal close-packed voids and one layer of ingress. Flood scour can
+          expose buried parcels. Exposed parcels move only under sufficient stress. Both rates and
+          geometry need field calibration.
+        </p>
+        <p>
+          No measured slot locations were available. The bedrock tab compares local peak stress to
+          the critical shear of exposed gold. It assumes an already fitted grain and no extra
+          rolling resistance. Openings, hydraulic shelter and a retaining lip can be entered in the
+          model when mapped. Deep drill intersections and magnetic anomalies do not establish
+          surface traps. The team reported visible gold in the pan at all six sites and marked
+          possible contamination. Those descriptions lack measured diameters and cannot determine
+          the mass entering this reach.
+        </p>
+        <h3>The 612 m slowdown</h3>
+        <p id="obstruction"></p>
+        <h3>Checking the path through a bend</h3>
+        <p>
+          The <a href="Paths.html">2D paths calculation</a> follows grains from one triangle to the
+          next. It uses a flow balance at shared edges and no lateral dispersion. The same bed cover
+          model applies. Under Sensitivity, choose continuous shear to see what changes if a grain
+          can stop at its threshold between edges. The <a href="Contours.png">two bend maps</a> use
+          the same water solution. In Zone 05, 108 of the 123 grains present continuously from day 2
+          to 105 in the example ended exactly on triangle edges. See the
+          <a href="Grids.png">grid comparison</a>. Local stopping points depend on cell boundaries.
+          In Zone 05, 108 of 123 uninterrupted residents in the 2D example ended on triangle edges.
+          Treat this concentration with caution. A third test averages mobility rates across the
+          flow before routing. Compare all three in Sensitivity.
+        </p>
+        <h3>Where the river map can be compared</h3>
+        <p>
+          Of 560 interior cross-sections, 182 intersect a BC Freshwater Atlas river polygon at the
+          channel centre. These are in nine zones. Atlas coverage gives no paired widths in Zones 08
+          and 18. Water level at mapping is unknown. Median overlap uses the shared width divided by
+          the combined width at each paired section. It is a spatial comparison only.
+        </p>
+        <h3>How to read the ranks</h3>
+        <p>
+          The comparisons include both routes, changes to the mesh and bed, flow averaging, drag
+          partition and simpler hydraulic models. They share inputs. A frequent top-three ranking
+          describes agreement across those choices only. Two drag tests use the grain roughness
+          formulas in the
+          <a
+            href="https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS%202D%20Sediment%20Technical%20Reference%20Manual-v6.4.1.pdf#page=30"
+            >HEC-RAS sediment manual</a
+          >. Their coefficients are not calibrated locally.
+        </p>
+        <h3>What to test in the field</h3>
+        <p>
+          Survey submerged sections, co-register site positions, measure grain size and connected
+          pore space, and revisit mapped fractures with scour chains and tracers after floods. Check
+          the model against repeat observations before interpreting retention at a specific
+          location.
+        </p>
+      </div>
+    </dialog>
+    <script id="payload" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*VIEWER*/
+    </script>
+  </body>
+</html>

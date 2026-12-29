@@ -1,0 +1,188 @@
+{
+  "7400.pdf": {
+    "bytes": 3117114,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "cb8a1ba6042dd74ce2b59105a8da8555ad44f56108855b7192ec8875708f1cd7",
+    "url": "https://a100.gov.bc.ca/pub/acat/documents/r7400/BarkervilleHighwayFishInventoryandFishPassageCulv_1152131317825_c69ce64dd8444290b419f1e67a896e7d.pdf"
+  },
+  "E207587.csv": {
+    "bytes": 117325,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "138947dfd9862b799018fef3102c6af77ce4a685d873f8f1eb9765b543c582cd",
+    "url": "https://enmodswr.nrs.gov.bc.ca/api/v1/search/downloadReport?locationName=E207587"
+  },
+  "E213284.csv": {
+    "bytes": 118016,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "b21717d135e22ce69ef47ef2c2a490740dcd67e3acb82f37cc921e5c59809b63",
+    "url": "https://enmodswr.nrs.gov.bc.ca/api/v1/search/downloadReport?locationName=E213284"
+  },
+  "E214328.csv": {
+    "bytes": 118003,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "179ead11640042767ddbe2a96715a775b7faea410ad241591de6726100669e57",
+    "url": "https://enmodswr.nrs.gov.bc.ca/api/v1/search/downloadReport?locationName=E214328"
+  },
+  "E214329.csv": {
+    "bytes": 31718,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "36db161c93e39f92544f8cc329ee71e558a9f2048a4bdee9ef8ed533f947bde8",
+    "url": "https://enmodswr.nrs.gov.bc.ca/api/v1/search/downloadReport?locationName=E214329"
+  },
+  "acat.json": {
+    "bytes": 9301,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "c3b589704e3663f418b2acb48f5ebf9b13bf9f2a75700cd2974771dcb529cc5a",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.ACAT_REPORT_POINT_PUB_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "cabin.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "de00903291a9099ac8902ac2ea339c4fab5a0d413216e258919dbe67e051a6af",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_ENVIRONMENTAL_MONITORING.ENV_CABIN_BIOASSESSMENTS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "design.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "505c95b9121746ae15beac1492e9149f1706d7504c900b380ee7de42c126e40a",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.PSCIS_DESIGN_PROPOSAL_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "emds.json": {
+    "bytes": 5473,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "a4bb232f8bc9c0ada1092afb15546e1d01b134da2e04bff6ea32e5c1459a420e",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_ENVIRONMENTAL_MONITORING.EMDS_MONITORING_LOCNS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "emds_all.json": {
+    "bytes": 88971,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "979c343de2879e4ca5a15f64e6f3a5a7ef692237fc31b727f911595dd3306152",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_ENVIRONMENTAL_MONITORING.EMDS_MONITORING_LOCNS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.18,52.97,-121.45,53.15,EPSG%3A4326&maxFeatures=1200"
+  },
+  "emds_meta.json": {
+    "bytes": 8884,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "3b026fa7204ffcd2238605d5287cf6471b73dd233a768f29d4c6408db9771eb2",
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=83a585fe-effb-48bd-8a03-d35db4eeb1bb"
+  },
+  "ems.json": {
+    "bytes": 8693,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "fed550a35860134f928bf1d6ffb183bfb2ed25745bb49953728ae7a3a680fdff",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_ENVIRONMENTAL_MONITORING.EMS_MONITORING_LOCN_TYPES_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fish.json": {
+    "bytes": 143867,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "66cd84df92ee730466d0d4ec8780062184b5d7ecdbdcd3fe27c3be0f27b877b9",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fishmanual.pdf": {
+    "bytes": 1911778,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "31003c41aef8d530c9fc5e95a8560f994181d44e225ae97b91181dd6d9d7483d",
+    "url": "https://www2.gov.bc.ca/assets/gov/environment/natural-resource-stewardship/nr-laws-policy/risc/recce2c.pdf"
+  },
+  "fishobs.json": {
+    "bytes": 7086,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "d121cb6cc69fa16211402faf146b33c7076a8fa7b1fcb9fa57afc166294d144b",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.FISS_OBSTACLES_PNT_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fiss.json": {
+    "bytes": 164748,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "81c1ea9e3ad201ce20f03c817698f8ed3103bb631b929a864e981989044c4f7e",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fiss_all.json": {
+    "bytes": 1247990,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "eec382bd105594b2fe526b4f3f0bc9413db78701ae2dfdfeea9c774682729686",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.18,52.97,-121.45,53.15,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fiss_meta.json": {
+    "bytes": 77620,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "d95c1be0c1bf6ef3b466f1e63c19dfbace29dee10757975ff5a0c7d126c6232a",
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=e616864b-8991-42d1-a2f9-4d4402c32be8"
+  },
+  "flood.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "ed9663b63f20c0cec3f0ddf23d04c7c9474967cbbe0ebc2f1577e75ccd487139",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_WATER_MANAGEMENT.FLDP_FLOODPLAIN_PROJ_REPORT_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "forest.json": {
+    "bytes": 9202,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "1fa054f3007a86cebc073ff6cdd15f23de470a80c983bbac68f52056fce0fdd3",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FOREST_TENURE.RRI_BRIDGES_MAJOR_CULVERTS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fpw.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "1205b444d327110d6b976bf00b94a121a4605bbe3b8b06bc0fcff988d937a0fb",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "fwa.json": {
+    "bytes": 110133,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "a8e084cc321b3b9db7622d095931efd29d14d477266b8b982245f354c3bbc19f",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.015,53.02,-121.945,53.054,EPSG%3A4326&maxFeatures=1200"
+  },
+  "habitat.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "932362fdd40fb5f1eb0d38063fdf225eb1c6bf48a367a4b4b940a6e8a457daa6",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.PSCIS_HABITAT_CONFIRMATION_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "highway.json": {
+    "bytes": 60530,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "d38a6524ab0cb3eb8150fc9a52e6f427f13c6b0ca01f01c2cc9c8fe73aa51c68",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_IMAGERY_AND_BASE_MAPS.MOT_CULVERTS_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "hydro.json": {
+    "bytes": 888,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "2bfe541d28fef6a4fa1f8fade5b891202cce9d1abc1d1153f5c9f76e879fb1ab",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_ENVIRONMENTAL_MONITORING.ENVCAN_HYDROMETRIC_STN_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "lake.json": {
+    "bytes": 1839,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "2ef8270a545c2932722074261c4cbf996ad980672b4dc36ce7291fbdd445150b",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.BATH_SURVEY_MAP_SHEETS_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "naq.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "d3a659b94c0b47feefc7bb131211ae562ced71216aad4c4ea5def0a8a20f76d6",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_WATER_MANAGEMENT.GW_NAQUADAT_STATION_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "pscis.json": {
+    "bytes": 5120,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "8b4d7f523d6e64ad6a4ba2169eb7e87164cb95a4a5af4c62212922783e2a8482",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.PSCIS_ASSESSMENT_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "remediation.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "4394bebb07aa3a02f6542b347431d929006de48ab757ded715f14fdb603ad51a",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.PSCIS_REMEDIATION_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "survey.json": {
+    "bytes": 147,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "32b0fd951d8cc89f344f0b1b6c4994da3c4d72b92d33a2745183858f0bfb8b89",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_FISH.BATH_LAKE_BATHYMETRIC_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  },
+  "wq.json": {
+    "bytes": 5031254,
+    "retrieved_utc": "2026-12-28",
+    "sha256": "81ee717478c3d6960e223da6bc4f5920fbc9700d1c0b68c7d451f1bdfcbb782f",
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub%3AWHSE_WATER_MANAGEMENT.WQ_WQO_RPT_INDEX_SP&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-122.05,53.00,-121.85,53.11,EPSG%3A4326&maxFeatures=1200"
+  }
+}

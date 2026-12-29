@@ -1,0 +1,16 @@
+id,source,interpretation,station_m,distance_to_line_m,distance_to_width_buffer_m,intersects_buffer
+WD14-RC01,35071,No interpreted contact,275.33,41.49,33.99,False
+WD14-RC02,35071,Interpreted from cuttings,262.52,56.56,49.47,False
+WD14-RC03,35071,Interpreted from cuttings,254.32,69.35,62.36,False
+CVG-10-10,36142,"First weathered schist, gravel below",2846.18,46.80,37.42,False
+WUG11-05,32764,Underground collar already in rock,2819.37,52.69,42.99,False
+MGWDG008,42607,outcrop,2806.26,637.95,630.08,False
+MGWDG009,42607,subcrop,2357.91,620.39,612.09,False
+MGWDG010,42607,outcrop,2357.91,630.50,623.00,False
+MGWDG011,42607,exposure uncertain,2357.91,667.91,660.41,False
+MGWDG016,42607,outcrop,2357.91,657.31,649.81,False
+MGWDG015,42607,outcrop,2357.91,678.52,671.02,False
+MGWDG007,42607,outcrop,2806.26,667.76,659.89,False
+MGWDG014,42607,outcrop,2806.26,720.63,712.76,False
+MGWDG005,42607,exposure uncertain,2881.26,487.81,478.63,False
+MGWDG017,42607,outcrop,2881.26,473.34,464.16,False

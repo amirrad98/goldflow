@@ -1,0 +1,29 @@
+{
+  "title": "TRIM Water Lines",
+  "owner": "Province of British Columbia",
+  "catalogue": "https://catalogue.data.gov.bc.ca/dataset/trim-water-lines",
+  "catalogue_record": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=a0b015b3-3ae0-4244-801e-d95e1e4615d2",
+  "licence_title": "Access Only",
+  "licence_id": "22",
+  "licence_url": "https://www2.gov.bc.ca/gov/content?id=1AAACC9C65754E4D89A118B875E0FBDA",
+  "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.TRIM_WATER_LINES&srsName=EPSG:26910&bbox=568350,5877000,570420,5879200,EPSG:26910&outputFormat=application/json&maxFeatures=500",
+  "response_timestamp": "2026-12-29T01:08:28.489Z",
+  "feature_count": 157,
+  "sha256": "3cd39c11160cd93ba57d4a0d075c6afed25981479a8e1334c2dd06037e501281",
+  "canonical_sha256": "4f55bcec3a8fc0be824ed60d41936d820ccef2d61f3670c4e55d6c4a14ec6b7c",
+  "source_crs": "EPSG:26910",
+  "analysis_crs": "EPSG:3157",
+  "source_date": "1996-07-13",
+  "admission_date": "1999-02-08",
+  "specification": "https://www2.gov.bc.ca/assets/gov/data/geographic/topography/trim/digital_baseline_mapping_specifications20.pdf",
+  "specification_sha256": "dd7545740e3fed1ace9ade8c21f5f8f1991e5351c0a5d2380345076011de42a3",
+  "specification_pdf_pages": [19,81,203,205],
+  "photography_check": {
+    "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.AIMG_PHOTO_CENTROIDS_SP&srsName=EPSG:26910&bbox=567000,5875000,572000,5882000,EPSG:26910&outputFormat=application/json&maxFeatures=500",
+    "feature_count": 170,
+    "sha256": "61b5a4f8bcd2127e67107c9623141bedb1bdea9f087214101518c8fc11f89f67",
+    "frames_in_area_on_source_date": ["bcb96013_197","bcb96013_208"],
+    "flight_log": "https://openmaps.gov.bc.ca/thumbs/logbooks/1996_v1/roll_pages/bcb96013_1.jpg",
+    "flight_log_sha256": "9728c462c09c6b174b9ed574b25320fa1d28edfc2b5a49e8c7db8004dcc705f7"
+  }
+}

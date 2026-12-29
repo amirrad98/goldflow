@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-28",
+  "terms": "Public access. Reports and photographs remain with their respective rights holders. No redistribution of source material inferred.",
+  "renderer": "Poppler pdftoppm 26.04.0. ARIS 39999 at 150 dpi, ARIS 35196 at 300 dpi, inset pixels (3060,1480,1860,1470).",
+  "maps": {
+    "aris39999.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/39999.pdf/",
+      "sha256": "fe8ee55a4c6a7a3c81686e84987674f23679c5679843a6b571327f979bbe204b",
+      "pages": "171, Fig. 74",
+      "plate_date": "2021-05-05",
+      "image_date": null,
+      "grid": "NAD83 UTM 10N"
+    },
+    "aris35196.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/35196.pdf/",
+      "sha256": "76f7e64b8e0c74dc3cf8ac1671c41a3b19bd0dcd4c2319d0a876890ad58acc42",
+      "pages": "26-27, Fig. 5 and p.39",
+      "plate_date": "2015-01-16",
+      "image_date": "2014-06-22",
+      "grid": "NAD83 UTM 10N"
+    }
+  },
+  "references": {
+    "permit11088.pdf": {
+      "url": "https://j200.gov.bc.ca/pub/ams/download.aspx?PosseObjectId=176153470",
+      "sha256": "ba933d8cb7af455aceae46c7eadfc47e12c4d4b945616ffa8737a8309f1e2555",
+      "pages": "9, 14, 15"
+    },
+    "permit_gazette.html": {
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/398129642",
+      "sha256": "8ae79f35bcfb0a210215a8eea975dc1709f4bf5785fb463aa772e1c3e71673f9",
+      "pages": "File PE-11088"
+    },
+    "aris36142.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/",
+      "sha256": "26775ebd597ce0eb086fe926982cb06e9d635341c86c02cc14afc1240ae208cd",
+      "pages": "18, 27, Fig. 5"
+    },
+    "aris39089.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/39089.pdf/",
+      "sha256": "cc164c800ec226ae9dc0483bcc4b903e09c9263201c9e932dcbc1375e14e2a50",
+      "pages": "3"
+    },
+    "issuer2022.pdf": {
+      "url": "https://ominecaminingandmetals.com/site/assets/files/5690/october_2022_omm_update.pdf",
+      "sha256": "ceefc19391bbf331d52937a79d512763c703902a9aec2f5a573c70f524b74ea4",
+      "pages": "11"
+    }
+  },
+  "excluded": {
+    "march_2016_report": {
+      "reason": "Superseded report, excluded from all image metrics.",
+      "retraction": "https://www.accessnewswire.com/newsroom/en/omineca-announces-retraction-of-technical-report-and-associated-news-releases-517493",
+      "replacement": "https://www.accessnewswire.com/518549/omineca-announces-filing-of-updated-technical-report-for-the-wingdam-property"
+    }
+  }
+}

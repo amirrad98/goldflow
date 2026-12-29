@@ -1,0 +1,16 @@
+# Independent unflagged spring record with a fresh cohort. No gap bridging.
+base_config: wingdam.yaml
+daily_file: derived/daily.csv
+station: 08KE004
+start_date: 1938-05-18
+end_date: 1938-06-14
+anchor_date: 1938-05-19
+blocks: 1
+refresh_between_blocks: false
+release_window_s: 172800
+host_profile: bed_profiles.csv
+open_fraction: 1
+layers: 1
+scour_span_m: 150
+pockets: []
+hydraulic_file: hydro2d/control1938.csv

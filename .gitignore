@@ -1,0 +1,13 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+outputs/
+data/raw/
+data/processed/
+data/metadata/
+build/
+dist/
+.streamlit/secrets.toml

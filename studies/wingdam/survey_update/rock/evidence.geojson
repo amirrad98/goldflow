@@ -1,0 +1,1475 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -121.95903585179516,
+            53.05015261266003
+          ],
+          [
+            -121.95909693111322,
+            53.050116861572164
+          ],
+          [
+            -121.95924876767552,
+            53.05001795032304
+          ],
+          [
+            -121.95939470117777,
+            53.049915731470605
+          ],
+          [
+            -121.95954779940841,
+            53.04981751403571
+          ],
+          [
+            -121.9596841982352,
+            53.0497121426596
+          ],
+          [
+            -121.95980278343777,
+            53.049598167078685
+          ],
+          [
+            -121.95990842897105,
+            53.04947955196079
+          ],
+          [
+            -121.96001494643578,
+            53.04936159665382
+          ],
+          [
+            -121.9601130722535,
+            53.0492411019939
+          ],
+          [
+            -121.96016518412682,
+            53.04911150536112
+          ],
+          [
+            -121.96016616277953,
+            53.049076827744514
+          ]
+        ]
+      },
+      "properties": {
+        "category": "reporting line",
+        "id": "Zone 08",
+        "source": "GoldFlow"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -121.97014414443419,
+            53.043125122288096
+          ],
+          [
+            -121.97033572009276,
+            53.04309143597826
+          ],
+          [
+            -121.97055809234482,
+            53.043079675137825
+          ],
+          [
+            -121.97077652056903,
+            53.043053586345735
+          ],
+          [
+            -121.97099890489437,
+            53.043040274039946
+          ],
+          [
+            -121.97121323100458,
+            53.0430033381628
+          ],
+          [
+            -121.9714310921437,
+            53.04297402092506
+          ],
+          [
+            -121.97164596883954,
+            53.04293929593979
+          ],
+          [
+            -121.97186252823042,
+            53.04290914746035
+          ],
+          [
+            -121.97207271134518,
+            53.042864453072724
+          ],
+          [
+            -121.97223407655756,
+            53.04284105740674
+          ]
+        ]
+      },
+      "properties": {
+        "category": "reporting line",
+        "id": "Zone 18",
+        "source": "GoldFlow"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -121.97451285257995,
+            53.0445843144684
+          ],
+          [
+            -121.97434997322273,
+            53.0445060647082
+          ],
+          [
+            -121.96911621842727,
+            53.04281615685039
+          ],
+          [
+            -121.96851348208939,
+            53.04270934891847
+          ],
+          [
+            -121.9509167487128,
+            53.03957105270639
+          ]
+        ]
+      },
+      "properties": {
+        "category": "Regional thrust trace",
+        "id": "41310",
+        "source": "BCGS",
+        "scope": "Regional compilation only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9620060029517,
+          53.0460323366359
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 39999,
+        "source": "soils",
+        "row": 159,
+        "id": "37968",
+        "east_26910": 569584.9996449633,
+        "north_26910": 5877894.985995755,
+        "kind": "Soil parent material classified as bedrock",
+        "x_m": 569586.1047172588,
+        "y_m": 5877894.337604677,
+        "station_m": 1696.1990162531,
+        "to_channel_m": 9.1753982268,
+        "to_zone08_m": 360.4575969696,
+        "to_zone18_m": 634.2778992779,
+        "to_wet_m": 0.0,
+        "cell": 11199,
+        "wet_flows_n": 6,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97252890292211,
+          53.04326494664869
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 39999,
+        "source": "soils",
+        "row": 400,
+        "id": "39596",
+        "east_26910": 568883.9987455321,
+        "north_26910": 5877576.986314842,
+        "kind": "Soil parent material classified as bedrock",
+        "x_m": 568885.1038493731,
+        "y_m": 5877576.337923407,
+        "station_m": 2596.9478154373,
+        "to_channel_m": 50.6620047693,
+        "to_zone08_m": 1051.1948702068,
+        "to_zone18_m": 51.1327423185,
+        "to_wet_m": 33.2285126974,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96038980295666,
+          53.04996473663383
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 39999,
+        "source": "soils",
+        "row": 648,
+        "id": "39964",
+        "east_26910": 569686.999631927,
+        "north_26910": 5878333.986617759,
+        "kind": "Soil parent material classified as bedrock",
+        "x_m": 569688.104692813,
+        "y_m": 5878333.338212128,
+        "station_m": 1075.3148262021,
+        "to_channel_m": 55.00339416,
+        "to_zone08_m": 55.00339416,
+        "to_zone18_m": 1003.306699319,
+        "to_wet_m": 38.0011752059,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95910150296066,
+          53.05374337663212
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 11,
+        "id": "48210",
+        "east_26910": 569767.2508331628,
+        "north_26910": 5878755.566758478,
+        "kind": "Bedrock exposed at a secondary stream",
+        "x_m": 569768.3558837569,
+        "y_m": 5878754.918338561,
+        "station_m": 701.0619057509,
+        "to_channel_m": 224.0667214994,
+        "to_zone08_m": 399.4944981212,
+        "to_zone18_m": 1394.0711946608,
+        "to_wet_m": 211.8438271204,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9664280017564,
+          53.03952641216214
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 42607,
+        "source": "soil",
+        "row": 56,
+        "id": "WDL006 02+50N",
+        "east_26910": 569299.0,
+        "north_26910": 5877167.0,
+        "kind": "Outcrop recorded during soil survey",
+        "x_m": 569300.1050955664,
+        "y_m": 5877166.351631038,
+        "station_m": 2402.7443200798,
+        "to_channel_m": 458.1541509754,
+        "to_zone08_m": 1142.4147386477,
+        "to_zone18_m": 471.5584786853,
+        "to_wet_m": 430.6442396632,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95564495709323,
+          53.04258764409428
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 42607,
+        "source": "soil",
+        "row": 246,
+        "id": "WDL013 05+00N",
+        "east_26910": 570017.0,
+        "north_26910": 5877518.0,
+        "kind": "Outcrop recorded during soil survey",
+        "x_m": 570018.1050628033,
+        "y_m": 5877517.351630453,
+        "station_m": 1491.6973387115,
+        "to_channel_m": 479.1266564562,
+        "to_zone08_m": 782.9711355476,
+        "to_zone18_m": 973.9768948083,
+        "to_wet_m": 463.3198536813,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9704531981653,
+          53.03772740476648
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 42607,
+        "source": "soil",
+        "row": 715,
+        "id": "WDL035 05+00E",
+        "east_26910": 569032.0,
+        "north_26910": 5876963.0,
+        "kind": "Outcrop recorded during soil survey",
+        "x_m": 569033.1051090276,
+        "y_m": 5876962.3516339855,
+        "station_m": 2881.2599198962,
+        "to_channel_m": 404.7413323926,
+        "to_zone08_m": 1438.7146078821,
+        "to_zone18_m": 581.2860301303,
+        "to_wet_m": 388.6754604073,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97017733782316,
+          53.04429653796561
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 39999,
+        "source": "rock",
+        "row": 41,
+        "id": "LG023",
+        "east_26910": 569040.0,
+        "north_26910": 5877694.0,
+        "kind": "Fold axial surface in outcrop",
+        "x_m": 569041.1050960158,
+        "y_m": 5877693.351606926,
+        "station_m": 2387.75653212,
+        "to_channel_m": 128.0154857405,
+        "to_zone08_m": 856.318778217,
+        "to_zone18_m": 130.3379228811,
+        "to_wet_m": 98.5260908616,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96832140293381,
+          53.042963476643685
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "rock",
+        "row": 361,
+        "id": "59607",
+        "east_26910": 569166.5532746556,
+        "north_26910": 5877547.50229021,
+        "kind": "Clay at a fault in the mine decline",
+        "x_m": 569167.658368521,
+        "y_m": 5877546.8539047865,
+        "station_m": 2357.9066334859,
+        "to_channel_m": 59.4542296343,
+        "to_zone08_m": 872.6285085115,
+        "to_zone18_m": 123.526314258,
+        "to_wet_m": 48.1443934877,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96776952008983,
+          53.0414349026429
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40923,
+        "source": "rock",
+        "row": 9,
+        "id": "EM22-008",
+        "east_26910": 569206.0,
+        "north_26910": 5877378.0,
+        "kind": "Foliation at mapped outcrop",
+        "x_m": 569207.1050953486,
+        "y_m": 5877377.351621568,
+        "station_m": 2402.7443200798,
+        "to_channel_m": 228.4421705119,
+        "to_zone08_m": 991.2741647198,
+        "to_zone18_m": 246.3876758676,
+        "to_wet_m": 214.7526111811,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96776952008983,
+          53.0414349026429
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40923,
+        "source": "rock",
+        "row": 10,
+        "id": "EM22-008",
+        "east_26910": 569206.0,
+        "north_26910": 5877378.0,
+        "kind": "Foliation at mapped outcrop",
+        "x_m": 569207.1050953486,
+        "y_m": 5877377.351621568,
+        "station_m": 2402.7443200798,
+        "to_channel_m": 228.4421705119,
+        "to_zone08_m": 991.2741647198,
+        "to_zone18_m": 246.3876758676,
+        "to_wet_m": 214.7526111811,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95412960297453,
+          53.054269776625894
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 54,
+        "id": "48298",
+        "east_26910": 570099.6327944165,
+        "north_26910": 5878818.972652488,
+        "kind": "No exposed bedrock reported",
+        "x_m": 570100.7378315807,
+        "y_m": 5878818.32423598,
+        "station_m": 400.1959461119,
+        "to_channel_m": 1.1768293431,
+        "to_zone08_m": 563.8768839021,
+        "to_zone18_m": 1640.0605044381,
+        "to_wet_m": 0.0,
+        "cell": 26241,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96003270044734,
+          53.04930548300639
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 99,
+        "id": "59503",
+        "east_26910": 569712.0,
+        "north_26910": 5878261.0,
+        "kind": "No exposed bedrock reported",
+        "x_m": 569713.1050612261,
+        "y_m": 5878260.351597515,
+        "station_m": 1125.007316306,
+        "to_channel_m": 1.6816492004,
+        "to_zone08_m": 1.6816492004,
+        "to_zone18_m": 965.54888086,
+        "to_wet_m": 0.0,
+        "cell": 17784,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.958923916174,
+          53.04641006968813
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 100,
+        "id": "59504",
+        "east_26910": 569791.0,
+        "north_26910": 5877940.0,
+        "kind": "No exposed bedrock reported",
+        "x_m": 569792.1050638672,
+        "y_m": 5877939.351610826,
+        "station_m": 1483.8490852711,
+        "to_channel_m": 3.4801970653,
+        "to_zone08_m": 308.1423148911,
+        "to_zone18_m": 836.3287188846,
+        "to_wet_m": 0.0,
+        "cell": 14891,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96611035453326,
+          53.04532205345988
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 101,
+        "id": "59505",
+        "east_26910": 569311.0,
+        "north_26910": 5877812.0,
+        "kind": "No exposed bedrock reported",
+        "x_m": 569312.1050839055,
+        "y_m": 5877811.351607248,
+        "station_m": 2064.058585545,
+        "to_channel_m": 4.9676745865,
+        "to_zone08_m": 577.3153384852,
+        "to_zone18_m": 364.5228593586,
+        "to_wet_m": 0.0,
+        "cell": 4267,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96815809275809,
+          53.04390147026915
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 102,
+        "id": "59506",
+        "east_26910": 569176.0,
+        "north_26910": 5877652.0,
+        "kind": "No exposed bedrock reported",
+        "x_m": 569177.1050916982,
+        "y_m": 5877651.351610853,
+        "station_m": 2282.8962879185,
+        "to_channel_m": 4.6737146914,
+        "to_zone08_m": 786.4931013921,
+        "to_zone18_m": 158.715470275,
+        "to_wet_m": 0.0,
+        "cell": 585,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97276988934668,
+          53.04253897998154
+        ]
+      },
+      "properties": {
+        "category": "site_checks",
+        "aris": 40787,
+        "source": "stream",
+        "row": 103,
+        "id": "59507",
+        "east_26910": 568869.0,
+        "north_26910": 5877496.0,
+        "kind": "No exposed bedrock reported",
+        "x_m": 568870.1051058052,
+        "y_m": 5877495.351611317,
+        "station_m": 2645.2995678273,
+        "to_channel_m": 4.430888805,
+        "to_zone08_m": 1114.9106461104,
+        "to_zone18_m": 49.1932104674,
+        "to_wet_m": 0.0,
+        "cell": 8144,
+        "wet_flows_n": 29,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96967134423558,
+          53.04424720773594
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-01",
+        "aris": 39999,
+        "pdf_page": 311,
+        "east_26910": 569074.0,
+        "north_26910": 5877689.0,
+        "elevation_log_m": 941.0,
+        "azimuth_deg": 60.0,
+        "dip_deg": -45.0,
+        "casing_md_m": 15.24,
+        "summary_page": 122,
+        "summary_east": 569074.0,
+        "summary_north": 5877689.0,
+        "summary_elevation_m": 917.0,
+        "summary_azimuth_deg": 60.0,
+        "summary_dip_deg": -45.0,
+        "x_m": 569075.1050948395,
+        "y_m": 5877688.351607705,
+        "station_m": 2277.5818217845,
+        "to_channel_m": 103.6995088275,
+        "to_zone08_m": 833.5253151695,
+        "to_zone18_m": 128.7930107421,
+        "to_wet_m": 86.6773293338,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96967134423558,
+          53.04424720773594
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-02",
+        "aris": 39999,
+        "pdf_page": 333,
+        "east_26910": 569074.0,
+        "north_26910": 5877689.0,
+        "elevation_log_m": 941.0,
+        "azimuth_deg": 300.0,
+        "dip_deg": -45.0,
+        "casing_md_m": 21.34,
+        "summary_page": 122,
+        "summary_east": 569074.0,
+        "summary_north": 5877689.0,
+        "summary_elevation_m": 917.0,
+        "summary_azimuth_deg": 300.0,
+        "summary_dip_deg": -45.0,
+        "x_m": 569075.1050948395,
+        "y_m": 5877688.351607705,
+        "station_m": 2277.5818217845,
+        "to_channel_m": 103.6995088275,
+        "to_zone08_m": 833.5253151695,
+        "to_zone18_m": 128.7930107421,
+        "to_wet_m": 86.6773293338,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97786555622771,
+          53.03962524115428
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-03",
+        "aris": 39999,
+        "pdf_page": 352,
+        "east_26910": 568532.0,
+        "north_26910": 5877167.0,
+        "elevation_log_m": 923.0,
+        "azimuth_deg": 65.0,
+        "dip_deg": -45.0,
+        "casing_md_m": 63.0,
+        "summary_page": 122,
+        "summary_east": 568532.0,
+        "summary_north": 5877167.0,
+        "summary_elevation_m": 922.0,
+        "summary_azimuth_deg": 65.0,
+        "summary_dip_deg": -45.0,
+        "x_m": 568533.1051240392,
+        "y_m": 5877166.351617687,
+        "station_m": 2881.2599198962,
+        "to_channel_m": 287.8675606465,
+        "to_zone08_m": 1585.4920333309,
+        "to_zone18_m": 520.1591909085,
+        "to_wet_m": 275.3911834842,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96078820579386,
+          53.04766695798025
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-04",
+        "aris": 39999,
+        "pdf_page": 374,
+        "east_26910": 569664.0,
+        "north_26910": 5878078.0,
+        "elevation_log_m": 960.0,
+        "azimuth_deg": 55.0,
+        "dip_deg": -85.0,
+        "casing_md_m": 64.01,
+        "summary_page": 122,
+        "summary_east": 569664.0,
+        "summary_north": 5878078.0,
+        "summary_elevation_m": 972.0,
+        "summary_azimuth_deg": 55.0,
+        "summary_dip_deg": -85.0,
+        "x_m": 569665.1050661855,
+        "y_m": 5878077.3516034875,
+        "station_m": 1223.3058278608,
+        "to_channel_m": 117.1704906749,
+        "to_zone08_m": 162.2959916775,
+        "to_zone18_m": 805.4544502598,
+        "to_wet_m": 88.3302772756,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.95974700148902,
+          53.0469206969776
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-05",
+        "aris": 39999,
+        "pdf_page": 391,
+        "east_26910": 569735.0,
+        "north_26910": 5877996.0,
+        "elevation_log_m": 951.0,
+        "azimuth_deg": 37.0,
+        "dip_deg": -85.0,
+        "casing_md_m": 44.4,
+        "summary_page": 122,
+        "summary_east": 569735.0,
+        "summary_north": 5877996.0,
+        "summary_elevation_m": 957.0,
+        "summary_azimuth_deg": 60.0,
+        "summary_dip_deg": -85.0,
+        "x_m": 569736.1050649734,
+        "y_m": 5877995.351607772,
+        "station_m": 1427.9194268187,
+        "to_channel_m": 63.3983901404,
+        "to_zone08_m": 241.5084042009,
+        "to_zone18_m": 814.9890994688,
+        "to_wet_m": 52.0908485297,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.98133841725478,
+          53.041623789174885
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-06",
+        "aris": 39999,
+        "pdf_page": 422,
+        "east_26910": 568296.0,
+        "north_26910": 5877386.0,
+        "elevation_log_m": 1023.0,
+        "azimuth_deg": 60.0,
+        "dip_deg": -47.0,
+        "casing_md_m": 32.61,
+        "summary_page": 122,
+        "summary_east": 568296.0,
+        "summary_north": 5877386.0,
+        "summary_elevation_m": 1036.0,
+        "summary_azimuth_deg": 60.0,
+        "summary_dip_deg": -47.0,
+        "x_m": 568297.1051289844,
+        "y_m": 5877385.351605431,
+        "station_m": 2881.2599198962,
+        "to_channel_m": 505.9015943254,
+        "to_zone08_m": 1643.891406123,
+        "to_zone18_m": 625.2750589906,
+        "to_wet_m": 463.2048672574,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9824966515845,
+          53.04121118315366
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-07",
+        "aris": 39999,
+        "pdf_page": 442,
+        "east_26910": 568219.0,
+        "north_26910": 5877339.0,
+        "elevation_log_m": 1011.0,
+        "azimuth_deg": 60.0,
+        "dip_deg": -46.5,
+        "casing_md_m": 10.35,
+        "summary_page": 122,
+        "summary_east": 568219.0,
+        "summary_north": 5877339.0,
+        "summary_elevation_m": 1013.0,
+        "summary_azimuth_deg": 60.0,
+        "summary_dip_deg": -47.0,
+        "x_m": 568220.1051326598,
+        "y_m": 5877338.351605838,
+        "station_m": 2881.2599198962,
+        "to_channel_m": 575.7266618049,
+        "to_zone08_m": 1734.1011953391,
+        "to_zone18_m": 711.5853130922,
+        "to_wet_m": 536.6554270163,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9824966515845,
+          53.04121118315366
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD20-08",
+        "aris": 39999,
+        "pdf_page": 472,
+        "east_26910": 568219.0,
+        "north_26910": 5877339.0,
+        "elevation_log_m": 1011.0,
+        "azimuth_deg": 20.0,
+        "dip_deg": -47.0,
+        "casing_md_m": 6.1,
+        "summary_page": 122,
+        "summary_east": 568219.0,
+        "summary_north": 5877339.0,
+        "summary_elevation_m": 1013.0,
+        "summary_azimuth_deg": 20.0,
+        "summary_dip_deg": -47.0,
+        "x_m": 568220.1051326598,
+        "y_m": 5877338.351605838,
+        "station_m": 2881.2599198962,
+        "to_channel_m": 575.7266618049,
+        "to_zone08_m": 1734.1011953391,
+        "to_zone18_m": 711.5853130922,
+        "to_wet_m": 536.6554270163,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9634482533127,
+          53.04809470455087
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-14",
+        "aris": 39999,
+        "pdf_page": 191,
+        "east_26910": 569485.0,
+        "north_26910": 5878123.0,
+        "elevation_log_m": 972.0,
+        "azimuth_deg": 40.0,
+        "dip_deg": -60.0,
+        "casing_md_m": 59.9,
+        "summary_page": 159,
+        "summary_east": 569485.0,
+        "summary_north": 5878123.0,
+        "summary_elevation_m": 982.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -60.0,
+        "x_m": 569486.1050720452,
+        "y_m": 5878122.351598707,
+        "station_m": 1864.2777763047,
+        "to_channel_m": 188.8676176285,
+        "to_zone08_m": 245.6627767472,
+        "to_zone18_m": 712.1672853691,
+        "to_wet_m": 174.379714607,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9639209640163,
+          53.04766731374033
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-15",
+        "aris": 39999,
+        "pdf_page": 216,
+        "east_26910": 569454.0,
+        "north_26910": 5878075.0,
+        "elevation_log_m": 963.0,
+        "azimuth_deg": 40.0,
+        "dip_deg": -70.0,
+        "casing_md_m": 64.02,
+        "summary_page": 159,
+        "summary_east": 569454.0,
+        "summary_north": 5878075.0,
+        "summary_elevation_m": 970.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -70.0,
+        "x_m": 569455.1050740301,
+        "y_m": 5878074.351599951,
+        "station_m": 1864.2777763047,
+        "to_channel_m": 135.3657198636,
+        "to_zone08_m": 296.5656583352,
+        "to_zone18_m": 655.3022260284,
+        "to_wet_m": 119.4539376848,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96462734584469,
+          53.047448719566475
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-16",
+        "aris": 39999,
+        "pdf_page": 229,
+        "east_26910": 569407.0,
+        "north_26910": 5878050.0,
+        "elevation_log_m": 958.0,
+        "azimuth_deg": 40.0,
+        "dip_deg": -70.0,
+        "casing_md_m": 36.58,
+        "summary_page": 159,
+        "summary_east": 569407.0,
+        "summary_north": 5878050.0,
+        "summary_elevation_m": 966.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -70.0,
+        "x_m": 569408.1050762079,
+        "y_m": 5878049.351600065,
+        "station_m": 1879.2809202385,
+        "to_channel_m": 109.5358281824,
+        "to_zone08_m": 349.6465251893,
+        "to_zone18_m": 606.7622753028,
+        "to_wet_m": 90.2796776001,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9604417132033,
+          53.047187473017495
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-17",
+        "aris": 39999,
+        "pdf_page": 242,
+        "east_26910": 569688.0,
+        "north_26910": 5878025.0,
+        "elevation_log_m": 957.0,
+        "azimuth_deg": 25.0,
+        "dip_deg": -80.0,
+        "casing_md_m": 54.95,
+        "summary_page": 159,
+        "summary_east": 569688.0,
+        "summary_north": 5878025.0,
+        "summary_elevation_m": 958.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -80.0,
+        "x_m": 569689.1050662146,
+        "y_m": 5878024.351605876,
+        "station_m": 1560.4470110062,
+        "to_channel_m": 104.9440032752,
+        "to_zone08_m": 210.9995692919,
+        "to_zone18_m": 792.0758939076,
+        "to_wet_m": 79.1237822704,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96126266318751,
+          53.04654738079751
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-18",
+        "aris": 39999,
+        "pdf_page": 255,
+        "east_26910": 569634.0,
+        "north_26910": 5877953.0,
+        "elevation_log_m": 939.0,
+        "azimuth_deg": 40.0,
+        "dip_deg": -80.0,
+        "casing_md_m": 38.3,
+        "summary_page": 159,
+        "summary_east": 569634.0,
+        "summary_north": 5877953.0,
+        "summary_elevation_m": 943.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -80.0,
+        "x_m": 569635.1050694693,
+        "y_m": 5877952.351607616,
+        "station_m": 1635.8003989019,
+        "to_channel_m": 56.0484696877,
+        "to_zone08_m": 290.8421319738,
+        "to_zone18_m": 706.7668115571,
+        "to_wet_m": 14.6835984985,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9617578737704,
+          53.0470461409574
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-19",
+        "aris": 39999,
+        "pdf_page": 276,
+        "east_26910": 569600.0,
+        "north_26910": 5878008.0,
+        "elevation_log_m": 953.0,
+        "azimuth_deg": 40.0,
+        "dip_deg": -80.0,
+        "casing_md_m": 55.8,
+        "summary_page": 159,
+        "summary_east": 569607.0,
+        "summary_north": 5878019.0,
+        "summary_elevation_m": 949.0,
+        "summary_azimuth_deg": 40.0,
+        "summary_dip_deg": -80.0,
+        "x_m": 569601.1050697751,
+        "y_m": 5878007.351604981,
+        "station_m": 1657.372261299,
+        "to_channel_m": 115.611606756,
+        "to_zone08_m": 249.8460184355,
+        "to_zone18_m": 711.622801626,
+        "to_wet_m": 69.8789616188,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96949430956107,
+          53.04416476639731
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-20",
+        "aris": 39999,
+        "pdf_page": 291,
+        "east_26910": 569086.0,
+        "north_26910": 5877680.0,
+        "elevation_log_m": 941.0,
+        "azimuth_deg": 348.0,
+        "dip_deg": -53.5,
+        "casing_md_m": 12.9,
+        "summary_page": 159,
+        "summary_east": 569072.0,
+        "summary_north": 5877677.0,
+        "summary_elevation_m": 941.0,
+        "summary_azimuth_deg": 348.0,
+        "summary_dip_deg": -53.5,
+        "x_m": 569087.1050945502,
+        "y_m": 5877679.3516082475,
+        "station_m": 2288.4791549675,
+        "to_channel_m": 89.4211604816,
+        "to_zone08_m": 830.4933088645,
+        "to_zone18_m": 123.5936373482,
+        "to_wet_m": 76.7533346119,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96949430956107,
+          53.04416476639731
+        ]
+      },
+      "properties": {
+        "category": "drill_casing",
+        "id": "WD21-21",
+        "aris": 39999,
+        "pdf_page": 299,
+        "east_26910": 569086.0,
+        "north_26910": 5877680.0,
+        "elevation_log_m": 941.0,
+        "azimuth_deg": 265.0,
+        "dip_deg": -53.5,
+        "casing_md_m": 21.34,
+        "summary_page": 159,
+        "summary_east": 569072.0,
+        "summary_north": 5877677.0,
+        "summary_elevation_m": 941.0,
+        "summary_azimuth_deg": 265.0,
+        "summary_dip_deg": -53.5,
+        "x_m": 569087.1050945502,
+        "y_m": 5877679.3516082475,
+        "station_m": 2288.4791549675,
+        "to_channel_m": 89.4211604816,
+        "to_zone08_m": 830.4933088645,
+        "to_zone18_m": 123.5936373482,
+        "to_wet_m": 76.7533346119,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97042137167006,
+          53.05410147551838
+        ]
+      },
+      "properties": {
+        "category": "structure_readings",
+        "aris": 39999,
+        "row": 129,
+        "structure_no": 1,
+        "id": "MK-20-006",
+        "east_26910": 569007.976029,
+        "north_26910": 5878784.44388,
+        "kind": "fracture",
+        "subtype": null,
+        "angle_field": "Azimuth",
+        "angle_deg": 272.0,
+        "dip_deg": 67.0,
+        "alternate_lon": null,
+        "alternate_lat": null,
+        "exposure": null,
+        "x_m": 569009.081107252,
+        "y_m": 5878783.79544583,
+        "station_m": 1073.9973779979,
+        "to_channel_m": 869.765638776,
+        "to_zone08_m": 869.765638776,
+        "to_zone18_m": 1221.2516464339,
+        "to_wet_m": 852.2022699917,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29,
+        "coordinate_difference_m": null,
+        "alt_to_zone08_m": null,
+        "alt_to_zone18_m": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.97224372015444,
+          53.04960937628421
+        ]
+      },
+      "properties": {
+        "category": "structure_readings",
+        "aris": 40787,
+        "row": 12,
+        "structure_no": 1,
+        "id": "LG21-059",
+        "east_26910": 568893.0,
+        "north_26910": 5878283.0,
+        "kind": "fracture",
+        "subtype": null,
+        "angle_field": "Strike",
+        "angle_deg": 0.0,
+        "dip_deg": 80.0,
+        "alternate_lon": -121.987119,
+        "alternate_lat": 53.037945,
+        "exposure": null,
+        "x_m": 568894.1050912279,
+        "y_m": 5878282.351582469,
+        "station_m": 1948.1342309461,
+        "to_channel_m": 598.8976116248,
+        "to_zone08_m": 811.6101444978,
+        "to_zone18_m": 734.9725657843,
+        "to_wet_m": 583.5498256115,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29,
+        "coordinate_difference_m": 1636.6330266547,
+        "alt_to_zone08_m": 2190.7215646282,
+        "alt_to_zone18_m": 1137.0119688921
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96990048319338,
+          53.04965203816084
+        ]
+      },
+      "properties": {
+        "category": "structure_readings",
+        "aris": 40787,
+        "row": 117,
+        "structure_no": 1,
+        "id": "RMK21-18",
+        "east_26910": 569050.0,
+        "north_26910": 5878290.0,
+        "kind": "fracture",
+        "subtype": null,
+        "angle_field": "Strike",
+        "angle_deg": 295.0,
+        "dip_deg": 45.0,
+        "alternate_lon": -121.969951,
+        "alternate_lat": 53.049705,
+        "exposure": null,
+        "x_m": 569051.105085283,
+        "y_m": 5878289.3515849365,
+        "station_m": 1924.0437101205,
+        "to_channel_m": 488.802247,
+        "to_zone08_m": 655.3969265505,
+        "to_zone18_m": 726.2974797424,
+        "to_wet_m": 471.700987641,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29,
+        "coordinate_difference_m": 6.7958553094,
+        "alt_to_zone08_m": 659.3327838835,
+        "alt_to_zone18_m": 732.120229727
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.96990048319338,
+          53.04965203816084
+        ]
+      },
+      "properties": {
+        "category": "structure_readings",
+        "aris": 40787,
+        "row": 118,
+        "structure_no": 1,
+        "id": "RMK21-18",
+        "east_26910": 569050.0,
+        "north_26910": 5878290.0,
+        "kind": "fracture",
+        "subtype": null,
+        "angle_field": "Strike",
+        "angle_deg": 84.0,
+        "dip_deg": 36.0,
+        "alternate_lon": -121.969951,
+        "alternate_lat": 53.049705,
+        "exposure": null,
+        "x_m": 569051.105085283,
+        "y_m": 5878289.3515849365,
+        "station_m": 1924.0437101205,
+        "to_channel_m": 488.802247,
+        "to_zone08_m": 655.3969265505,
+        "to_zone18_m": 726.2974797424,
+        "to_wet_m": 471.700987641,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29,
+        "coordinate_difference_m": 6.7958553094,
+        "alt_to_zone08_m": 659.3327838835,
+        "alt_to_zone18_m": 732.120229727
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.9630990029477,
+          53.03712687663754
+        ]
+      },
+      "properties": {
+        "category": "structure_readings",
+        "aris": 40787,
+        "row": 781,
+        "structure_no": 1,
+        "id": "LG21-052",
+        "east_26910": 569526.056383165,
+        "north_26910": 5876903.304536567,
+        "kind": "fracture",
+        "subtype": null,
+        "angle_field": "Strike",
+        "angle_deg": 12.0,
+        "dip_deg": 90.0,
+        "alternate_lon": -121.963099,
+        "alternate_lat": 53.037127,
+        "exposure": null,
+        "x_m": 569527.161474884,
+        "y_m": 5876902.656181369,
+        "station_m": 2357.9066334859,
+        "to_channel_m": 796.351742854,
+        "to_zone08_m": 1343.8864276448,
+        "to_zone18_m": 817.5829591142,
+        "to_wet_m": 778.4690107664,
+        "cell": -1,
+        "wet_flows_n": 0,
+        "flows_n": 29,
+        "coordinate_difference_m": 0.0137254391,
+        "alt_to_zone08_m": 1343.8728223879,
+        "alt_to_zone18_m": 817.5718715907
+      }
+    }
+  ]
+}

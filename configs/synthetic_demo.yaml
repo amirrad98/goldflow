@@ -1,0 +1,38 @@
+# Illustrative synthetic conditions only. Per-parcel mass is a statistical weight.
+project:
+  name: synthetic_demo
+  mode: synthetic
+  random_seed: 42
+data:
+  boreholes: {enabled: true}
+  geology: {enabled: true}
+  geophysics: {enabled: true, kind: resistivity, units: ohm m}
+hydrology:
+  model: reach_based
+  discharge_source: configured
+  scenarios: [low_flow, normal, high_flow, flood]
+  discharge_m3_s: {low_flow: 0.5, normal: 3, high_flow: 10, flood: 30}
+  roughness_multiplier: 1
+particles:
+  count: 2000
+  density_kg_m3: 19320
+  diameters_mm: [0.05, 0.1, 0.5, 1, 3]
+  shape_factor: 0.8
+  representative_mass_kg: 0.001
+  settling_m_s: null
+  source_model: configured
+  source_reaches: null
+  initial_offset_m: 0
+  release_window_s: 20
+simulation:
+  duration_seconds: 900
+  timestep_seconds: 1
+  deposition: true
+  remobilization: true
+  frames: 120
+analysis:
+  accumulation_map: true
+  uncertainty: false
+  samples: 5
+  relative_spread: 0.2
+visualization: {enabled: true, animate_particles: true}

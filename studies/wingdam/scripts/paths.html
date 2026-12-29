@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel paths · Lightning Creek | GoldFlow</title>
+<style>
+:root{--ink:#132f34;--muted:#506969;--line:#d5dfd9;--paper:#f6f7f2;--teal:#06685f;--lite:#e6f1ed;--blue:#155b82;--gold:#f5bd42}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}button,select,.link{border:1px solid var(--line);background:white;padding:7px 10px;border-radius:7px;font-weight:600;font-size:13px;white-space:nowrap}button:hover,select:hover{background:#edf5f2;border-color:#91b4a8}
+:focus-visible{outline:3px solid #e49130;outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}p,h1,h2,h3{margin:0}p,small{color:var(--muted)}h1{font:550 clamp(30px,3vw,41px)/1.15 Georgia,serif;letter-spacing:-.032em}h2{font-size:19px;line-height:1.3;letter-spacing:-.3px}h3{font-size:15px}
+small,.small{font-size:12px;color:var(--muted)}.cap{font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}.wrap{width:min(1360px,95%);margin:auto}
+header{background:#112f32;color:white}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{min-height:52px}.inline,.brand,.legend,.filters{display:flex;align-items:center;gap:8px}.brand{font-size:15px;font-weight:750;letter-spacing:1.7px}.brand span{margin-left:9px;padding-left:18px;border-left:1px solid #ffffff45;font-weight:450;color:#c6d9d4;font-size:13px;letter-spacing:.1px}.link{background:transparent;color:white;border-color:#567273;text-decoration:none;font-size:12px}.link:hover{background:#245356}
+.heading{padding:20px 0 17px;align-items:end}.heading p{margin-top:5px}
+nav{background:#e4ebe5;padding:4px;border-radius:10px;display:flex;gap:3px}nav button,.filters button{border:none;background:transparent;color:var(--muted);white-space:nowrap}nav button{padding:10px 14px}nav button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #3145371f}
+.layout{display:grid;grid-template-columns:minmax(445px,1.23fr) minmax(420px,1fr);gap:17px;align-items:stretch}
+.card{background:white;overflow:hidden;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #14323407}
+.mapcard{display:flex;flex-direction:column}.maphead{padding:12px 15px}.maphead select{max-width:52%}
+#viewport{position:relative;flex:1;min-height:503px;background:#c1cebc;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}#map:active{cursor:grabbing}
+.zoom{position:absolute;right:13px;top:43%;display:grid;gap:5px}.zoom button,.quick{box-shadow:0 1px 4px #123b3840;background:#fffffff0;border:1px solid #fff9}.zoom button{width:34px;padding:4px 0;font:600 18px/24px Arial}
+.quick{position:absolute;top:12px;left:13px;font-size:12px}#tip{position:absolute;pointer-events:none;background:#102a30ef;color:#fff;border-radius:8px;box-shadow:0 3px 14px #0d282844;font-size:12px;padding:9px 12px;line-height:1.6}
+#inset{position:absolute;left:13px;bottom:13px;width:92px;height:119px;box-shadow:0 2px 6px #132f3450;border:2px solid #fff;border-radius:7px;background:#eaf0e7;cursor:crosshair}
+.maptail{padding:11px 15px 13px}.legend{flex-wrap:wrap;gap:5px 14px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;vertical-align:-1px;border:1px solid #132f34;border-radius:50%;margin-right:5px}
+#ramp{display:inline-block;width:78px;height:10px;border-radius:3px;margin:0 6px}#helper{margin-top:6px}
+.panel{display:flex;flex-direction:column;gap:12px}.block{padding:17px 19px}.fill{flex:1}.filters{gap:2px;border-radius:7px;padding:3px;background:#eef2ed;flex-wrap:wrap}.filters button{font-size:12px;padding:6px 9px}.filters [aria-pressed=true],button.play{background:var(--teal);color:white;border-color:var(--teal)}button.play:hover{background:#034b46}
+#flow{font-size:16px;font-weight:700;color:var(--blue)}#curve{display:block;width:100%;height:94px;cursor:pointer;touch-action:pan-y}
+#curve text{font:11px -apple-system,Arial,sans-serif;fill:var(--muted)}.time{display:grid;align-items:center;grid-template-columns:auto minmax(45px,1fr) auto;gap:11px;margin:9px 0}.time input{margin:0;width:100%}.time .inline{gap:4px}.time button{padding:6px 10px}.time .play{min-width:70px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.metrics>div{padding-left:16px;border-left:1px solid var(--line)}.metrics>div:first-child{padding:0;border:0;color:var(--teal)}.metrics b{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.04em;line-height:1.25;display:block}.metrics span{color:var(--muted);font-size:13px}
+.strip{background:#edf5f1;color:#284f4c;padding:10px 12px;border-radius:7px;font-size:13px}.divider{height:1px;background:var(--line);margin:16px 0}
+#compareHead{flex-wrap:wrap;gap:6px}#crest{color:var(--teal);background:#ecf4f0;border-color:#c7dfd3;padding:5px 8px;font-size:12px}
+#comparison{width:100%;font-size:13px;text-align:right;margin:7px 0 0;border-collapse:collapse}
+#comparison th,#comparison td{padding:4px 0}#comparison th{color:var(--muted);font-size:12px;font-weight:500}#comparison tr>:first-child{text-align:left}
+#comparison tbody tr:first-child{color:var(--teal);font-weight:650;border-bottom:1px solid var(--line)}
+#local{margin-top:7px}#local strong{color:var(--ink)}
+#bins{display:grid;grid-template-columns:repeat(20,1fr);height:74px;gap:2px;margin-top:9px}
+#bins button{display:flex;align-items:end;padding:0 12%;border:0;border-bottom:1px solid #dce4dc;border-radius:3px 3px 0 0;background:#f4f7f3}
+#bins i{width:100%;background:#31847a;border-radius:2px 2px 0 0}#bins button:hover,#bins button.focus{background:#dceae6}#bins button.focus i{background:#083f3e}
+#examples{width:100%;margin:14px 0 10px;padding:10px;font-size:14px}
+.space{margin-top:13px}.speed{gap:6px;font-size:12px}.speed select{padding:5px 6px}.travelline{position:relative}.travelline input{display:block;width:100%;margin:17px 0 6px}.motion{font-weight:650;font-size:14px;color:var(--teal)}
+#journey .row{flex-wrap:wrap}footer{padding:14px 1px 20px;font-size:12px}footer .row{flex-wrap:wrap;gap:7px;margin-bottom:5px}
+details{margin-top:12px;border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--teal)}details p{margin-top:7px;max-width:950px}
+[hidden]{display:none!important}
+@media(min-width:1450px){#viewport{min-height:590px}.block{padding:20px 22px}}
+@media(max-width:1120px){.wrap{width:96%}.layout{gap:12px;grid-template-columns:minmax(390px,1fr) minmax(398px,1fr)}.block{padding:13px}.maphead{padding:11px}.metrics span{font-size:12px}.metrics>div{padding-left:10px}.heading p{max-width:510px}.filters button{padding:6px 8px}.maphead h3{font-size:14px}.maphead select{font-size:12px}}
+@media(max-width:865px){.wrap{width:94%;max-width:690px}.heading{align-items:start;flex-direction:column;padding:15px 0 12px}.heading p{max-width:none}.layout{display:flex;flex-direction:column;gap:10px}.panel{display:contents}.mapcard{order:2}#clock{order:1}#snapshot,#journey{order:3}#viewport{min-height:340px;height:48vh;flex:none}.block{padding:13px 15px}.maphead{padding:10px 12px}nav{width:100%}nav button{flex:1}.brand span{display:none}#curve{height:75px}#inset{width:71px;height:95px}.zoom{top:36%}.heading p{font-size:13px}.maptail{padding:10px 12px}}
+@media(max-width:490px){.brand{font-size:13px;gap:5px}.link{font-size:11px;padding:6px 8px}.wrap{width:94%}.filters{justify-content:space-between;width:100%}.filters button{padding:6px 7px}#snapshot>.row:first-child{flex-wrap:wrap;gap:5px}.block{padding:12px}.time{gap:6px}.time button{padding:6px 7px}.time .play{min-width:61px}.metrics{gap:5px}.metrics span{font-size:11px}#flow{font-size:14px}h2{font-size:17px}.heading h1{font-size:28px}.legend{gap:5px 9px}.maphead select{max-width:49%;padding:7px 6px}#inset{width:63px;height:85px}nav button{font-size:12px;padding:8px 5px}.small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="2.4"><path d="M3 12 Q9 6 16 12 T28 12 M3 19 Q9 13 16 19 T28 19" stroke="#8ed0bd"/><circle cx="19" cy="5" r="3" fill="#e6b457" stroke="none"/><path d="M3 26 Q9 20 16 26" stroke="white"/></g></svg> GOLDFLOW <span>Lightning Creek at Wingdam</span></div><a class="link" href="Persistence.html">← Primary experiment</a></div></header>
+<main class="wrap">
+<div class="row heading"><div><h1>Gold paths across the channel</h1><p>Track simulated parcels at Wingdam through the 1939 spring flows and two repeats on modern terrain.</p></div>
+<nav aria-label="View"><button id="overview" aria-pressed="true">Day-end positions</button><button id="single" aria-pressed="false">Follow one parcel</button></nav></div>
+<div class="layout">
+<section class="card mapcard">
+<div class="row maphead"><h3 id="title">Parcel positions</h3><select id="layer" aria-label="Water layer"><option value="depth">Water depth · m</option><option value="shear">Bed shear · Pa</option><option value="mesh">Wet triangles</option><option value="threshold">3 mm threshold</option></select></div>
+<div id="viewport">
+<canvas id="map" tabindex="0" aria-label="Map of simulated gold parcels on projected LiDAR terrain. Drag to pan and scroll to zoom."></canvas>
+<canvas id="inset" aria-label="Full channel overview. Select a location to centre the map."></canvas>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit full creek" title="Fit full creek">⌖</button></div>
+<button class="quick" id="locate">Find parcels</button><div id="tip" hidden></div>
+</div>
+<div class="maptail">
+<div class="legend"><span id="waterkey"></span><span id="key"></span></div>
+<p class="small" id="helper"></p>
+</div></section>
+<div class="panel">
+<section id="clock" class="card block">
+<div class="row"><h2 id="daylabel"></h2><span id="flow"></span></div>
+<div id="daily">
+<svg id="curve" preserveAspectRatio="none" aria-label="Forcing discharge through the three spring sequences" role="img"></svg>
+<div class="time"><div class="inline"><button id="prev" aria-label="Previous day">‹</button><button id="play" class="play">▶ Play</button><button id="next" aria-label="Next day">›</button></div>
+<input id="day" type="range" min="1" max="105" value="35" aria-label="Simulation day"><b class="small" id="dayn"></b></div>
+<p class="small" id="date"></p></div>
+<div id="replay" hidden>
+<select id="examples" aria-label="Select a recorded parcel"></select>
+<div class="row"><div class="inline"><button id="reset" aria-label="Restart journey">↺</button><button id="go" class="play">▶ Play</button></div>
+<label class="inline speed">Speed <select id="speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label class="inline small"><input type="checkbox" id="follow" checked>Follow</label></div>
+<div class="travelline"><input type="range" min="0" max="10000" value="0" id="seek" aria-label="Progress through recorded motion"></div>
+<div class="row"><span id="elapsed" class="small"></span><span class="small" id="state"></span></div>
+</div>
+</section>
+<section id="snapshot" class="card block fill">
+<div class="row"><h3>Size · mm</h3><div id="sizes" class="filters"></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="strip" id="ledger"></div>
+<div class="divider"></div>
+<div class="row"><h3>Resting parcels along the creek</h3><span class="small" id="max"></span></div>
+<div id="bins"></div>
+<div class="row small"><span>Inlet</span><span>Choose a band to zoom</span><span>2.88 km</span></div>
+<div class="divider"></div>
+<div class="row" id="compareHead"><h3>Compare models</h3><button id="crest">First crest · 3 mm ↗</button></div>
+<table id="comparison" aria-label="Counts for the same size and day in each model">
+<thead><tr><th id="scope"></th><th>At rest</th><th>Since day 2</th><th>Exited</th></tr></thead>
+<tbody id="comparisonRows"></tbody></table>
+<p class="small" id="local" hidden></p>
+</section>
+<section id="journey" class="card block fill" hidden>
+<div class="row"><h3 id="grain"></h3><button id="pathfit">Fit path</button></div>
+<div class="metrics" id="journeyStats"></div>
+<div class="strip" id="journeyText"></div>
+<div class="divider"></div>
+<h3>How to read this replay</h3>
+<p class="space">The marker travels along the simulated segments. Each frame uses the discharge for that segment’s day. The trail shows previous motion, including travel under other flows.</p>
+<p class="space">The slider counts time in motion. Playback skips all stationary intervals and scales each example to about 20 seconds at 1×. The simulation clock advances across each pause.</p>
+<p class="small space" id="examplesNote"></p>
+</section></div></div>
+<footer><div class="row"><strong>Independent 2D sensitivity test · Uncalibrated</strong><span>NAD83(CSRS) / UTM 10N · EPSG:3157</span></div>
+<p>Grains follow reconstructed flow directions with no lateral diffusion. Shear comes from triangle centroids. Results depend on the terrain raster and mesh. They cannot establish a deposit location or gold grade.</p>
+<details><summary>Model assumptions and data sources</summary>
+<p>One release of 5,000 equal-mass parcels over the first two days represents a hypothetical kilogram. Counts refer to computational parcels from the reference seed in each model. “Since day 2” counts parcels that had travelled and rested by the end of day 2 and never restarted. Day-end dots use recorded coordinates rounded to 5 cm, with symbols enlarged and overlapping. The map omits exits, unreleased parcels and grains that have never moved. The 20 bands each cover 144 m along the centreline. Each parcel belongs to the nearest section.</p>
+<p>The primary run advances along the creek using reach-averaged hydraulic fields. This limiting case follows reconstructed discharge directions in two dimensions, using shear at triangle centroids and no lateral diffusion. It cannot resolve turbulent dispersion or bed-scale trapping geometry. Slow or dry cells can hold parcels artificially. Concentrations along triangle edges may reflect abrupt changes in mobility between cells. Nearby counts use the displayed positions and the active size filter. The map only shows connected wet cells, so dry storage can remain visible away from the current water.</p>
+<p>Water Survey of Canada station 08KE004 supplied daily discharges for 27 April–31 May 1939. Six days include estimated values, marked with an asterisk. Repeats reapply that sequence without new supply. GeoBC’s 2024 LiDAR supplies the terrain. It does not resolve submerged bathymetry. The triangular water fields are steady ANUGA simulations at each daily mean.</p>
+<p><a href="Persistence.html">Primary experiment</a> · <a href="paths/daily.csv">Daily ledger</a> · <a href="paths/segments.csv">Recorded motion</a> · <a href="Contours.png">Effect of cell edges</a></p>
+</details></footer>
+</main>
+<script id="payload" type="application/json">/*DATA*/</script><script>/*VIEWER*/</script>
+</body></html>

@@ -1,0 +1,44 @@
+{
+  "aris00292.pdf": {
+    "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/00292.pdf/",
+    "retrieved_utc": "2026-12-29",
+    "bytes": 1877083,
+    "sha256": "4d8ad9ce32ecb024138d4def7977f0cb292914f46ec64f636addd44fbeb28ede"
+  },
+  "aris36142.pdf": {
+    "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/",
+    "bytes": 29413584,
+    "sha256": "26775ebd597ce0eb086fe926982cb06e9d635341c86c02cc14afc1240ae208cd",
+    "provenance": "Existing study raw/aris36142.pdf, rechecked 2026-12-28 UTC"
+  },
+  "report_ni_16.pdf": {
+    "url": "https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf",
+    "retrieved_utc": "2026-12-28",
+    "bytes": 10483079,
+    "sha256": "e7c630ee2d2af213fda2b1cc507aefc5d2dc6b06225fd3bb3f73669c3faf57d5"
+  },
+  "PF014838.pdf": {
+    "url": "https://propertyfile.gov.bc.ca/reports/PF014838.pdf",
+    "retrieved_utc": "2026-12-28",
+    "bytes": 949890,
+    "sha256": "f9189871f4f7e523519e6a7a1b837f799e98a0ca2c3545f47a4dd8ba9ba36a19"
+  },
+  "PF014840.pdf": {
+    "url": "https://propertyfile.gov.bc.ca/reports/PF014840.pdf",
+    "retrieved_utc": "2026-12-28",
+    "bytes": 1957164,
+    "sha256": "c14f129c01f8d28d9f22ac1f976b131e382237039ec5bb68d346d4f7799c07ef"
+  },
+  "PF014841.pdf": {
+    "url": "https://propertyfile.gov.bc.ca/reports/PF014841.pdf",
+    "retrieved_utc": "2026-12-28",
+    "bytes": 2720255,
+    "sha256": "e00e3559f03cdad2f5ba1df20ee6addedf8198f753e1bde6ba51754fcf4833c4"
+  },
+  "pf014812.pdf": {
+    "url": "https://propertyfile.gov.bc.ca/reports/PF014812.pdf",
+    "retrieved_utc": "2026-12-28",
+    "bytes": 64135171,
+    "sha256": "40210167e93337ea653830a95416f8bd7803370b666f4e7246570f9ed4eb2203"
+  }
+}

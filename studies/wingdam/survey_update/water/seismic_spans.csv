@@ -1,0 +1,7 @@
+zone,section,station_m,edge_min_offset_m,edge_max_offset_m,mapped_span_m,upstream4_m,downstream4_m,optical_span_m,source
+18,7,2527.10505,-2.21150,4.92025,7.13175,7.17874,6.41806,13.00000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60
+18,8,2539.11030,-1.72510,2.86254,4.58764,4.99421,4.89212,8.50000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60
+18,9,2551.11555,-1.22941,4.15371,5.38312,5.13793,6.08793,6.50000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60
+18,10,2563.12080,-1.74657,6.40305,8.14963,7.02521,9.23284,8.50000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60
+18,11,2575.12605,-2.65394,8.28331,10.93724,10.19245,11.99576,9.00000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60
+18,12,2587.13130,-2.65092,9.50453,12.15544,12.43561,11.94162,12.25000,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=60

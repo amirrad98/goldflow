@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lightning Creek · GoldFlow survey atlas</title>
+<style>
+:root{--paper:#f6f6f0;--ink:#143937;--muted:#536965;--line:#d4ded6;--teal:#066961;--pale:#e4efe8;--rust:#a74627;--ochre:#9c6309;--amber:#ffbd39;--panel:#fffefa;--water:#337b93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.container{width:min(1336px,94%);margin:auto}
+button,select,input{font:inherit;color:inherit}
+button,select{font-size:14px;cursor:pointer;border-radius:7px;padding:8px 13px;border:1px solid #c3d2c9;background:var(--panel);font-weight:600;line-height:1.34;min-height:36px}
+button:hover,select:hover{border-color:var(--teal);background:#ebf3ec}
+button:disabled{cursor:default;color:#83958d;opacity:.7}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #d5931c;outline-offset:3px}
+button.action,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font:normal clamp(30px,3vw,42px)/1.11 Georgia,"Times New Roman",serif;letter-spacing:-1px}
+h3{font-size:19px;font-weight:650;line-height:1.3}
+h4{font-size:16px}
+.muted,small{color:var(--muted)}small{font-size:13px}
+.row,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+.tag, .field>span:first-child{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.28px;line-height:1.3;color:var(--muted)}
+.top{border-bottom:1px solid #cdd9d0;background:#fffefa}
+.top .container{min-height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:700;font-size:20px;letter-spacing:-.65px}
+.brand svg{width:34px;height:34px}
+.headline{display:flex;gap:16px;align-items:center}
+.place{font-weight:500;font-size:13px;letter-spacing:.1px;padding-left:16px;border-left:1px solid #b8c8bf;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;align-self:stretch;gap:18px}
+.tabs button{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:6px 4px 3px;font-size:14px}
+.tabs button[aria-current=page]{border-bottom-color:var(--teal);color:var(--teal)}
+.tabs button:hover{color:#0b6450}
+.hero{padding:25px 0 19px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hero p{font-size:15px;color:var(--muted);margin-top:7px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field select{padding-right:7px}
+.options{display:flex;gap:10px;flex-wrap:wrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel.padded{padding:20px 22px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+#preview{padding:8px 12px;margin:12px 0 0;background:#fff1d6;border:1px solid #e9cd9d;border-radius:7px}
+.time{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:14px 18px 13px}
+.timeControls{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+#play{min-width:94px;display:flex;gap:7px;align-items:center;justify-content:center}
+#play span,#action span{font-size:12px}
+#stamp{font-size:18px;line-height:1.15;font-weight:650}
+#stamp span{font-size:14px;font-weight:500;color:var(--muted)}
+.hydro{position:relative;min-width:0;width:100%;padding-bottom:1px}
+#hydrograph{width:100%;height:59px;display:block;cursor:crosshair}
+input[type=range]{accent-color:var(--teal);display:block;cursor:pointer;margin:0;width:100%}
+#day{position:absolute;bottom:21px;height:12px}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;gap:2px}
+.labels button{min-height:20px;font-size:12px;padding:3px 2px 1px;font-weight:600;letter-spacing:.05px;border:0;border-radius:2px;background:none;color:var(--muted)}
+.labels button.current{color:var(--teal);background:var(--pale)}
+#when{min-width:178px;border-left:1px solid var(--line);padding-left:18px;display:grid;gap:3px}
+#period{font-weight:650;color:var(--teal);font-size:12px}
+#discharge{font-size:23px;letter-spacing:-.7px;line-height:1.27}
+#discharge small{font-size:15px;letter-spacing:0;color:var(--ink);font-weight:500}
+#date{font-size:12px}
+.tools{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.segments{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.segments button{border:1px solid transparent;color:var(--muted);padding:5px 10px;min-height:32px;font-size:13px;font-weight:600;border-radius:6px;background:transparent}
+.segments button:not([aria-pressed=true]):hover{border-color:var(--line);background:var(--panel)}
+.segments button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.check{font-size:13px;display:flex;align-items:center;gap:6px}
+.check input{width:16px;height:16px;margin:0;accent-color:var(--teal)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 19px}
+.mapname{display:flex;gap:10px;align-items:center}
+.mapname b{display:block;font-size:19px;letter-spacing:-.4px}.mapname small{display:block}
+.square{width:6px;height:40px;border-radius:4px;background:var(--teal)}
+#zone18 .square{background:#a7552d}
+.mapstat{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:5px;font-size:14px;color:var(--muted)}
+.mapstat b{font-size:30px;line-height:1;color:var(--ink);font-weight:650;letter-spacing:-1px}
+.mapstat span{font-variant-numeric:tabular-nums}
+.percent{color:var(--teal);font-weight:700;font-size:15px;display:inline-block;min-width:65px;text-align:center;border-radius:6px;background:var(--pale);padding:4px 8px;margin-left:6px}
+#zone18 .percent{background:#f6e7dc;color:#8f4224}
+.mapframe{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map{width:100%;aspect-ratio:284/168;display:block;cursor:crosshair;touch-action:pan-y}
+.mapnote{padding:10px 16px;min-height:43px;display:flex;align-items:center;font-size:13px;color:var(--muted)}
+.mapnote b{color:var(--ink)}
+.halfstats{font-size:13px;border-top:1px solid var(--line)}
+.halfstats td,.halfstats thead tr:first-child th{padding:6px 12px}
+.halfstats thead tr:first-child th{font-size:12px;color:var(--muted)}
+.halfstats td:last-child{color:var(--teal);font-weight:650}
+#zone18 .halfstats td:last-child{color:var(--rust)}
+@media(max-width:1010px){
+  .halfstats td,.halfstats thead tr:first-child th{padding:6px 7px}
+}
+@media(max-width:470px){
+  .halfstats td,.halfstats thead tr:first-child th{font-size:11px;padding:7px 4px}
+}
+.key{display:flex;align-items:center;gap:10px 19px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.key span{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ffbb30;border:1.4px solid #6b4612}
+.dot.fewer{background:#cd85b3;border-color:#6c325a}
+.dot.lost{background:#e3eced;border-color:#66818b}
+.dot.site{background:#ac3f23;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #ac3f23;border-radius:1px}
+.swatch{display:inline-block;width:51px;height:9px;border-radius:2px;background:linear-gradient(90deg,#9ed7d6,#194b66)}
+#keyPhoto{width:17px;border-top:3px solid #f9fbff;box-shadow:0 0 0 1px #436b75}
+#keySeismic{width:18px;border-top:3px dashed #902764}
+#halfGuide,#guide{font-size:14px;color:var(--muted);line-height:1.55;max-width:1020px}
+#halfGuide strong,#guide b{color:var(--ink)}
+#rankBars{width:100%;height:193px;display:block;margin-top:8px}
+#rankNote{font-size:13.5px;min-height:21px;color:var(--muted)}
+#rankNote b{color:var(--ink)}
+details{font-size:14px;padding:16px 20px}
+summary{cursor:pointer;font-size:15px;font-weight:650}
+details p,details li{max-width:960px;line-height:1.56;color:var(--muted);margin:10px 0 0}
+.details{padding:8px 0}
+.details strong{color:var(--ink)}
+footer{padding:19px 0 28px;margin-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.pathlayout{display:grid;grid-template-columns:minmax(200px,.62fr) minmax(0,1.75fr);gap:16px}
+.pathlayout>.panel{display:grid;grid-template-rows:auto 1fr}
+.pathhead{padding:13px 18px;border-bottom:1px solid var(--line);font-weight:600}
+#overview,#closeup{display:block;width:100%;height:clamp(345px,44vh,550px);background:#cad6c3}
+#pathSelect{max-width:100%}
+#motionHead{align-items:flex-end}
+.controlbox{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:14px 18px}
+#travelRead{font-size:13px;color:var(--muted)}
+#travelTime{font-weight:650;margin-top:2px}
+#pathMeta{color:var(--muted);font-size:14px}
+.call{padding:13px 17px;background:#e7efe8;color:#214d44;font-size:14px;border-radius:9px}
+.tableouter{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #e0e8e2}
+tr:last-child td{border:0}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:650;font-size:12px;letter-spacing:.1px;color:var(--muted);background:#f7f9f4}
+thead tr:first-child th{color:var(--ink);font-size:14px}
+td.focus{font-weight:700}td.positive{color:var(--teal)}td.negative{color:var(--rust)}
+tr.ref td{font-weight:650;color:var(--ink);background:#e7f0e8}
+tr:hover td{background:#f4f5ed}
+.tint8{color:var(--teal)!important}.tint18{color:#9d4f2c!important}
+.note{font-size:14px;color:var(--muted);line-height:1.55}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3 h3{font-size:18px;margin:8px 0}
+.grid3 p{color:var(--muted);font-size:14px}
+#evidencePlate{width:100%;display:block}
+#crossControls{align-items:center;gap:14px 21px;border-top:1px solid var(--line);padding-top:13px}
+#crossControls small{max-width:560px;line-height:1.5;flex:1 1 280px;color:var(--muted)}
+#plates{gap:6px}
+#plates button{font-size:14px;padding:7px 14px}
+.sourceList{display:grid;gap:13px;line-height:1.52}
+.sourceList li{padding-left:6px}
+#caseTable td:first-child{white-space:normal;min-width:210px}
+#checks select{max-width:100%}
+#rankInfo{font-size:13px;color:var(--muted)}
+aside small{line-height:1.45}
+#mapRef{max-width:440px}
+.mobileOnly{display:none}
+@media(max-width:1090px){
+ .time{gap:13px}.hero{flex-wrap:wrap;align-items:flex-start}.maphead{padding:12px;gap:4px}.mapstat b{font-size:24px}.mapstat{font-size:13px}.mapname b{font-size:17px}.percent{font-size:14px;margin-left:0}.mapname small{font-size:12px}
+ .top .container{padding-top:9px}.tabs{gap:12px;min-height:40px}
+ .grid3{grid-template-columns:1fr}
+}
+@media(max-width:840px){
+ .mapgrid{grid-template-columns:1fr}.mapstat b{font-size:28px}.hero{gap:13px;padding:17px 0}.place{max-width:55vw}.time{grid-template-columns:1fr auto;padding:12px 15px}.timeControls{flex-direction:row;align-items:center;gap:9px}.hydro{grid-row:2;grid-column:1/3}#when{min-width:0;padding-left:11px}#date{font-size:12px}.tabs{width:100%;justify-content:space-between}#discharge{font-size:19px}
+ .options{width:100%}.options .field{flex-grow:1}.pathlayout{grid-template-columns:1fr}.pathlayout .panel:first-child{grid-row:2}#overview{height:440px}#closeup{height:300px}.panel.padded{padding:15px}.controlbox{grid-template-columns:auto 1fr;gap:9px}.controlbox>div:nth-child(2){grid-row:2;grid-column:1/3}.controlbox .field{justify-self:end}
+}
+@media(max-width:520px){
+ .container{width:calc(100% - 26px)}.top .container{gap:1px}.brand{font-size:18px}.brand svg{width:30px}.place{padding-left:10px;max-width:none;font-size:11px}.headline{gap:10px}.tabs{gap:2px}.tabs button{font-size:12.5px;padding:6px 2px}.hero p{font-size:14px}.hero h1,.hero h2{font-size:29px}.stack{gap:13px}.mapgrid{gap:13px}.tools{gap:9px}.segments{gap:1px}.segments button{padding:5px 7px;font-size:12.5px}.tools .row{gap:6px}.field select{max-width:100%;font-size:13px;padding-left:8px}.field>span:first-child{font-size:10px}.mapstat b{font-size:24px}.mapstat{font-size:12px;gap:4px;max-width:65%}.mapname b{font-size:16px}.mapname{gap:5px}.mapname small{font-size:11px}.percent{font-size:12px;min-width:0;padding:3px 6px}.mapnote{font-size:12px;min-height:52px;padding:8px 12px}.key{font-size:12px;column-gap:13px}#stamp{font-size:15px}#stamp span{font-size:11px}#play{min-width:76px;padding:7px 6px}.timeControls{gap:6px;flex-wrap:wrap}.time{padding:12px;gap:10px}.labels button{font-size:10px}.stampCol{min-width:64px}#rankBars{height:161px}.field{flex-basis:46%}#plates button{font-size:13px;padding:5px 7px}#pathSelect{width:100%}.mobileOnly{display:block} #motionHead .field{flex-basis:100%}#action{min-width:110px}.sourceList{padding-left:18px}.sourceList li{padding-left:1px}.check{font-size:12px}
+}
+@media(max-width:865px){
+ #caseTable,#caseTable tbody{display:block}
+ #caseTable thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ #caseTable tbody tr{display:grid;grid-template-columns:1fr 1fr .7fr;position:relative;border-bottom:1px solid var(--line);padding:10px 11px 9px;gap:2px}
+ #caseTable tbody tr.ref{background:#e7f0e8}
+ #caseTable td{padding:4px 0;white-space:normal;font-size:13px;text-align:right;border:0}
+ #caseTable td:first-child{grid-column:1/4;min-width:0;text-align:left;font-weight:650;color:var(--ink);font-size:14px;margin-bottom:3px}
+ #caseTable td:nth-child(2),#caseTable td:nth-child(5){text-align:left;white-space:nowrap}
+ #caseTable td:nth-child(2)::before{content:"08  ";color:var(--teal);font-weight:700;white-space:pre}
+ #caseTable td:nth-child(5)::before{content:"18  ";color:var(--rust);font-weight:700;white-space:pre}
+ #caseTable td:nth-child(4)::before,#caseTable td:nth-child(7)::before{content:"Rank "}
+ #caseTable td:nth-child(8){display:none}
+ #caseTable::before{content:"Zone   ·   Held / start   ·   Retained   ·   Rank";display:block;font-size:12px;text-align:left;font-weight:650;padding:12px 10px;background:#ecf1e9}
+}
+#sliceControls label{min-width:0;flex:0 1 auto}
+#sliceControls select{max-width:100%}
+#sliceMap{display:block;width:100%;height:auto;aspect-ratio:284 / 168;background:#e2ebe3}
+#slicePlot{display:block;width:100%;height:300px;touch-action:pan-y}
+#sliceData{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#sliceData>div{padding:12px 17px}
+#sliceData b{display:block;font-size:24px;line-height:1.5;letter-spacing:-.7px}
+#sliceData small{display:block;color:var(--muted)}
+#sliceLegend{display:flex;align-items:center;gap:5px 21px;font-size:13px;margin-bottom:8px;flex-wrap:wrap}
+#sliceLegend span:before{content:"";display:inline-block;width:20px;background:currentColor;height:4px;vertical-align:middle;margin-right:7px}
+#sliceLegend .alt:before{height:0;border-top:2px dashed currentColor}
+#sliceInfo,#slicePosition{font-size:13.5px;color:var(--muted)}
+#sliceInfo{font-weight:550;min-height:20px;margin-top:8px}#slicePlot:focus-visible{outline-offset:0}
+#slicePosition{padding:12px 17px;line-height:1.55}
+#sections .pathlayout{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}
+#sections .pathlayout>.panel{display:block}
+@media(max-width:930px){#sections .pathlayout{grid-template-columns:1fr}#sections .pathlayout>.panel:first-child{grid-row:1}#sections #sliceMap{max-width:480px;margin:0 auto}}
+@media(max-width:520px){#sliceData{gap:6px}#sliceData>div{padding:11px 8px}#sliceData .tag{font-size:10px;letter-spacing:.1px}#sliceData b{font-size:19px}#sliceData small{font-size:12px}#sliceControls{max-width:100%}#slicePlot{height:245px}.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{font-size:clamp(11px,3.05vw,13px);padding:4px 1px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="container spread">
+  <div class="headline"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#084e48"/><path d="M9 32C30 29 9 14 31 9M18 33C39 24 18 20 34 15" fill="none" stroke="#cfe4d4" stroke-linecap="round" stroke-width="2.5"/><circle cx="12" cy="15" r="4.2" fill="#ffc157"/></svg>GoldFlow</div><div class="place">Lightning Creek · Wingdam, BC</div></div>
+  <nav class="tabs" aria-label="Survey atlas"><button data-view="replay" aria-current="page">Flood replay</button><button data-view="paths">Grain paths</button><button data-view="checks">Scenarios</button><button data-view="sections">Sections</button><button data-view="field">Field evidence</button></nav>
+ </div>
+</header>
+<main class="container">
+<div id="preview" hidden>Work in progress · Completed runs only</div>
+<section id="replay">
+ <div class="hero"><div><h1>Which grains stayed put?</h1><p>Track the particles that moved and came to rest by the end of day 2.</p></div>
+  <div class="options">
+   <label class="field"><span>Flow sequence</span><select id="surface"><option value="combined">1939 · LiDAR</option><option value="chronological">1938 → 1939 → 1940</option><option value="relief">1939 · Profile test</option><option value="aligned1938">1938 · LiDAR</option><option value="aligned1940">1940 · LiDAR</option></select></label>
+   <label class="field"><span>Routing</span><select id="method"><option value="linear">2D · continuous shear</option><option value="cell">2D · cell shear</option><option value="reach">Reach average</option></select></label>
+  </div>
+ </div>
+ <div class="stack">
+ <div class="options" id="crossControls" hidden>
+   <label class="field"><span>Channel surface</span><select id="bedShape"><option value="terrain">2024 LiDAR</option><option value="profile">Profile test</option></select></label>
+   <label class="field"><span>Effect of fines</span><select id="bedContact"><option value="combined">Coarse gravel only</option><option value="fines">Block pore entry</option><option value="mobile">Affect entry and scour</option></select></label>
+   <label class="field" id="gateControl"><span>Gravel access test</span><select id="gate"><option value="100">Unrestricted</option><option value="75">75% of baseline</option><option value="50">50% of baseline</option><option value="25">25% of baseline</option><option value="0">Closed</option></select></label>
+   <small id="sedimentNote"></small>
+ </div>
+ <div class="time panel">
+   <div class="timeControls"><div id="stamp" class="stampCol"></div><button class="action" id="play" aria-label="Play or pause the flood sequence">▶ Play</button></div>
+   <div class="hydro"><canvas id="hydrograph" aria-label="Daily discharge for three 35-day windows"></canvas>
+    <input id="day" type="range" min="2" max="105" value="105" step="1" aria-label="Simulation day">
+    <div class="labels"><button data-day="35">Recorded · 35</button><button data-day="70">Replay 1 · 70</button><button data-day="105">Replay 2 · 105</button></div>
+   </div>
+   <div id="when"><span id="period"></span><b id="discharge"></b><small id="date"></small></div>
+ </div>
+ <div class="tools">
+  <div class="row"><span class="tag">Grain size</span><div class="segments" id="sizes"></div></div>
+  <div class="row"><div class="segments" id="layers"><button data-layer="depth" aria-pressed="true">Depth</button><button data-layer="shear">Bed shear</button><button data-layer="bare">Terrain</button></div><label class="check"><input id="showHalves" type="checkbox" checked>Halves</label><label class="check"><input id="showSurvey" type="checkbox" checked>Survey marks</label><label class="check"><input id="showGrains" type="checkbox" checked>Grains</label><label class="check"><input id="showLost" type="checkbox" checked>Restarted</label></div>
+ </div>
+ <div class="mapgrid" id="maps"></div>
+ <div class="key">
+  <span id="keyHeld"><i class="dot"></i><span id="holdLabel">Stayed put</span></span><span id="keyFewer" hidden><i class="dot fewer"></i>Held in this order and fewer than five histories</span><span id="keyLost"><i class="dot lost"></i>Restarted since day 2</span>
+  <span id="keyDepth"><i class="swatch"></i><span id="scaleText"></span></span>
+  <span class="obs"><i class="dot site"></i>Stream sample</span><span class="obs"><i id="keyPhoto"></i>Image span</span><span class="obs"><i id="keySeismic"></i>Seismic line</span>
+ </div>
+ <p id="halfGuide"><strong>Halves.</strong> Each table pools 16 runs. Stayed is the fraction of that half’s day-2 stops still held. Share divides the zone’s remaining grains between its halves. The dashed midpoint is drawn across the model route. <a href="#field-quarters">Compare the six bed tests</a> or <a href="#field-scales">see all twelve cases with pore access</a>.</p>
+ <p id="guide"></p>
+ <div class="panel padded">
+  <div class="spread"><h3>All 20 zones, upstream to downstream</h3><div class="segments" id="metric"><button data-metric="number" aria-pressed="true">Mean count</button><button data-metric="ratio">Fraction retained</button></div></div>
+  <canvas id="rankBars" tabindex="0" aria-label="Zone values. Use left and right arrows to inspect each zone."></canvas>
+  <p id="rankNote"></p><small id="rankInfo">Each zone covers 144 m along the channel. Select a bar to inspect it.</small>
+ </div>
+ <details><summary>How to read the replay</summary>
+ <p><strong>Same grains.</strong> GoldFlow follows 5,000 equal-mass parcels per release experiment. A grain must have moved and stopped by the end of day 2. Any later restart removes it permanently from this count, even if it stops again in the same place. Dots mark its day-2 position. Numbers are averages over 16 runs. Percentages use pooled counts. A dash means no eligible grain.</p>
+ <p><strong>Recorded flows.</strong> Water Survey of Canada station 08KE004 supplies three separate windows. The highest available daily mean in each year falls on day 20. The periods are 4 May to 7 June 1938, 27 April to 31 May 1939 and 24 June to 28 July 1940. The 1939 record includes six estimated days, marked with hollow circles in the full-size chart. Coverage is seasonal. Each experiment begins with one release. Choosing one year repeats that window twice. The three-year option runs each window once in order. Between windows the model skips the gaps and holds the bed and grains fixed. No new particles enter. The gauge record includes the release day before the residence count begins. Water depth and shear come from a steady water solution for each daily discharge. Actual intraday peaks are unknown.</p>
+ <p><strong>Model choices.</strong> Reach routing places grains along the centreline. Two-dimensional routing follows conservative water paths. Cell shear assigns one stress to each triangle. Continuous shear interpolates between vertices. Water colours always show the underlying solver cells. Results also depend on the assumed release, particle shape, sediment movement and how well gaps between stones stay open.</p>
+ <p><strong>Six bed tests.</strong> Select 1938 → 1939 → 1940 and continuous shear to see two channel surfaces and three treatments of the survey’s mineral fractions. The gravel controls assume that the bar descriptions apply to the streambed. Changing those assumptions can change which grains get to each zone by day 2. Check both the starting count and the fraction that stayed.</p>
+ <p><strong>Gravel access.</strong> With coarse gravel, the access percentage multiplies the calculated chance of entry when a grain touches down. Unrestricted leaves the geometric entry probability unchanged. Closed prevents entry but still allows a grain to rest on the surface and be covered as scour recedes. A <a href="https://propertyfile.gov.bc.ca/reports/PF014812.pdf#page=7" target="_blank" rel="noopener">1941 field report</a> describes possible silt sealing. Water seepage cannot establish an entry probability. The percentages are sensitivity tests. The two treatments with fines keep the multiplier at 100%. <a href="#field-access">Compare the five access levels</a>.</p>
+ <p><strong>Five histories.</strong> In the three-year view with continuous shear, 2024 LiDAR and coarse gravel, day 105 highlights grains held in all five tests. Every test starts with the same 1938 window and the same grains. The two later windows are 1939 then 1940, the reverse order, 1939 twice, 1940 twice or 1938 twice. The headline counts and bars use calendar order. Each test redraws scour susceptibility with the first rise at or after each new window. The shared set describes these five model runs for each seed. It cannot estimate a probability in nature.</p>
+ <p><strong>Survey marks.</strong> The diamond marks the 2021 field sample. White lines show apparent water widths on two published aerial images. The dashed line shows part of the 2015 seismic profile. The shaded ground is the 2024 topographic surface in both runs. The profile test lowers the channel surface by up to 0.30 m, using historical shapes. The amount of missing relief is unknown.</p>
+ </details>
+ </div>
+</section>
+<section id="paths" hidden>
+ <div class="hero" id="motionHead"><div><h2>Follow a moving grain</h2><p>Recorded travel segments from one simulation with continuous shear on the 2024 terrain.</p></div>
+ <label class="field"><span>Example particle · seed 42026</span><select id="pathSelect"></select></label></div>
+ <div class="stack">
+ <div class="panel controlbox"><div class="row"><button id="action" class="action">▶ Follow</button><button id="rewind">Restart</button></div>
+ <div><input type="range" id="progress" min="0" max="10000" step="1" aria-label="Elapsed time in motion"><div class="spread"><span id="travelRead"></span><span id="travelTime"></span></div></div>
+ <label class="field"><span>Playback</span><select id="rate"><option value="1">1× speed</option><option value="20">20× speed</option><option value="100" selected>100× speed</option><option value="500">500× speed</option></select></label></div>
+ <div class="pathlayout">
+ <div class="panel"><div class="pathhead">2.88 km study corridor</div><canvas id="overview" aria-label="Complete creek route with the selected trajectory"></canvas></div>
+ <div class="panel"><div class="pathhead spread"><span id="trackTitle">Particle track</span><small id="trackLabel"></small></div><canvas id="closeup" aria-label="Local position and recorded trajectory"></canvas></div>
+ </div>
+ <p id="pathMeta"></p>
+ <div class="call">Playback skips stops. The day and clock jump to the next movement after a rest. The amber line connects recorded positions within each mesh cell. The blue line is the model centreline.</div>
+ </div>
+</section>
+<section id="checks" hidden>
+ <div class="hero"><div><h2>What changes the comparison?</h2><p>Vary one or more modelling assumptions while keeping the same 16 release seeds.</p></div>
+ <div class="options"><label class="field"><span>Routing</span><select id="scenarioMethod"><option value="linear">2D · continuous shear</option><option value="cell">2D · cell shear</option><option value="reach">Reach average</option></select></label>
+ <label class="field"><span>Window</span><select id="compareWindow"><option value="105">Full 105 days</option><option value="28">First 28 days</option></select></label></div></div>
+ <div class="stack">
+  <div class="call" id="insight"></div>
+  <div class="panel tableouter"><table id="caseTable"><thead><tr><th>All five sizes</th><th colspan="3" class="tint8">Zone 08</th><th colspan="3" class="tint18">Zone 18</th><th>More held</th></tr>
+   <tr><th>Model or sensitivity</th><th>Held / start</th><th>Retained</th><th>Rank</th><th>Held / start</th><th>Retained</th><th>Rank</th><th>Zone</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="tableNote"></p>
+  <div class="stack" id="arrivalTest" hidden>
+   <div class="hero">
+    <div><h3>What if the gold arrives before the floods?</h3>
+     <p>The first 48 hours set the starting group. The same three full 1939 flow cycles follow in every test. The count still excludes any grain that restarts.</p>
+    </div>
+    <label class="field"><span>After release</span><select id="arrivalEnd"><option value="37">One cycle</option><option value="72">Two cycles</option><option value="107" selected>Three cycles</option></select></label>
+   </div>
+   <div class="panel tableouter"><table id="arrivalTable" aria-label="Controlled release sensitivity with 2D continuous shear">
+    <thead><tr><th>Bed surface</th><th>Starting flow (m³/s)</th><th class="tint8">08 · Held / start</th><th>Retained</th><th class="tint18">18 · Held / start</th><th>Retained</th></tr></thead><tbody></tbody>
+   </table></div>
+   <small>Separate 2D continuous-shear test, 16 runs per row. The control repeats the first two gauge days before the cycles. The other rows hold one <a href="https://publications.gc.ca/collections/collection_2020/eccc/en40/En40-936-1988-eng.pdf#page=7">June 1987 field reading</a> steady for two days. The imposed duration and sequence are hypothetical.</small>
+  </div>
+  <details open><summary>What each comparison tests</summary><div class="details" id="modelNotes"></div></details>
+ </div>
+</section>
+<section id="sections" hidden>
+ <div class="hero"><div><h2>Across the creek</h2><p>Compare two modelled beds, historical high-water marks and visible water in aerial images.</p></div></div>
+ <div class="stack">
+  <div class="row" id="sliceControls">
+   <label class="field"><span>Location</span><select id="sliceSite"></select></label>
+   <label class="field"><span>Water flow</span><select id="sliceFlow"></select></label>
+   <label class="field"><span>Simulated water over</span><select id="sliceBed"><option value="area">2024 LiDAR terrain</option><option value="relief">Historical profile test</option></select></label>
+   <button id="slicePeak">Show 1939 peak</button>
+   <button id="sliceZoom" aria-pressed="false">Zoom to centre</button>
+  </div>
+  <div id="sliceData" aria-live="polite"></div>
+  <div class="pathlayout">
+   <div class="panel padded">
+    <div id="sliceLegend"><span style="color:#286d90">Connected water</span><span style="color:#684b32" id="solidBed">Terrain</span><span class="alt" style="color:#ae5521" id="altBed">Alternative</span></div>
+    <canvas id="slicePlot" tabindex="0" aria-label="Model cross-section. Point at the graph or use arrow keys to read the estimated depth."></canvas>
+    <div id="sliceInfo"></div>
+   </div>
+   <div class="panel"><div class="pathhead" id="sliceName"></div><canvas id="sliceMap" aria-label="Cross-section locator on the 2024 terrain"></canvas><div id="slicePosition"></div></div>
+  </div>
+  <div class="call" id="sliceSource"></div>
+  <details class="panel"><summary>How to read the cross-sections</summary>
+   <p>Each of the 24 lines crosses the creek at right angles to its local direction. Looking upstream, the right bank is on the left of the plot. Offsets measure distance from the model centreline. Elevations use the terrain grid’s vertical reference. The two axes use different scales. Steps mark triangular cell boundaries. Water depth and terrain are constant inside each cell.</p>
+   <p>The width through the centreline measures one continuous band of connected water. Total width adds any other connected water on this 140 m line. The reported widths cover the whole section at either zoom level. Neither is a field reading. Change the terrain to see how an assumed depression affects both. The two surfaces use the same axes at a given flow.</p>
+   <p>The September flows predate the habitat card by 57 years. June 1987 gives two field readings. Other flows use the 1938, 1939 and 1940 gauge windows. Each flow appears once, labelled with its first occurrence. Only converged flows available on both surfaces appear here. No flow has been assigned to either photograph.</p>
+   <p>BC’s 1:20,000 TRIM mapping is based on apparent high-water marks. The purple bracket uses the derived width and centre offset, rounded to 0.1 m. The green bracket is visible water on a separate image, available for sections 7–12. At close zoom the ends can extend off screen. Overlap divides the length common to the modelled wet intervals and the 1996 mapped span by the length of their union. Position errors, different flows and changes to the creek can all reduce it. Neither source measures the underwater bed.</p>
+  </details>
+ </div>
+</section>
+<section id="field" hidden>
+ <div class="hero"><div><h2>What was measured here?</h2><p>Public observations, historical drawings and the assumptions needed to use them.</p></div></div>
+ <div class="stack">
+  <div class="grid3">
+  <div class="panel padded"><span class="tag">Channel shape</span><h3>No verified modern soundings</h3><p>The downstream halves of the two zones have median visible water spans of about 14 m and 9 m. A 1995 upstream card gives ground estimates of local depths. The water level at each survey is unknown.</p></div>
+  <div class="panel padded"><span class="tag">Sediment</span><h3>One bar inside Zone 08</h3><p>Sample 59503 records 40% cobbles and 30% pebbles. The nearest bars bracketing Zone 18 both have 40% cobbles and 20% pebbles. Local mixtures are inferred from field classes.</p></div>
+  <div class="panel padded"><span class="tag">Subsurface</span><h3>Deep rock at one crossing</h3><p>The 2015 seismic interpretation shows about 36 m of cover in Zone 18. A 1959 study also indicates deep rock near Zone 08. No surveyed fracture opening on the modern bed could be verified in either zone. The replay assigns no rock slots.</p></div>
+  </div>
+  <div class="segments" id="plates"></div>
+  <div class="panel"><img id="evidencePlate" alt="Survey diagram"></div>
+  <details open><summary>Records and limits</summary>
+   <ol class="sourceList">
+   <li>The <a href="https://catalogue.data.gov.bc.ca/dataset/d08b2795-d192-4377-8056-eccef50296e6">GeoBC survey</a> of June 2024 used a near-infrared laser. Returns over water can measure the surface. On their own they cannot establish depth.</li>
+   <li>The <a href="https://propertyfile.gov.bc.ca/reports/PF014838.pdf">1938 plan</a> locates drawings <a href="https://propertyfile.gov.bc.ca/reports/PF014812.pdf#page=95">G</a> about 75 m above Zone 08 and <a href="https://propertyfile.gov.bc.ca/reports/PF014812.pdf#page=88">I</a> within Zone 18. The profile sensitivity uses their relative shape, scaled using the <a href="https://a100.gov.bc.ca/pub/acat/documents/r7460/FishHabitatInventoryofSwiftRvrWatershed1995-CA964_1153506896825_373a51358c6047808e2bebf423781f28.pdf#page=19">1995 field card</a>. Neither drawing supplies a modern depth.</li>
+   <li><a href="https://apps.nrs.gov.bc.ca/pub/aris/Report/39999.pdf/#page=171">Zone 08 image</a> and <a href="https://apps.nrs.gov.bc.ca/pub/aris/Report/35196.pdf/#page=27">Zone 18 image</a>. Six readable sections in each. The image date is unknown in Zone 08. The other is from June 2014.</li>
+   <li>The <a href="https://apps.nrs.gov.bc.ca/pub/aris/Report/00292.pdf/#page=19">1959 seismic plan</a> marks minimum cover of 45 m and 62 m near Zone 08. Uncertain placements and weak arrivals prevent transfer to the modern bed. See the <a href="https://apps.nrs.gov.bc.ca/pub/aris/Report/00292.pdf/#page=8">original cautions</a>.</li>
+   <li><a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/40787">ARIS 40787</a> reports six 2021 stream sites, all with no exposed bedrock at the sample. The <a href="https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=65">2015 seismic line</a> is a local geophysical interpretation. None of 44 regional fracture and joint readings falls on this water grid.</li>
+   <li><a href="https://publications.gc.ca/collections/collection_2020/eccc/en40/En40-936-1988-eng.pdf#page=7">Environment Canada, 16 June 1987</a> reports 3.95 m³/s at 9.5 °C upstream and 4.70 m³/s at 11 °C downstream of the property. The measurements bracket both zones on the map. A single visit gives no flood-time inflow estimate.</li>
+   <li><a href="https://wateroffice.ec.gc.ca/report/data_availability_e.html?parameter_type=Flow&amp;station=08KE004&amp;type=historical">Station 08KE004</a> supplies discharge. The <a href="https://bcmoe-prod.aquaticinformatics.net/Data/Location/Summary/Location/LIG001/Interval/Latest">LIG001 logger</a> supplies a separate spring temperature test from a different year farther downstream.</li>
+   </ol>
+  </details>
+ </div>
+</section>
+<footer class="spread"><div>GoldFlow · Experimental transport model · No estimate of gold grade or recoverable mass</div><div>GeoBC · BC Geological Survey · ECCC · EPSG:3157</div></footer>
+</main>
+<script>const DATA=/*DATA*/;</script>
+<script>/*APPLICATION*/</script>
+</body></html>

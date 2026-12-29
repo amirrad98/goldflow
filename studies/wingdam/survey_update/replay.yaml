@@ -1,0 +1,19 @@
+# Experimental mixed contact model. No calibrated fracture availability or sediment supply.
+base_config: ../wingdam.yaml
+daily_file: ../derived/daily.csv
+station: 08KE004
+start_date: 1939-04-27
+end_date: 1939-05-31
+anchor_date: 1939-04-28
+blocks: 3
+refresh_between_blocks: true
+release_window_s: 172800
+host_profile: gravel/site5_card.csv
+surface_classes:
+  - {fraction_column: coarse_pebble, lower_m: 0.002, upper_m: 0.064}
+  - {fraction_column: coarse_cobble, lower_m: 0.064, upper_m: 0.256}
+open_fraction: 1
+layers: 1
+scour_span_m: 150
+pockets: []
+hydraulic_file: ../../../outputs/wingdam_surveys/flow/fields.csv

@@ -1,0 +1,82 @@
+{
+  "mode": "synthetic",
+  "crs": "LOCAL",
+  "datasets": {
+    "elevation": {
+      "source": "goldflow.terrain.synthetic",
+      "licence": "generated fixture",
+      "units": "m",
+      "resolution_m": 1.0,
+      "provenance": "synthetic",
+      "history": [
+        "Analytic valley with prescribed network"
+      ]
+    },
+    "network": {
+      "source": "designed reaches",
+      "licence": "generated fixture",
+      "units": "SI",
+      "resolution_m": null,
+      "provenance": "synthetic",
+      "history": []
+    },
+    "boreholes": {
+      "source": "generated",
+      "licence": "generated fixture",
+      "units": "m, g/t",
+      "resolution_m": null,
+      "provenance": "synthetic",
+      "history": [
+        "Aligned with LOCAL"
+      ]
+    },
+    "geology": {
+      "source": "generated",
+      "licence": "generated fixture",
+      "units": "m",
+      "resolution_m": null,
+      "provenance": "synthetic",
+      "history": [
+        "Aligned with LOCAL"
+      ]
+    },
+    "geophysics": {
+      "source": "generated",
+      "licence": "generated fixture",
+      "units": "ohm m",
+      "resolution_m": null,
+      "provenance": "synthetic",
+      "history": [
+        "Aligned with LOCAL"
+      ]
+    },
+    "bedrock": {
+      "source": "boreholes",
+      "licence": "generated fixture",
+      "units": "m",
+      "resolution_m": 1.0,
+      "provenance": "interpolated",
+      "history": [
+        "IDW using confirmed contacts only"
+      ]
+    }
+  },
+  "states": {
+    "UNRELEASED": 0,
+    "SUSPENDED": 1,
+    "BEDLOAD": 2,
+    "DEPOSITED": 3,
+    "TRAPPED": 4,
+    "EXITED": 5
+  },
+  "software": {
+    "python": "3.12.11",
+    "goldflow": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2",
+    "pyproj": "3.8.0",
+    "shapely": "2.2.0"
+  }
+}

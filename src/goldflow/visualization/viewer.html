@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GoldFlow · Transport experiment</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #163833;
+        --muted: #586e67;
+        --line: #dce3de;
+        --paper: #f3f5f1;
+        --teal: #087665;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 24px 3.2%;
+      }
+      header,
+      nav,
+      .row,
+      .tools,
+      .key,
+      .controls,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        padding-bottom: 21px;
+      }
+      header b {
+        font-size: 24px;
+        letter-spacing: -1px;
+      }
+      header span {
+        font-size: 14px;
+        color: var(--muted);
+        border-left: 1px solid #b8c6bc;
+        padding-left: 16px;
+      }
+      header small {
+        margin-left: auto;
+        color: #785110;
+        background: #fbebc1;
+        padding: 7px 10px;
+        border-radius: 4px;
+      }
+      small,
+      h3 {
+        font-size: 11px;
+        letter-spacing: 1.3px;
+        font-weight: 650;
+        text-transform: uppercase;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2.15fr) minmax(315px, 1fr);
+        gap: 18px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      section {
+        padding: 18px 20px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.35px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        color: var(--muted);
+        margin: 0;
+      }
+      nav {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 14px 18px;
+      }
+      button,
+      select,
+      label,
+      input {
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: transparent;
+        color: inherit;
+        border: 0;
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 550;
+        padding: 7px 10px;
+      }
+      button:hover,
+      select:hover,
+      .choice:hover {
+        background: #eef3ed;
+      }
+      button[aria-pressed="true"],
+      #play {
+        color: white;
+        background: var(--ink);
+      }
+      select {
+        border: 1px solid var(--line);
+        font-size: 13px;
+        max-width: 160px;
+      }
+      .tools,
+      .key {
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+        padding: 11px 18px;
+      }
+      .tools {
+        border-top: 1px solid var(--line);
+      }
+      input {
+        accent-color: var(--teal);
+        vertical-align: middle;
+      }
+      .tools input {
+        margin: 0 5px 0 0;
+      }
+      .tools a {
+        margin-left: auto;
+        color: var(--teal);
+      }
+      #map {
+        display: block;
+        width: 100%;
+        height: clamp(290px, 36vw, 500px);
+        cursor: crosshair;
+        background: #edf1ea;
+      }
+      #stage {
+        position: relative;
+      }
+      #tooltip {
+        pointer-events: none;
+        position: absolute;
+        background: #112e2bee;
+        color: white;
+        border-radius: 7px;
+        padding: 9px 12px;
+        font-size: 12px;
+        white-space: pre-line;
+        line-height: 1.6;
+      }
+      #key {
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 12px;
+        min-height: 41px;
+      }
+      i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      .controls {
+        border-top: 1px solid var(--line);
+        padding: 13px 18px;
+        gap: 8px;
+      }
+      #seek {
+        flex: 1;
+        min-width: 36px;
+      }
+      #time {
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      #play {
+        min-width: 81px;
+      }
+      .row {
+        justify-content: space-between;
+      }
+      .muted,
+      footer {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+        text-align: right;
+      }
+      th {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      th,
+      td {
+        padding: 8px 6px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        padding: 0;
+        text-transform: capitalize;
+        text-align: left;
+      }
+      .choice {
+        cursor: pointer;
+        border-top: 1px solid var(--line);
+      }
+      .active {
+        background: #e3f3eb;
+        color: #066955;
+        font-weight: 600;
+        box-shadow: inset 3px 0 var(--teal);
+      }
+      #sizes .row {
+        font-size: 13px;
+        margin: 11px 0;
+      }
+      #sizes b {
+        min-width: 58px;
+        text-align: right;
+      }
+      #sizes span {
+        width: 61px;
+      }
+      .track {
+        flex: 1;
+        background: #eef2ed;
+        height: 8px;
+        border-radius: 2px;
+      }
+      .fill {
+        height: 100%;
+        background: #158274;
+        border-radius: 2px;
+      }
+      .budget {
+        display: flex;
+        height: 12px;
+        overflow: hidden;
+        border-radius: 4px;
+        margin: 15px 0;
+      }
+      #balance .row {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      footer {
+        justify-content: space-between;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      #surveyKey {
+        font-size: 12px;
+        padding: 0 18px 10px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+        #map {
+          height: 50vw;
+        }
+      }
+      @media (max-width: 570px) {
+        main {
+          padding: 12px 6px;
+        }
+        header span,
+        #speed {
+          display: none;
+        }
+        nav,
+        .controls,
+        .tools,
+        .key {
+          padding: 10px;
+          gap: 5px;
+        }
+        #time {
+          font-size: 10px;
+        }
+        #play {
+          min-width: 63px;
+          padding: 8px 4px;
+        }
+        button {
+          font-size: 12px;
+        }
+        #map {
+          height: 62vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#123d36" />
+          <path
+            d="M4 16 Q11 10 20 16 T36 16 M4 22 Q11 16 20 22 T36 22 M4 28 Q11 22 20 28 T36 28"
+            fill="none"
+            stroke="#f7cf76"
+            stroke-width="2"
+          />
+          <circle cx="27" cy="9" r="3" fill="#f7cf76" />
+        </svg>
+        <b>GoldFlow</b><span>Placer transport</span><small id="mode"></small>
+      </header>
+      <div class="grid">
+        <div class="panel" style="align-self: start">
+          <nav>
+            <div id="layers">
+              <button>Particles</button><button>Accumulation</button><button>Bed shear</button>
+            </div>
+            <select id="grain" aria-label="Grain diameter">
+              <option value="">All sizes</option>
+            </select>
+          </nav>
+          <div id="stage">
+            <canvas id="map" aria-label="Terrain and creek network"></canvas>
+            <div hidden id="tooltip"></div>
+          </div>
+          <div class="key" id="key"></div>
+          <div class="controls" id="playback">
+            <button id="play">▶ Play</button
+            ><button id="restart" aria-label="Restart" title="Restart">↺</button
+            ><input type="range" min="0" id="seek" aria-label="Time" /><span id="time"></span
+            ><select id="speed" aria-label="Playback rate">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="tools">
+            <label><input type="checkbox" checked id="relief" />Terrain</label
+            ><label><input type="checkbox" checked id="water" />Channel</label
+            ><label><input type="checkbox" id="holes" />Boreholes</label
+            ><label><input type="checkbox" id="formations" />Formations</label
+            ><label><input type="checkbox" id="survey" />Geophysics</label
+            ><a id="section" href="section.html" target="_blank">Cross-section ↗</a>
+          </div>
+          <div id="surveyKey" hidden></div>
+        </div>
+        <aside>
+          <section class="panel">
+            <h2>Flow scenarios</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>m³/s</th>
+                  <th>Mean path</th>
+                  <th>Exited</th>
+                </tr>
+              </thead>
+              <tbody id="flows"></tbody>
+            </table>
+          </section>
+          <section class="panel">
+            <div class="row"><h2>Travel by grain size</h2></div>
+            <h3>Mean distance · metres</h3>
+            <div id="sizes"></div>
+          </section>
+          <section class="panel">
+            <div class="row">
+              <h2 style="margin: 0">Final mass</h2>
+              <span id="total"></span>
+            </div>
+            <div class="budget" id="bar"></div>
+            <div id="balance"></div>
+          </section>
+        </aside>
+      </div>
+      <footer><span id="note"></span><span>Uncalibrated simulation · No grade estimates</span></footer>
+    </main>
+    <script>
+      "use strict";
+      const D = __PAYLOAD__;
+      const $ = (s) => document.getElementById(s),
+        canvas = $("map"),
+        c = canvas.getContext("2d"),
+        img = new Image();
+      const color = ["#aab6ad", "#fff4b2", "#ffab24", "#f87d56", "#df547d", "#c1ccc9"];
+      const names = ["Unreleased", "Suspended", "Bedload", "Deposited", "Trapped", "Exited"];
+      const [x0, y0, x1, y1] = D.box,
+        dx = x1 - x0,
+        dy = y0 - y1;
+      let run,
+        frame = 0,
+        layer = 0,
+        timer = null,
+        scale,
+        ox,
+        oy,
+        W,
+        H;
+      const X = (x) => ox + (x - x0) * scale,
+        Y = (y) => oy + (y0 - y) * scale;
+      const fmt = (v) => Number(v.toPrecision(4)).toString(),
+        mark = (text, col) => '<span><i style="background:' + col + '"></i>' + text + "</span>";
+      const heat = (r) => "hsl(" + (49 - 46 * r) + " 93% " + (82 - 37 * r) + "%)";
+      const massMax = Math.max(...D.cases.map((a) => a.mass.reduce((x, y) => Math.max(x, y), 0)));
+      const shearMax = Math.max(...D.cases.map((a) => a.shear.reduce((x, y) => Math.max(x, y), 0)));
+      const maxDist = Math.max(1, ...D.cases.flatMap((a) => a.sorting.map((d) => d.mean_distance_m)));
+      const vals = D.points.map((p) => p[2]),
+        vMin = Math.min(...vals),
+        vMax = Math.max(...vals);
+      $("mode").textContent = D.mode === "synthetic" ? "Synthetic creek" : "Real terrain";
+      $("section").hidden = D.embedded || (!D.holes.length && !D.points.length);
+      for (const [id, v] of Object.entries({
+        holes: D.holes,
+        formations: D.boundaries,
+        survey: D.points,
+      }))
+        $(id).parentNode.hidden = !v.length;
+      if (D.embedded) document.querySelector("main").style.padding = "12px";
+      const sizeLabel = (d) => fmt(d) + " mm";
+      D.cases[0].sorting.forEach((d) =>
+        $("grain").add(new Option(sizeLabel(d.diameter_mm), d.diameter_mm)),
+      );
+      function selectCase(idx) {
+        run = D.cases[idx];
+        const s = run.summary;
+        Array.from($("flows").children).forEach((tr, i) => tr.classList.toggle("active", i === idx));
+        $("sizes").innerHTML = run.sorting
+          .map(
+            (d) =>
+              '<div class="row"><span>' +
+              sizeLabel(d.diameter_mm) +
+              '</span><div class="track"><div class="fill" style="width:' +
+              (100 * d.mean_distance_m) / maxDist +
+              '%"></div></div><b>' +
+              d.mean_distance_m.toFixed(1) +
+              "</b></div>",
+          )
+          .join("");
+        $("total").textContent = fmt(s.initial_kg) + " kg";
+        $("balance").innerHTML = $("bar").innerHTML = "";
+        for (const [k, val, col] of [
+          ["Deposited", s.deposited_kg, "#db992b"],
+          ["Trapped", s.trapped_kg, "#b65f41"],
+          ["In motion", s.suspended_kg + s.bedload_kg, "#148679"],
+          ["Exited", s.exited_kg, "#a5b8bd"],
+          ["Unreleased", s.unreleased_kg, "#e4e7e0"],
+        ]) {
+          if (k === "Unreleased" && !val) continue;
+          $("bar").innerHTML +=
+            '<div style="background:' + col + ";width:" + (100 * val) / s.initial_kg + '%"></div>';
+          $("balance").innerHTML +=
+            '<div class="row">' + mark(k, col) + "<b>" + fmt(val) + " kg</b></div>";
+        }
+        $("seek").max = run.times.length - 1;
+        $("note").textContent =
+          D.project +
+          " · " +
+          D.crs +
+          " · " +
+          s.count.toLocaleString() +
+          " parcels · " +
+          run.ids.length +
+          " sampled for playback";
+        draw();
+      }
+      D.cases.forEach((a, i) => {
+        const tr = document.createElement("tr"),
+          s = a.summary;
+        tr.className = "choice";
+        tr.innerHTML =
+          "<td><button></button></td><td>" +
+          s.discharge_m3_s +
+          "</td><td>" +
+          s.mean_distance_m.toFixed(1) +
+          " m</td><td>" +
+          ((100 * s.exited_kg) / s.initial_kg).toFixed(1) +
+          "%</td>";
+        tr.querySelector("button").textContent = a.name.replaceAll("_", " ");
+        tr.onclick = () => selectCase(i);
+        $("flows").append(tr);
+      });
+      function line(a, b, width, stroke) {
+        c.beginPath();
+        c.moveTo(X(a[0]), Y(a[1]));
+        c.lineTo(X(b[0]), Y(b[1]));
+        c.lineWidth = width;
+        c.strokeStyle = stroke;
+        c.stroke();
+      }
+      function dot(x, y, r, fill, stroke) {
+        c.beginPath();
+        c.arc(X(x), Y(y), r, 0, Math.PI * 2);
+        c.fillStyle = fill;
+        c.fill();
+        if (stroke) {
+          c.lineWidth = 1;
+          c.strokeStyle = stroke;
+          c.stroke();
+        }
+      }
+      function formation(g) {
+        if (g.type === "LineString" || g.type === "MultiLineString") {
+          const lines = g.type === "LineString" ? [g.coordinates] : g.coordinates;
+          for (const points of lines)
+            for (let i = 1; i < points.length; i++) line(points[i - 1], points[i], 2, "#ffe7ce");
+          return;
+        }
+        if (!["Polygon", "MultiPolygon"].includes(g.type)) return;
+        const polygons = g.type === "MultiPolygon" ? g.coordinates : [g.coordinates];
+        for (const rings of polygons) {
+          c.beginPath();
+          for (const ring of rings) {
+            ring.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))));
+            c.closePath();
+          }
+          c.fillStyle = "#ffe5b982";
+          c.fill("evenodd");
+          c.lineWidth = 1.4;
+          c.strokeStyle = "#ffe7ce";
+          c.stroke();
+        }
+      }
+      function visible(i) {
+        const state = run.states[frame][i];
+        return (
+          state > 0 && state < 5 && (!$("grain").value || run.sizes[i] === Number($("grain").value))
+        );
+      }
+      function draw() {
+        if (!run || !W) return;
+        c.clearRect(0, 0, W, H);
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        if ($("relief").checked && img.naturalWidth) c.drawImage(img, ox, oy, dx * scale, dy * scale);
+        if ($("formations").checked) D.boundaries.forEach(formation);
+        if ($("water").checked || layer) {
+          for (const pass of [0, 1])
+            D.start.forEach((a, i) => {
+              const b = D.end[i],
+                w = Math.max(5, D.width[i] * scale);
+              let col = "#21556a";
+              if (layer)
+                col =
+                  layer === 1
+                    ? heat(Math.sqrt(run.mass[i] / (massMax || 1)))
+                    : heat(run.shear[i] / (shearMax || 1));
+              line(a, b, w + (pass ? 0 : 2.4), pass ? col : "#103b43");
+            });
+        }
+        if (!layer) {
+          for (const moving of [false, true])
+            run.xy[frame].forEach(([x, y], i) => {
+              const s = run.states[frame][i];
+              if (!visible(i) || s < 3 !== moving) return;
+              dot(x, y, moving ? 3.1 : 2.1, color[s], moving ? "#86601a" : null);
+            });
+        }
+        if ($("survey").checked)
+          D.points.forEach(([x, y, v]) =>
+            dot(
+              x,
+              y,
+              3,
+              "hsl(" + (272 - (97 * (v - vMin)) / (vMax - vMin || 1)) + " 84% 70%)",
+              "#18312c",
+            ),
+          );
+        if ($("holes").checked) {
+          const labels = [];
+          D.holes.forEach(([x, y, id]) => {
+            dot(x, y, 5, "white", "#142c26");
+            dot(x, y, 2, "#142c26");
+            c.font = "600 11px system-ui";
+            const length = c.measureText(id).width;
+            const left = X(x) + length + 12 < W ? X(x) + 8 : X(x) - length - 8;
+            const right = left + length;
+            const baseline = [-7, 12, -25, 30, -43, 48, -61, 66]
+              .map((delta) => Y(y) + delta)
+              .find((y0) => y0 > 12 && y0 < H - 4 &&
+                !labels.some(([l, r, b]) => left < r + 4 && right > l - 4 && Math.abs(b - y0) < 15));
+            if (baseline === undefined) return;
+            labels.push([left, right, baseline]);
+            if (Math.abs(baseline - Y(y)) > 14) {
+              c.beginPath();
+              c.moveTo(X(x), Y(y));
+              c.lineTo(left > X(x) ? left : right, baseline - 3);
+              c.strokeStyle = "#182a29";
+              c.lineWidth = 1;
+              c.stroke();
+            }
+            c.fillStyle = "white";
+            c.strokeStyle = "#182a29";
+            c.lineWidth = 3;
+            c.strokeText(id, left, baseline);
+            c.fillText(id, left, baseline);
+          });
+        }
+        c.fillStyle = "#15332ee6";
+        c.fillRect(14, 14, 141, 31);
+        c.fillStyle = "white";
+        c.font = "600 13px system-ui";
+        c.fillText(
+          run.name.replaceAll("_", " ").toUpperCase() + "  ·  " + run.summary.discharge_m3_s + " m³/s",
+          24,
+          34,
+          121,
+        );
+        c.fillStyle = "#143831";
+        c.fillText("N", W - 29, 24);
+        c.beginPath();
+        c.moveTo(W - 24, 29);
+        c.lineTo(W - 30, 48);
+        c.lineTo(W - 24, 44);
+        c.lineTo(W - 18, 48);
+        c.fill();
+        const interval = 10 ** Math.floor(Math.log10(105 / scale));
+        const length = [5, 2, 1].find((n) => n * interval * scale <= 105) * interval;
+        c.fillStyle = "#ffffffe0";
+        c.fillRect(14, H - 43, length * scale + 20, 32);
+        c.fillStyle = "#163833";
+        c.fillRect(24, H - 22, length * scale, 2);
+        c.font = "11px system-ui";
+        c.fillText(fmt(length) + " m", 24, H - 27);
+        if ($("relief").checked) {
+          const grad = c.createLinearGradient(W - 164, 0, W - 18, 0);
+          ["#2d5a52", "#729579", "#b3b685", "#eadcba"].forEach((v, i) => grad.addColorStop(i / 3, v));
+          c.fillStyle = "#ffffffe0";
+          c.fillRect(W - 174, H - 43, 160, 32);
+          c.fillStyle = grad;
+          c.fillRect(W - 166, H - 24, 144, 7);
+          c.fillStyle = "#143831";
+          c.fillText(
+            D.z[0].toFixed(1) + " – " + D.z[1].toFixed(1) + " m elevation",
+            W - 166,
+            H - 28,
+            144,
+          );
+        }
+        $("seek").value = frame;
+        $("time").textContent = fmt(run.times[frame]) + " / " + fmt(run.times.at(-1)) + " s";
+      }
+      function resize() {
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        const ratio = devicePixelRatio || 1;
+        canvas.width = W * ratio;
+        canvas.height = H * ratio;
+        c.scale(ratio, ratio);
+        scale = Math.min(W / dx, H / dy);
+        ox = (W - dx * scale) / 2;
+        oy = (H - dy * scale) / 2;
+        draw();
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "▶ Play";
+      }
+      function setLayer(i) {
+        stop();
+        layer = i;
+        [...$("layers").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+        $("playback").hidden = !!i || !D.animated;
+        $("grain").hidden = !!i;
+        $("key").innerHTML = i
+          ? '<span style="background:linear-gradient(90deg,' +
+            heat(0) +
+            "," +
+            heat(1) +
+            ');width:80px;height:10px"></span> 0 – ' +
+            (i === 1
+              ? fmt(massMax) + " kg per reach · final deposited + trapped · √ scale"
+              : fmt(shearMax) + " Pa · boundary shear")
+          : [1, 2, 3, 4].map((k) => mark(names[k], color[k])).join("");
+        draw();
+      }
+      [...$("layers").children].forEach((b, i) => (b.onclick = () => setLayer(i)));
+      $("play").onclick = () => {
+        if (timer) return stop();
+        if (frame === run.times.length - 1) frame = 0;
+        $("play").textContent = "Ⅱ Pause";
+        timer = setInterval(
+          () => {
+            frame++;
+            draw();
+            if (frame >= run.times.length - 1) stop();
+          },
+          Math.max(25, 16000 / run.times.length) / Number($("speed").value),
+        );
+      };
+      $("speed").onchange = () => {
+        if (timer) {
+          stop();
+          $("play").click();
+        }
+      };
+      $("restart").onclick = () => {
+        stop();
+        frame = 0;
+        draw();
+      };
+      $("seek").oninput = (e) => {
+        stop();
+        frame = Number(e.target.value);
+        draw();
+      };
+      document.querySelectorAll(".tools input,#grain").forEach(
+        (el) =>
+          (el.onchange = () => {
+            $("surveyKey").hidden = !$("survey").checked;
+            $("surveyKey").textContent = D.units + " · purple " + fmt(vMin) + " to cyan " + fmt(vMax);
+            draw();
+          }),
+      );
+      canvas.onpointermove = (e) => {
+        const u = e.offsetX,
+          v = e.offsetY,
+          tip = $("tooltip");
+        let best = 18,
+          text = "";
+        D.start.forEach(([x, y], i) => {
+          const [a, b] = D.end[i],
+            vx = X(a) - X(x),
+            vy = Y(b) - Y(y);
+          const t = Math.max(0, Math.min(1, ((u - X(x)) * vx + (v - Y(y)) * vy) / (vx * vx + vy * vy)));
+          const dist = Math.hypot(u - X(x) - vx * t, v - Y(y) - vy * t);
+          if (dist < best) {
+            best = dist;
+            text =
+              "Reach " +
+              i +
+              " · " +
+              fmt(D.width[i]) +
+              " m wide\nDepth " +
+              fmt(run.depth[i]) +
+              " m · " +
+              fmt(run.velocity[i]) +
+              " m/s\nShear " +
+              fmt(run.shear[i]) +
+              " Pa\nFinal resting mass " +
+              fmt(run.mass[i]) +
+              " kg";
+          }
+        });
+        const reachText = text;
+        best = 6;
+        if (!layer)
+          run.xy[frame].forEach(([x, y], i) => {
+            const d = Math.hypot(u - X(x), v - Y(y));
+            if (visible(i) && d < best) {
+              best = d;
+              text =
+                "Parcel " +
+                run.ids[i] +
+                " · " +
+                sizeLabel(run.sizes[i]) +
+                "\n" +
+                names[run.states[frame][i]] +
+                " at " +
+                fmt(run.times[frame]) +
+                " s\n" +
+                reachText;
+            }
+          });
+        if ($("survey").checked)
+          D.points.forEach(([x, y, val]) => {
+            if (Math.hypot(u - X(x), v - Y(y)) < 5) text = D.units + " · " + fmt(val);
+          });
+        tip.hidden = !text;
+        tip.textContent = text;
+        tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth - 5, u + 12)) + "px";
+        tip.style.top = Math.max(0, Math.min(H - tip.offsetHeight - 5, v + 12)) + "px";
+      };
+      canvas.onpointerleave = () => ($("tooltip").hidden = true);
+      frame = D.animated
+        ? Math.floor((D.cases[0].times.length - 1) * 0.25)
+        : D.cases[0].times.length - 1;
+      selectCase(
+        Math.max(
+          0,
+          D.cases.findIndex((a) => a.name === "normal"),
+        ),
+      );
+      setLayer(0);
+      img.onload = draw;
+      img.src = "data:image/png;base64," + D.image;
+      new ResizeObserver(resize).observe(canvas);
+      resize();
+    </script>
+  </body>
+</html>

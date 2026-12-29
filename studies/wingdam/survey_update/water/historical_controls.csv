@@ -1,0 +1,11 @@
+mark,role,plan_x_px_450dpi,plan_y_px_450dpi,map_crop_x_px,map_crop_y_px,reference_east_m,reference_north_m,fitted_east_m,fitted_north_m,residual_m,crs,map_source
+I4A,borehole fit,7791,1814,308,893,568900.79646,5877570.33926,568902.64313,5877571.12516,2.00695,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+I1,borehole fit,7812,1918,321,902,568920.85819,5877556.45038,568920.06320,5877558.75579,2.43864,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+I2,borehole fit,7833,2018,332,907,568937.83350,5877548.73433,568936.93181,5877546.97352,1.97825,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+I3,borehole fit,7859,2130,344,915,568956.35202,5877536.38865,568956.18865,5877534.11928,2.27524,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+G4,borehole fit,13668,1673,854,356,569743.38901,5878399.04295,569745.79551,5878402.04437,3.84705,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+G3,borehole fit,13941,1850,896,347,569808.20382,5878412.93184,569810.26667,5878413.70211,2.20197,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+G2,borehole fit,14133,2111,939,353,569874.56184,5878403.67258,569874.42968,5878401.86388,1.81352,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+G6,borehole fit,14380,2590,1008,377,569981.04332,5878366.63555,569976.71951,5878365.61141,4.44345,EPSG:3157,https://cdn-ceo-ca.s3.amazonaws.com/1hinbsc-1epmr3b-OMM-Omineca-First43101.pdf#page=22
+Melvin,shaft check,9010,2125,1307,200,569122.60042,5877693.75459,569124.43627,5877693.53409,1.84905,EPSG:3157,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=27
+No.1,shaft check,8780,2277,1247,347,569100.17052,5877638.90385,569111.63350,5877639.51582,11.47931,EPSG:3157,https://apps.nrs.gov.bc.ca/pub/aris/Report/36142.pdf/#page=27

@@ -1,0 +1,97 @@
+{
+  "checked_utc": "2026-12-28",
+  "regional_layers_terms": {
+    "name": "Province of British Columbia, GeoBC and BC Geological Survey",
+    "terms": "Open Government Licence – British Columbia",
+    "link": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61"
+  },
+  "terms": {
+    "name": "BC Geological Survey Assessment Report Index System and industry submitters",
+    "terms": "Index access only. Source reports, maps and attachments as submitted. No grant to republish inferred.",
+    "link": "https://www2.gov.bc.ca/gov/content?id=1AAACC9C65754E4D89A118B875E0FBDA"
+  },
+  "inputs": {
+    "aris39999.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/39999.pdf/",
+      "sha256": "fe8ee55a4c6a7a3c81686e84987674f23679c5679843a6b571327f979bbe204b"
+    },
+    "aris39999Z.zip": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/39999Z.zip/",
+      "sha256": "3508a466c5ae92b0afc624d6bb92072e1ce5b25e64214be6f945074d48a81fd4"
+    },
+    "aris40787Z.zip": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/40787Z.zip/",
+      "sha256": "3e24726589e3e9e4121af036700f13478c9140aa290eec48ad2fcedd320d37b0"
+    },
+    "aris40923Z.zip": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/40923Z.zip/",
+      "sha256": "85075d8691a39ee4974dd4496bb1d069dcfc8b8d2764ade6e37a1d6d3820c9f5"
+    },
+    "aris42607Z.zip": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/42607Z.zip/",
+      "sha256": "68f22d754f206403112c660e94333342e79f5d6615812ed395547993a5e19897"
+    }
+  },
+  "references": {
+    "40787.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/40787.pdf/",
+      "sha256": "480810252b2b74ee0ebf270ef57038363e158061b42b4b0c88544c2445f11f42"
+    },
+    "40923.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/40923.pdf/",
+      "sha256": "62ba0f1db045dc5375436a0c987509e5c8dd93592eb940465ef790f4f732e65c"
+    },
+    "42501.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/42501.pdf/",
+      "sha256": "d8cf24aaebc43f677bf9602d3c85aa97263166ef12bc6326f56a4bcf8d82079a"
+    },
+    "32493.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/32493.pdf/",
+      "sha256": "10d8f0b45175889c93785f6cdfc1ea735cd482c6bd23656620338a39e7a0a66b"
+    },
+    "35071.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/35071.pdf/",
+      "sha256": "86e78d8973bd9c6aa240afa618edb523e7c71f871772d60fa24f3aa9dbac4f3c"
+    },
+    "41939.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/41939.pdf/",
+      "sha256": "6cd52375b180f2d9c0f966b47ce072a6fab8808185926ee4fd6740051e86c36f"
+    },
+    "ARIS": {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_MINERAL_TENURE.ARIS_MINERAL_REPORTS&srsName=EPSG:26910&bbox=560000,5868000,580000,5888000,EPSG:26910&outputFormat=application/json&maxFeatures=5000",
+      "sha256": "679c5f962a089cec1b4069092f5a450d96be2733d66796e5b61e0c89b3779492"
+    },
+    "Faults": {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_MINERAL_TENURE.GEOL_FAULT_LINE&srsName=EPSG:26910&bbox=566800,5876400,572800,5880300,EPSG:26910&outputFormat=application/json&maxFeatures=5000",
+      "sha256": "664f368c18990e72768c3dd21008896c47050ff2740e8232241f97a28b7ec67d"
+    },
+    "06238.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/06238.pdf/",
+      "sha256": "3a6d9938cbad9d155e8319d98a0a69b7129e01a86da3b08439c2450b5ff85eb4"
+    },
+    "12738.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/12738.pdf/",
+      "sha256": "4c70f8e12cb98a42761de3c8ea09942865b6758c2fa205829c4265b8abfd7944"
+    },
+    "17394.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/17394.pdf/",
+      "sha256": "dfb76448ce6a69b6367476d098b52d41cbf7cf1f9de3f4de17b46f166564e4c0"
+    },
+    "18558.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/18558.pdf/",
+      "sha256": "b1793940b1f6117bf726b35a041910b180b30174607b3bb28ee775c167b7121e"
+    },
+    "35196.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/35196.pdf/",
+      "sha256": "76f7e64b8e0c74dc3cf8ac1671c41a3b19bd0dcd4c2319d0a876890ad58acc42"
+    },
+    "35328.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/35328.pdf/",
+      "sha256": "57bde22d24b8b4aeb20d2512f3a4d350d11eefab3c8a399b9f3907080a70d460"
+    },
+    "37755.pdf": {
+      "url": "https://apps.nrs.gov.bc.ca/pub/aris/Report/37755.pdf/",
+      "sha256": "c86980be0806ff07d9e8600fa8f23fb88938b83024eefc8fb68d104926416c4d"
+    }
+  }
+}

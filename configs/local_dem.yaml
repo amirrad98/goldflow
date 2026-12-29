@@ -1,0 +1,26 @@
+# Place a DEM with an embedded CRS and elevations in metres at this path.
+# Optional coordinates below are WGS84. Pick one AOI, or omit to use the whole DEM.
+project: {name: local_study, mode: real, random_seed: 42}
+study_area:
+  name: null
+  bounding_box: null
+  polygon_file: null
+  center_coordinates: null
+  radius_m: null
+  target_crs: auto
+data:
+  elevation:
+    provider: local
+    local_file: ../data/raw/elevation.tif
+    licence: unspecified
+    resolution_m: null
+  network: {enabled: false, local_file: null}
+  boreholes: {enabled: false, local_file: null}
+  geology: {enabled: false, local_file: null}
+  geophysics: {enabled: false, local_file: null, kind: resistivity, units: ohm m}
+# Replace illustrative discharges and parcel assumptions before interpretation.
+hydrology:
+  scenarios: [normal, flood]
+  discharge_m3_s: {normal: 3, flood: 30}
+particles: {count: 2000, density_kg_m3: 19320, diameters_mm: [0.05, 0.5, 3]}
+simulation: {duration_seconds: 900, timestep_seconds: 1}

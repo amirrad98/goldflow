@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "derived/elevation.tif": "71fa1bc2b9181993b7bbf29868d03936d633114c9519039b74e341f64f534f2e",
+    "derived/daily.csv": "2a2753e6081793baa09a0db9bd730ead66624b4ec425d2da529f4219d5d00a29",
+    "derived/network.csv": "6b8625e14756718805420b0b4c5fc64a5463dd1e63da9ede84722f63abb7c6b1",
+    "derived/ground_returns.tif": "0d72e110fb8857783a0f03fabe5444c13490e2fd20d30bf0ad9c037e0c8cf2ee",
+    "derived/total_returns.tif": "be9d9a2d4045bd56cbaa1c0fc4e73defb1e8a36b012e120f2b345e4520aaee55"
+  },
+  "published_fields_sha256": "e0ef084806dba29cc41e69d30792a82bc3aa5deabc8f75a838a352c0c0867561",
+  "mesh_sha256": {
+    "control": "d6c05365bac1f5d90f1eae44350494b6f049e4c6fcf4bb66cb186f2a3da7bd82",
+    "wide": "5766e28681df9b4568581006efb0967d70daa09025d1068833ae1797f36644e7",
+    "dry": "5766e28681df9b4568581006efb0967d70daa09025d1068833ae1797f36644e7"
+  },
+  "runtime": {
+    "anuga": "4.2.0",
+    "meshpy": "2026.1.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "shapely": "2.2.0",
+    "rasterio": "1.5.2"
+  },
+  "extension_threads": 1,
+  "solver": "ANUGA DE1",
+  "station": "08KE004",
+  "date": "1939-05-16",
+  "daily_discharge_m3_s": 49.3,
+  "study_crs": "EPSG:3157",
+  "scour_span_m": 150.0,
+  "nominal_critical_shear_pa": {
+    "0.05mm": 0.641757623261741,
+    "0.1mm": 0.7992209653262843,
+    "0.5mm": 2.9047211823874526,
+    "1mm": 7.471799560482701,
+    "3mm": 29.4423078743945
+  },
+  "density_kg_m3": 19320.0,
+  "nu_m2_s": 1e-06
+}

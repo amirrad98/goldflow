@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lightning Creek · GoldFlow study</title>
+<style>
+:root{--fg:#173932;--muted:#526c65;--bg:#f5f5f0;--line:#d7ded6;--green:#006b60;--warm:#a74b22;
+--never:#d4c8b4;--rest:#d0642f;--mobile:#239884;--exit:#26465a;--soft:#ecf4ef}
+*{box-sizing:border-box} body{background:var(--bg);color:var(--fg);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,.nav,footer{max-width:1250px;margin:auto;padding:0 30px}
+header{background:#143c35;color:#fff}.nav,.row,.bar,.key,.nav a,.wordmark,.inline,.buttons,.play,.switch{display:flex;align-items:center}
+.nav,.row,.bar{justify-content:space-between}.nav{height:56px}.nav a{color:#f9faf7;font-size:13px;margin-left:22px;text-decoration:none;gap:6px}.nav a:hover{text-decoration:underline}
+.wordmark{font-weight:680;letter-spacing:-.6px;font-size:21px;gap:10px}.wordmark span{font-weight:400;font-size:13px;color:#c9e1d8;border-left:1px solid #63837a;padding-left:16px;margin-left:5px;letter-spacing:0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}button{border:1px solid transparent;background:none;font-weight:580;border-radius:6px;padding:6px 10px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ca762c;outline-offset:2px}
+button:hover{background:var(--soft)}button[aria-pressed=true]{color:#fff;background:var(--fg)}a{color:var(--green);text-underline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(33px,3vw,44px)/1.06 Georgia,serif;letter-spacing:-1.3px}
+h2{font-size:22px;letter-spacing:-.65px;line-height:1.18}h3{font-size:16px;line-height:1.35;letter-spacing:-.2px}
+.kicker,.caps{font-size:11px;text-transform:uppercase;font-weight:680;letter-spacing:1.5px;color:#46675d}
+.intro{padding:24px 0 21px;gap:25px}.intro p{margin-top:8px;font-size:14px;color:var(--muted)}
+.intro .kicker{margin-bottom:6px;display:block}.scope{text-align:right;max-width:410px;font-size:13px;color:var(--muted)}
+.scope b{display:inline-flex;align-items:center;background:#f5e9d6;color:#894318;font-size:12px;border:1px solid #ebd5b4;padding:4px 9px;border-radius:4px;margin-bottom:6px}
+.layout{display:grid;grid-template-columns:minmax(360px, .82fr) minmax(545px,1.18fr);gap:20px;align-items:start}
+.jump{display:none}.panel{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 2px 3px #19382b05}
+.maphead{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px}
+.buttons{gap:2px}.buttons button{padding:7px 11px}select{border:1px solid var(--line);background:#fff;padding:6px 8px;border-radius:6px;font-size:13px;max-width:100%}
+#mapframe{position:relative;width:100%;background:#e2e6d7;aspect-ratio:1590 / 2400;max-height:760px;margin:auto}
+canvas{display:block;width:100%;height:100%}#map{position:absolute;inset:0;cursor:crosshair;touch-action:pan-y}
+#inspect{position:absolute;padding:11px 14px;background:#123832f5;border-radius:7px;color:white;pointer-events:none;font-size:12px;min-width:192px;line-height:1.65;box-shadow:0 2px 10px #142a261c;z-index:3}
+#inspect b{font-size:13px}#inspect .row{gap:16px}#inspect .row span:first-child{color:#c3dfd3}
+#legend{padding:12px 15px;font-size:12px;color:var(--muted);line-height:1.6}#legend b{color:var(--fg)}
+#legend .key{margin-top:6px;gap:12px;flex-wrap:wrap}
+.play{padding:12px 14px;gap:9px;border-top:1px solid var(--line);background:#f9fbfa}
+.play button{font-size:13px;padding:6px 11px}.play #play{background:var(--fg);color:#fff;min-width:80px}
+#seek{width:60px;flex:1}#timer{font-size:12px;min-width:65px;text-align:center}
+.tabbar{display:flex;gap:19px;align-items:center;padding:0 24px;overflow:auto;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabbar button{padding:17px 0 14px;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;font-size:14px;letter-spacing:-.1px}
+.tabbar button[aria-pressed=true]{background:transparent;color:var(--green);border-bottom-color:var(--green)}
+.tabbar button:hover{color:var(--green);background:transparent}
+#detail{padding:22px 24px}
+.sub{color:var(--muted);margin-top:6px;font-size:13px}.sm{color:var(--muted);font-size:12px;line-height:1.55}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0 18px}.flow button{padding:10px 12px;text-align:left;border:1px solid var(--line);line-height:1.4}
+.flow button strong{display:block;font-size:21px;letter-spacing:-.5px;font-weight:640}
+.flow button small{font-weight:430;font-size:11px;letter-spacing:0}
+.flow button span{font-size:12px;font-weight:590;color:var(--muted)}
+.flow button[aria-pressed=true]{border-color:var(--fg)}
+.flow button[aria-pressed=true] span{color:#c5e2d8}
+.titleval{font:normal 42px/1.02 Georgia,serif;letter-spacing:-1.4px;color:var(--warm);margin:8px 0}
+.statement{display:grid;grid-template-columns:auto 1fr;align-items:center;border-radius:8px;background:#fbf4e9;padding:12px 17px;gap:19px;font-size:13px;color:#614127}
+.statement p{border-left:1px solid #e7d4b7;padding-left:17px}.statement b{font-weight:650}
+.rule{height:1px;background:var(--line);margin:19px 0}
+.key{flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin-top:12px}
+.dot{display:inline-block;vertical-align:middle;height:10px;width:10px;border-radius:2px;margin-right:5px}
+.stack{display:flex;height:15px;overflow:hidden;border-radius:3px;background:#f5f5f0}
+.massrow{display:grid;text-align:left;width:100%;grid-template-columns:66px 1fr 72px 70px;align-items:center;gap:10px;font-size:13px;padding:7px 8px;font-weight:500;line-height:1.35}
+.massrow span:nth-last-child(-n+2){text-align:right}
+.massrow[aria-pressed=true]{background:var(--soft);color:var(--fg);font-weight:650}
+.labels{font-size:11px;color:var(--muted);padding-top:8px;padding-bottom:3px}
+.grain{display:grid;grid-template-columns:68px 1fr 78px 72px;align-items:center;gap:10px;font-size:13px;padding:5px 8px}
+.grain span:nth-last-child(-n+2){text-align:right}.rail{height:10px;border-radius:2px;background:#e9efea;overflow:hidden}
+.fill{background:#22836f;height:100%;border-radius:2px}.grain.labels{font-size:11px}
+.metric{font-size:13px;line-height:1.6}.ink{color:var(--green)}.hot{color:var(--warm)}.code{font-variant-numeric:tabular-nums}
+#statement{margin-bottom:17px}.text{margin:11px 0 0;color:var(--muted);font-size:13px}.row.wrap{gap:6px;flex-wrap:wrap}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #e1e7e1;white-space:nowrap}
+th{font-size:11px;font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+tr.base{background:var(--soft);font-weight:660}.scroll{overflow-x:auto}
+.caveat{background:#f0f5f1;padding:13px 16px;font-size:13px;border-radius:7px;color:#33574e;margin-top:16px}
+.chart{margin:12px 0 0}.chart svg,.logsvg{display:block;width:100%;font-size:12px;font-family:inherit}
+.grab{cursor:crosshair}.gaugeRead{background:#edf5ef;font-size:13px;padding:10px 12px;border-radius:6px;min-height:55px;margin-top:10px}
+#depthRead{min-height:42px}#day{width:100%;margin:10px 0 0}.switch{gap:4px;flex-wrap:wrap;font-size:13px;margin:12px 0 0}
+.bottom{margin:20px 0 0;padding:18px 22px}.bottom summary{cursor:pointer;font-weight:620}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:18px}
+.methods p{font-size:13px;margin-top:6px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);padding-top:19px;padding-bottom:32px}footer a{margin-right:12px}
+[hidden]{display:none!important}
+@media(min-width:1160px){.mapcard{position:sticky;top:10px}}
+@media(max-width:1100px){main,.nav,footer{padding-left:16px;padding-right:16px}.layout{gap:13px;grid-template-columns:minmax(330px, .82fr) minmax(475px,1.18fr)}#detail{padding:17px}.tabbar{gap:16px;padding:0 16px}.tabbar button{font-size:13px}.maphead{padding:8px;flex-wrap:wrap}.buttons button{padding:6px 7px}.flow button{padding:9px}.flow button strong{font-size:18px}.maphead select{max-width:128px}}
+@media(max-width:875px){.layout{display:flex;flex-direction:column}.layout>.panel{width:min(640px,100%);margin:auto}.mapcard{order:2}.jump{display:inline-block;font-size:13px;margin-left:12px;white-space:nowrap}.intro{display:block;width:min(640px,100%);margin:auto}.scope{text-align:left;margin-top:11px;max-width:none}.scope b{margin-bottom:0}.scope .caption{display:block;font-size:12px;margin-top:6px}.methods{grid-template-columns:1fr}#mapframe{max-width:503px}.nav a{margin-left:12px}.wordmark span{display:none}footer{flex-wrap:wrap;gap:12px}}
+@media(max-width:550px){main,.nav,footer{padding-left:10px;padding-right:10px}.nav a{font-size:12px}.nav .extra{display:none}#detail{padding:14px}.wordmark{font-size:19px}.intro{padding:18px 4px}.intro p{font-size:12px}.tabbar{gap:16px;padding:0 14px}.tabbar button{font-size:12px}h2{font-size:20px}.flow{gap:5px}.flow button{padding:6px 5px}.flow button strong{font-size:17px}.flow button small{display:block;font-size:11px}.flow button span{font-size:11px}.statement{grid-template-columns:1fr;gap:0;padding:11px 14px}.statement p{border:none;padding:0}.titleval{font-size:29px;margin:0 0 5px}.massrow,.grain{grid-template-columns:51px 1fr 58px 57px;gap:6px;padding:6px 3px;font-size:12px}.labels,.grain.labels{font-size:10px}.play{gap:4px}.key{gap:5px 10px}.maphead select{max-width:110px}.maphead .buttons{font-size:12px}.maphead .buttons button{padding:5px}.row.wrap .sm{font-size:11px}h3{font-size:15px}.switch button{padding:6px}.intro .scope b{font-size:11px}.jump{font-size:12px}.bottom{padding:14px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<div class="wordmark"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle cx="21" cy="6.5" r="3" fill="#efba58"/><g stroke="#efba58" stroke-width="2.15" fill="none" stroke-linecap="round"><path d="M2 12 Q8 7 15 12 T28 12M2 18 Q8 13 15 18 T28 18M2 24 Q8 19 15 24 T28 24"/></g></svg>GoldFlow<span>Placer transport study</span></div>
+<div class="inline"><a href="#methods" id="how">Methods &amp; sources</a><a class="extra" href="section.html" target="_blank" rel="noopener">Cross-section ↗</a><a href="viewer.html" target="_blank" rel="noopener">Full viewer ↗</a></div>
+</nav></header>
+<main>
+<div class="intro row">
+ <div><span class="kicker">Wingdam &nbsp; / &nbsp; British Columbia</span><h1>Lightning Creek</h1>
+ <p>2.88 km of channel &nbsp;·&nbsp; 193 reaches &nbsp;·&nbsp; 1 m LiDAR &nbsp;·&nbsp; Four flow scenarios</p></div>
+ <div class="scope"><b>Uncalibrated transport model</b><a href="#topmap" class="jump">Jump to map ↓</a><div class="caption">The terrain and gauge records are real. The gold supply is hypothetical. No measured gold grades are shown.</div></div>
+</div>
+<div class="layout">
+ <section id="topmap" class="panel mapcard" aria-label="Channel map">
+  <div class="maphead">
+   <div class="buttons" id="modes"><button data-m="rest">Resting mass</button><button data-m="shear">Bed shear</button><button data-m="motion">Particles</button></div>
+   <select aria-label="Context overlay" id="overlay">
+    <option value="terrain">Relief only</option><option value="atlas">Stream atlas</option><option value="geology">Geology</option><option value="holes">Drill holes</option><option value="ground">2011 ground</option><option value="air">2020 airborne</option><option value="uav">2024 drone</option>
+   </select>
+  </div>
+  <div id="mapframe">
+   <canvas id="map" role="img" aria-label="North-up relief and simulated channel. Move over the creek or use arrow keys to inspect each reach." tabindex="0"></canvas>
+   <div id="inspect" hidden></div>
+  </div>
+  <div id="playback" class="play" hidden>
+    <button id="play">▶ Play</button><button id="reset" aria-label="Restart playback">↺</button>
+    <input id="seek" type="range" min="0" max="240" value="60" aria-label="Time frame"><span id="timer">15:00</span>
+    <select id="speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <div id="legend"></div><a class="jump" style="margin-bottom:12px" href="#numbers">Back to results ↑</a>
+ </section>
+ <section id="numbers" class="panel" aria-label="Study results">
+  <div class="tabbar" id="tabs">
+   <button data-t="results">Transport</button><button data-t="history">Gauge record</button><button data-t="context">Subsurface</button><button data-t="uncertainty">Sensitivity</button>
+  </div>
+  <div id="detail"></div>
+ </section>
+</div>
+<details class="panel bottom" id="methods">
+<summary>Assumptions, data sources and reproducibility</summary>
+<div class="methods">
+ <article><h3>Modern surface geometry</h3>
+ <p>We routed one main channel using the <a href="https://catalogue.data.gov.bc.ca/dataset/d08b2795-d192-4377-8056-eccef50296e6">GeoBC LiDAR</a> elevation surface and return counts from 8 June 2024, constrained to the <a href="https://catalogue.data.gov.bc.ca/dataset/92344413-8035-4c08-b996-65a9b3f62fca">Freshwater Atlas</a> corridor. Horizontal coordinates use NAD83(CSRS) / UTM 10N, EPSG:3157. Elevations use CGVD2013. Contours have 25 m spacing. The surface does not measure submerged channel geometry.</p>
+ <p>Each reach uses an estimated rectangular cross-section. Widths of 12–29 m come from low terrain within 0.35 m of a local surface reference. Profile smoothing spans a Gaussian scale of 30 m. We set Manning’s n to 0.045 and used the same discharge throughout, ignoring tributary inflow, backwater and channel change.</p></article>
+ <article><h3>Historical forcing</h3>
+ <p><a href="https://api.weather.gc.ca/collections/hydrometric-stations/items/08KE004?f=json">Water Survey of Canada station 08KE004</a> is discontinued. Its recorded position is about 79 m from the model line. Percentiles pool 337 reported daily means from seasonal records in 1938–40, including 35 flagged estimates. The maximum is one daily mean. No return period, winter hydrograph or present-day flow is inferred.</p>
+ <p>Steady scenarios last one hour. In the separate replay, each observed daily mean applies for a full day, with a new supply at the beginning of each uninterrupted block. Modern terrain is held fixed throughout.</p></article>
+ <article><h3>Supply and transport</h3>
+ <p>Each steady run releases 5,000 equal-weight parcels over five minutes at the inlet. The five sizes share one nominal kilogram equally. Density is 19,320 kg/m³ and the settling multiplier is 0.8. GoldFlow uses Ferguson–Church settling, a Soulsby–Whitehouse grain threshold, a Rouse screening criterion and stochastic stops and restarts. Total shear approximates grain shear. The baseline has no additional burial traps.</p>
+ <p>“Rested” means stationary at the end after a positive travel distance. A parcel may stop and restart many times. “Exited” means passed the downstream boundary. The full viewer’s accumulation layer includes unmoved parcels, which the study map excludes. The separate four-hour continuation uses identical first-hour states. The reporting interval for later exits is 2.5 minutes. The map displays the full budget even though playback samples 250 parcels.</p></article>
+ <article><h3>Independent context</h3>
+ <p>BC Geological Survey <a href="https://catalogue.data.gov.bc.ca/dataset/ef8476ed-b02d-4f5c-b778-0d44c9126144">bedrock units</a>, fault traces, <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/42607">field stations</a>, <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/35071">RC logs</a>, a <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/36142">sonic log</a> and an <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/32764">underground log</a> provide context. Contact interpretations and vertical datums are uncertain. We did not interpolate bedrock or reconstruct a buried channel.</p>
+ <p>The <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/32493">2011 profile</a> is digitized from a normalized plot. <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/39999">2020 airborne</a> and <a href="https://apps.nrs.gov.bc.ca/pub/aris/Detail/42501">2024 drone</a> records have different processing and footprints. Their values remain separate. Neither log interpretations nor magnetic signals drive parcel motion.</p></article>
+</div>
+<p class="text">The companion study folder contains <a href="../../studies/wingdam/README.md">methods and run instructions</a>, the <a href="../../studies/wingdam/wingdam.yaml">configuration</a> and <a href="../../studies/wingdam/sources.json">source manifest</a>. Companion links require the unpacked project. All charts, maps and playback on this page work offline.</p>
+</details>
+</main>
+<footer class="row">
+<div><a href="transport_budget.csv" download>Mass budget</a><a href="by_reach.csv" download>Reach data</a><a href="daily_replay.csv" download>Daily replay</a><a href="sensitivity.csv" download>Sensitivity</a><a href="Lightning_Creek.gpkg" download>GeoPackage</a></div>
+<div>GeoBC · BC Geological Survey · Environment and Climate Change Canada</div>
+</footer>
+<script>
+'use strict';
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id), map=$('map'), ctx=map.getContext('2d'), bg=new Image(), detail=$('detail');
+const names=['P10','P50','P90','Maximum'], phase=['Never moved','Rested after travel','In motion','Exited'];
+const fields=['never_moved','rest_after_motion','in_motion','exited'], colors=['#d4c8b4','#d0642f','#239884','#26465a'];
+const tags=['10th percentile','Median day','90th percentile','Highest daily mean'];
+const pct=f=>(100*f).toFixed(2)+'%', fmt=f=>f.toLocaleString('en-CA',{maximumFractionDigits:0});
+const dot=(c,l)=>`<span><i class="dot" style="background:${c}"></i>${l}</span>`;
+const divider='<div class="rule"></div>', screen=D.bounds, net=D.network, south=screen[1];
+let selected=1,tab='results',mode='rest',focusIndex=-1,frame=60,playing=false,tick=0,dayIndex=0,windowIndex=1,win=0;
+let width=480,height=725,factor=.3;
+const current=()=>D.cases[selected],px=x=>(x-screen[0])*factor,py=y=>(screen[3]-y)*factor;
+function setPressed(parent,attribute,value){
+ for (const node of $(parent).querySelectorAll('[data-'+attribute+']'))node.setAttribute('aria-pressed',String(node.dataset[attribute]===String(value)));
+}
+function choice(){
+ return `<div class="flow" id="flow">${D.cases.map((c,i)=>`<button aria-pressed="${selected===i}" data-flow="${i}" title="${tags[i]}"><span>${names[i]}</span><strong>${c.q.toFixed(2)} <small>m³/s</small></strong></button>`).join('')}</div>`;
+}
+function stack(c){
+ return '<div class="stack">'+fields.map((f,i)=>`<div title="${phase[i]} · ${pct(c[f])}" style="background:${colors[i]};width:${100*c[f]}%"></div>`).join('')+'</div>';
+}
+function massKey(){
+ return '<div class="key">'+phase.map((t,i)=>dot(colors[i],t)).join('')+'</div>';
+}
+function results(){
+ const c=current(),n=Math.round(5000*c.rest_after_motion);
+ let reasons=[
+ 'All 1 and 3 mm parcels stayed at the inlet. Most temporary stops involved 0.5 mm grains.',
+ 'All 3 mm grains stayed at the inlet. Of the 78 that stopped after moving, 69 were 1 mm.',
+ 'All four smaller sizes crossed the outlet. The 3 mm grains accounted for all remaining mass.',
+ 'Every parcel crossed the outlet within the hour. The model stops tracking at that boundary.'
+ ];
+ detail.innerHTML=`<div class="row wrap"><h2>Where the particles ended up</h2><span class="sm">After 60 minutes</span></div>
+ <p class="sub">Select a flow from the partial 1938–40 record. P50 is the median of 337 daily means.</p>${choice()}
+ <div id="statement" class="statement"><div class="titleval">${pct(c.rest_after_motion)}</div><p><b>${fmt(n)} of 5,000 parcels rested after travel.</b> ${reasons[selected]} ${n?`<b>All ${n} crossed the outlet by ${c.clearMinutes} minutes.</b>`:''}</p></div>
+ <div class="row wrap"><h3>Share of released mass</h3><span class="sm">1 kg per scenario · equal parcel weights</span></div>
+ ${massKey()}
+ <div class="massrow labels"><span>Flow</span><span>0 – 100%</span><span>Rested</span><span>Exited</span></div>
+ ${D.cases.map((a,i)=>`<button class="massrow" data-flow="${i}" aria-pressed="${i===selected}"><span>${names[i]}</span>${stack(a)}<span class="hot">${pct(a.rest_after_motion)}</span><span>${pct(a.exited)}</span></button>`).join('')}
+ <p class="text"><b>${names[selected]} &nbsp;·&nbsp; ${pct(c.never_moved)}</b> never moved and <b>${pct(c.in_motion)}</b> were still moving. Total resting mass, including the inlet, was <b>${pct(c.never_moved+c.rest_after_motion)}</b>.</p>
+ ${divider}<div class="row wrap"><h3>Mean travel by grain size</h3><span class="sm">Outlet at 2,881 m</span></div>
+ <div class="grain labels"><span>Diameter</span><span>Along the modelled channel</span><span>Mean path</span><span>Exited</span></div>
+ ${c.grain.map(g=>`<div class="grain"><span>${g.mm} mm</span><div class="rail"><div class="fill" style="width:${100*g.mean_m/net.at(-1).station_end_m}%"></div></div><span>${fmt(g.mean_m)} m</span><span>${pct(g.exited)}</span></div>`).join('')}
+ <p class="text">The average includes stationary parcels. Travel ends at the outlet, so the reach length caps the distance.</p>
+ ${divider}<div class="row wrap"><h3>Channel conditions</h3><span class="sm">Medians across 193 reaches</span></div>
+ <p class="text"><b>${c.depth_median.toFixed(2)} m</b> deep &nbsp;·&nbsp; <b>${c.speed_median.toFixed(2)} m/s</b> velocity &nbsp;·&nbsp; <b>${c.shear_median.toFixed(1)} Pa</b> boundary shear</p>
+ ${divider}<h3>Did those stops persist?</h3>
+ <p class="sub">We continued the same release for four hours, holding discharge fixed.</p>
+ <div class="key">${phase.map((l,i)=>dot(colors[i],l)).join('')}</div>
+ ${c.extended.filter(r=>[1800,3600,5400,7200,10800,14400].includes(r.t_seconds)).map(r=>`<div class="massrow" style="${r.t_seconds===3600?'background:#edf5ef;font-weight:650':''}"><span>${r.t_seconds/60} min</span>${stack(r)}<span class="hot" title="Rested after travel">${pct(r.rest_after_motion)}</span><span title="Exited">${pct(r.exited)}</span></div>`).join('')}
+ <p class="sm">The two columns report the shares resting after travel and exited at each time.</p>
+ <div class="caveat"><b>Temporary stops only.</b> Across all eight seeds and four steady flows, every one of the ${fmt(D.restCohort)} parcels resting after travel at 60 minutes had crossed the outlet by hour four. This follows from the assumed remobilization rates and absence of burial traps. The coloured reaches cannot establish where natural gold accumulates.</div>`;
+}
+function line(coords,c,w,dash=[],fill=false){
+ ctx.beginPath();for(let j=0;j<coords.length;j++){const [x,y]=coords[j];if(!j)ctx.moveTo(px(x),py(y));else ctx.lineTo(px(x),py(y))}
+ if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+}
+function pin(x,y,r,fill,stroke='#fff',weight=1.4){
+ ctx.beginPath();ctx.arc(px(x),py(y),r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(weight){ctx.strokeStyle=stroke;ctx.lineWidth=weight;ctx.stroke()}
+}
+function tag(x,y,t,dx,dy,c='#163d34'){
+ const X=px(x)+dx,Y=py(y)+dy;
+ ctx.font='600 11px -apple-system,system-ui,sans-serif';
+ const len=ctx.measureText(t).width;
+ const left=Math.max(3,Math.min(width-len-14,dx<0?X-len-11:X));
+ ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(left,Y-11,len+11,21,4);ctx.fill();ctx.fillStyle='white';ctx.fillText(t,left+5.5,Y+3.6)
+}
+function annotation(x,y,t,sz=11){
+ ctx.font='600 '+sz+'px -apple-system,system-ui,sans-serif';ctx.lineWidth=3.3;ctx.strokeStyle='#f1f4ed';ctx.fillStyle='#16392e';ctx.strokeText(t,x,y);ctx.fillText(t,x,y)
+}
+function blend(low,high,f){
+ const t=Math.max(0,Math.min(1,f));return 'rgb('+low.map((v,i)=>Math.round(v+(high[i]-v)*t)).join(',')+')';
+}
+const rawPath=net.map(r=>[r.x0,r.y0]).concat([[net.at(-1).x1,net.at(-1).y1]]);
+const maxMass=Math.max(...D.cases.flatMap(c=>c.space.map(r=>r.after_motion_count)));
+const shearMax=Math.ceil(Math.max(...D.cases.map(c=>c.shear_max)));
+const surface=c=>c>0?blend([250,189,64],[152,32,18],Math.sqrt((c-1)/(maxMass-1))):'#145568';
+const shear=t=>blend([33,116,126],[115,33,91],t/shearMax);
+const geo={PS_C:'#278567',LPd_C:'#cf7245',HPS_C:'#7870af'};
+const air=v=>blend([35,76,145],[188,29,82],(v-55262.5)/102.55);
+const gps=v=>blend([67,32,112],[215,62,69],(v-55960)/730);
+function draw(){
+ if(!bg.naturalWidth)return;
+ const c=current(),ov=$('overlay').value;
+ ctx.clearRect(0,0,width,height);ctx.drawImage(bg,0,0,width,height);
+ ctx.lineJoin='round';ctx.lineCap='round';
+ if(ov==='geology'){
+  for(let g of D.geology)line(g.path,geo[g.name],1.3,[],geo[g.name]+'48');
+  for(let g of D.faults)line(g.path,'#853348',2,[6,4]);
+  for(let g of D.stations)pin(g.x,g.y,3.6,'#156149');
+ }
+ if(ov==='atlas')for(let g of D.fwa)line(g.path,'#276ead',1.8,[5,3]);
+ if(ov==='ground')for(let p of D.profile)pin(p.x,p.y,2.7,gps(p.value),'',0);
+ if(ov==='air')for(let p of D.air)pin(p[0],p[1],1.38,air(p[2]),'',0);
+ if(ov==='uav')for(let p of D.uav)pin(p[0],p[1],1,'#634590','',0);
+ line(rawPath,'#f6f8eddd',9.4);
+ line(rawPath,'#145568',5.7);
+ for(let j=0;j<net.length;j++){
+  const r=net[j],d=c.space[j];
+  if(mode==='rest'&&d.after_motion_count){
+   const n=d.after_motion_count;
+   line([rawPath[j],rawPath[j+1]],surface(n),7+6*Math.sqrt(n/maxMass));
+  }
+  if(mode==='shear')line([rawPath[j],rawPath[j+1]],shear(d.shear_pa),7);
+ }
+ if(ov==='atlas')for(let g of D.fwa)if(g.name==='Lightning Creek')line(g.path,'#5cbbff',1.6,[4,3]);
+ const gauge=D.station;
+ pin(gauge.x,gauge.y,5.3,'#152f3a','#fff',2);
+ tag(gauge.x,gauge.y,'08KE004',10,-4,'#203a4b');
+ if(ov==='holes'){
+  const u=D.log.at(-1);
+  const theta=u.azimuth_deg*Math.PI/180,s=u.depth_m*Math.cos(u.dip_deg*Math.PI/180);
+  line([[u.x,u.y],[u.x+s*Math.sin(theta),u.y+s*Math.cos(theta)]],'#654b7e',2.5,[4,4]);
+  for(const h of D.log) pin(h.x,h.y,4.2,'#754588','#fff',1.5);
+  tag(D.log[2].x,D.log[2].y,'RC01–03',-12,-11,'#56366a');
+  tag(D.log[3].x,D.log[3].y,D.log[3].id,10,-15,'#56366a');
+  tag(u.x,u.y,u.id,9,8,'#56366a');
+ }
+ const start=net[0],end=net.at(-1);
+ tag(start.x0,start.y0,'Inlet  ·  0 m',-12,-15);
+ tag(end.x1,end.y1,'Outlet  ·  2,881 m',10,ov==='holes'?39:15);
+ for(let [x,y] of [[start.x0,start.y0],[end.x1,end.y1]])pin(x,y,4.6,'white','#153b37',2.6);
+ if(mode==='motion'){
+  const a=c.motion;
+  if(!a.x){
+    const binary=Uint8Array.from(atob(a.xy),ch=>ch.charCodeAt(0));
+    a.x=new DataView(binary.buffer);
+    a.s=Uint8Array.from(atob(a.states),ch=>ch.charCodeAt(0));
+  }
+  for(let j=0;j<a.n;j++){
+    const k=frame*a.n+j,v=a.s[k];
+    if(v===0||v===5)continue;
+    const x=a.x.getUint16(4*k,true)/10+screen[0],y=a.x.getUint16(4*k+2,true)/10+south;
+    pin(x,y,2.85,['','#fff9cc','#ffb93d','#fc6c45','#d54d7c'][v],'#4d330c',.65);
+  }
+ }
+ if(focusIndex>=0){
+  const r=net[focusIndex];pin((r.x0+r.x1)/2,(r.y0+r.y1)/2,7,'#ffffff55','#102b25',2);pin((r.x0+r.x1)/2,(r.y0+r.y1)/2,4.5,'#ffffff33')
+ }
+ const x=20,y=height-21;
+ ctx.fillStyle='#173932';ctx.fillRect(x,y,500*factor,3);ctx.fillRect(x,y-5,2,8);ctx.fillRect(x+500*factor-2,y-5,2,8);
+ annotation(x,y-11,'500 m');annotation(20,25,'N',13);ctx.beginPath();ctx.moveTo(25,31);ctx.lineTo(19,50);ctx.lineTo(25,45);ctx.lineTo(31,50);ctx.closePath();ctx.fill();
+ annotation(width-118,height-18,'GeoBC  ·  1 m LiDAR',10);
+ annotation(44,25,`${names[selected]}   ·   ${c.q.toFixed(2)} m³/s`,12);
+}
+function legend(){
+ const ov=$('overlay').value;
+ const mtext={
+ rest:`<b>At rest after moving · 60 minutes</b><div class="key">${dot(surface(0),'None')}${dot(surface(1),'0.2 g')}${dot(surface(10),'2 g')}${dot(surface(maxMass),(maxMass*.2).toFixed(1)+' g per reach')}</div>
+ <p class="sm" style="margin-top:6px">Nominal mass per ~15 m reach, excluding unmoved parcels. Colour and line thickness use a common square-root scale.</p>`,
+ shear:`<b>Modelled boundary shear · Pa</b><div class="key">${[0,50,100,150,shearMax].map(t=>dot(shear(t),t+' Pa')).join('')}</div>`,
+ motion:`<b>250 sample parcels · 50 per size</b><div class="key">${dot('#ebdf9a','Suspended')}${dot('#ffb93d','Bedload')}${dot('#fc6c45','Resting')}</div>Unreleased and exited particles are hidden. Symbols can overlap.`
+ };
+ const context={
+ terrain:'',atlas:'Dashed blue lines show the provincial stream network.',
+ holes:'Purple markers show the collars. The dashed line traces the projected underground drill path.',
+ geology:`${Object.entries(geo).map(([k,v])=>dot(v,k)).join('&nbsp; ')}<br>Dashed line · mapped thrust &nbsp; Green points · field stations`,
+ air:dot(air(55262),'55,263')+' – '+dot(air(55365),'55,365 nT · 2020 airborne TMI'),
+ ground:dot(gps(55960),'55,960')+' – '+dot(gps(56690),'56,690 nT · 2011 normalized profile'),
+ uav:'Purple flight tracks · 2024 drone coverage only, south of outlet.'
+ };
+ $('legend').innerHTML=mtext[mode]+(context[ov]?'<div class="text">'+context[ov]+'</div>':'')+'<p style="margin-top:6px">Inspect a reach by pointing, tapping or using the arrow keys.</p>';
+}
+function fit(){
+ const b=map.getBoundingClientRect();width=b.width;height=b.height;factor=width/(screen[2]-screen[0]);
+ const ratio=Math.max(2,window.devicePixelRatio||1);
+ map.width=Math.round(width*ratio);map.height=Math.round(height*ratio);
+ ctx.setTransform(ratio,0,0,ratio,0,0);focusIndex=-1;$('inspect').hidden=true;draw();
+}
+function inspect(j){
+ const tip=$('inspect');focusIndex=j;
+ if(j<0){tip.hidden=true;draw();return}
+ const r=net[j],d=current().space[j],x=px((r.x0+r.x1)/2),y=py((r.y0+r.y1)/2);
+ tip.innerHTML=`<b>Reach ${j} · ${fmt(r.station_start_m)}–${fmt(r.station_end_m)} m</b>${[
+ ['Rested at 60 min',(d.after_motion_count*.2).toFixed(1)+' g'],['Width',r.width_m.toFixed(1)+' m'],['Slope',(100*r.slope).toFixed(2)+'%'],
+ ['Depth',d.depth_m.toFixed(2)+' m'],['Velocity',d.velocity_m_s.toFixed(2)+' m/s'],['Bed shear',d.shear_pa.toFixed(1)+' Pa'],
+ ['Stops / restarts',fmt(d.deposition_events)+' / '+fmt(d.remobilization_events)]
+ ].map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join('')}`;
+ tip.hidden=false;
+ tip.style.left=Math.max(4,Math.min(width-tip.offsetWidth-5,x>width*.5?x-tip.offsetWidth-15:x+15))+'px';
+ tip.style.top=Math.max(5,Math.min(height-tip.offsetHeight-6,y-74))+'px';draw();
+}
+function nearest(e){
+ const b=map.getBoundingClientRect();let j=-1,min=24;
+ net.forEach((r,i)=>{
+  const t=Math.hypot(px((r.x0+r.x1)/2)-e.clientX+b.left,py((r.y0+r.y1)/2)-e.clientY+b.top);
+  if(t<min){j=i;min=t}
+ });if(j!==focusIndex)inspect(j);
+}
+map.onpointermove=nearest;map.onclick=nearest;
+map.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(-1)};
+map.onkeydown=e=>{
+ if(e.key==='Escape')inspect(-1);
+ if(e.key.startsWith('Arrow')){e.preventDefault();inspect(Math.max(0,Math.min(net.length-1,focusIndex+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1))))}
+};
+function seek(frameIndex){
+ frame=frameIndex;$('seek').value=frame;
+ const t=current().motion.times[frame];
+ $('timer').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');draw();
+}
+function halt(){playing=false;$('play').textContent='▶ Play';cancelAnimationFrame(win)}
+function animate(stamp){
+ if(!playing)return;
+ if(stamp-tick>=72/Number($('speed').value)){
+ tick=stamp;seek(frame+1);if(frame>=240){halt();return}
+ }
+ win=requestAnimationFrame(animate);
+}
+$('play').onclick=()=>{if(playing)halt();else{if(frame===240)seek(0);playing=true;$('play').textContent='Ⅱ Pause';win=requestAnimationFrame(animate)}};
+$('reset').onclick=()=>{halt();seek(0)};
+$('seek').oninput=e=>{halt();seek(Number(e.target.value))};
+
+function setMode(m){
+ mode=m;halt();setPressed('modes','m',mode);$('playback').hidden=mode!=='motion';inspect(-1);legend();seek(frame);
+}
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
+function uncertainty(){
+ const c=current(),base=c.sensitivity[0];
+ const labels={baseline:'Base case',dt1:'1 s step',n035:'Manning n = 0.035',n055:'Manning n = 0.055',narrow:'Width at +0.20 m',wide:'Width at +0.75 m',smooth60:'60 m smoothing',traps05:'Trap score 0.05',sources:'20 source reaches',unflagged:'Unflagged days'};
+ detail.innerHTML=`<h2>Which assumptions matter?</h2>
+ <p class="sub">Eight seeds per setting and flow. One input changes at a time.</p>${choice()}
+ <div class="statement"><div class="titleval">${pct(base.rest_after_motion_mean)}</div><p><b>Mean mass resting after travel.</b> Base-case seeds ranged from ${pct(base.rest_after_motion_min)} to ${pct(base.rest_after_motion_max)}. This range captures randomness only.</p></div>
+ <div class="scroll"><table><thead><tr><th>Setting</th><th>Never moved</th><th>Rested</th><th>Moving</th><th>Exited</th><th>Peak start</th></tr></thead>
+ <tbody>${c.sensitivity.map(a=>`<tr class="${a.test==='baseline'?'base':''}"><td>${labels[a.test]}</td>${fields.map((f,i)=>`<td class="${i===1?'hot':''}">${pct(a[f+'_mean'])}</td>`).join('')}<td>${a.peak===null?'—':fmt(a.peak)+' m'}</td></tr>`).join('')}</tbody></table></div>
+ <p class="text"><b>Peak start</b> is the upstream edge of the 100 m band with the largest mean resting mass after travel. A dash means no mass met that condition. The bands use reach midpoints measured from the inlet.</p><div class="caveat"><b>These are sensitivity tests.</b> We have no measured probabilities for the width, roughness, trapping or source settings. The ranges cannot establish confidence in the location of deposits.</div>
+ <p class="text">The base case uses a width threshold of +0.35 m, Manning’s n of 0.045, no extra trapping, 30 m smoothing and a single upstream inlet. The distributed case samples reach starts in the first 299 m.</p>
+ <p class="text">Removing estimated days changes the four flows to 0.51, 3.68, 13.08 and 49.30 m³/s. The map continues to show the selected base case.</p>
+ <p class="text"><a href="sensitivity.csv" download>All 320 runs</a> &nbsp; · &nbsp; <a href="sensitivity_summary.csv" download>Summary by setting</a> &nbsp; · &nbsp; <a href="sensitivity_bands.csv" download>Spatial bands</a></p>`;
+}
+function historyPanel(){
+ const a=D.windows[windowIndex],n=a.length,end=a.at(-1),qmax=50;
+ dayIndex=a.reduce((best,r,i)=>r.q_m3_s>a[best].q_m3_s?i:best,0);
+ const X=i=>36+i*508/(n-1),Y=q=>165-q*140/qmax;
+ const path=a.map((r,i)=>[X(i),Y(r.q_m3_s)].join(',')).join(' ');
+ const ticks=[0,.25,.5,.75,1].map(f=>Math.round(f*(n-1)));
+ const start=t=>new Date(t+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+ detail.innerHTML=`<h2>Recorded discharge and daily replay</h2><p class="sub">08KE004 · Lightning Creek at Wingdam · 205.2 km² · Discontinued</p>
+ <div class="switch">${D.windows.map((w,i)=>`<button data-window="${i}" aria-pressed="${windowIndex===i}">${['May–Oct 1938','Apr–May 1939','Jun–Aug 1940'][i]}</button>`).join('')}</div>
+ <p class="text">${n} daily means, including ${a.filter(r=>r.flag).length} flagged estimates. Each record gap starts a separate experiment.</p>
+ <div class="chart"><svg id="gaugeChart" class="grab" viewBox="0 0 570 195">
+ <text x="4" y="11" fill="#49645c">m³/s</text>
+ ${[0,10,20,30,40,50].map(q=>`<path d="M36 ${Y(q)} H544" stroke="#dbe3da"/><text x="26" y="${Y(q)+4}" text-anchor="end" fill="#48675d">${q}</text>`).join('')}
+ ${ticks.map(i=>`<text x="${X(i)}" y="185" text-anchor="middle" fill="#48675d">${start(a[i].date)}</text>`).join('')}
+ <polygon fill="#e0efea" points="36,165 ${path} 544,165"/><polyline points="${path}" fill="none" stroke="#006b60" stroke-width="2.25"/>
+ ${a.map((r,i)=>r.flag?`<circle r="2.6" cx="${X(i)}" cy="${Y(r.q_m3_s)}" fill="#bd5626"/>`:'').join('')}
+ <path id="hair" stroke="#304b44" stroke-dasharray="3 2"/><circle id="tipdot" fill="#204840" r="4.3" stroke="white" stroke-width="1.5"/>
+ </svg></div>
+ <div class="key">${dot('#006b60','Daily mean')}${dot('#bd5626','Estimated by agency')}</div>
+ <input id="day" type="range" min="0" max="${n-1}" value="${dayIndex}" aria-label="Day of record">
+ <div class="gaugeRead" id="readDay"></div>
+ ${divider}<div class="row wrap"><h3>At the end of this record</h3><span class="sm">${fmt(end.pool_size)} parcels</span></div>
+ <div style="margin:14px 0 10px">${stack(Object.fromEntries(fields.map(f=>[f,end[f]/end.pool_size])))}</div>
+ <div class="key">${fields.map((f,i)=>dot(colors[i],phase[i]+' '+pct(end[f]/end.pool_size))).join('')}</div>
+ <div class="caveat"><b>Replay on modern terrain.</b> Each window starts empty. We release one nominal kilogram uniformly in time, averaging 100 parcels per day. The hydraulic field changes at each daily boundary. Parcels can stop and resume downstream motion.</div>
+ <p class="text">This experiment has a longer release period than the one-hour map. The map retains its selected steady flow. The periods cover different seasons and omit winter days. Annual comparisons would be misleading.</p>
+ <p class="text"><a href="daily_replay.csv" download>Daily counts</a> &nbsp; · &nbsp; <a href="daily_replay_sizes.csv" download>Grain sizes by season</a></p>`;
+ const setDay=i=>{
+  dayIndex=i;const r=a[i];$('day').value=i;
+  $('hair').setAttribute('d',`M${X(i)} 18 V165`);$('tipdot').setAttribute('cx',X(i));$('tipdot').setAttribute('cy',Y(r.q_m3_s));
+  $('readDay').innerHTML=`<b>${start(r.date)} ${r.date.slice(0,4)} &nbsp; · &nbsp; ${r.q_m3_s} m³/s ${r.flag?' · Estimated':''}</b><br>${fmt(r.new_exits)} parcels exited today. By day’s end, ${fmt(r.exited)} of ${fmt(r.released)} released parcels had exited.`;
+ };
+ const move=e=>{const b=$('gaugeChart').getBoundingClientRect();setDay(Math.round(Math.max(0,Math.min(1,((e.clientX-b.left)/b.width*570-36)/508))*(n-1)))};
+ $('gaugeChart').onpointermove=move;$('gaugeChart').onclick=move;$('day').oninput=e=>setDay(Number(e.target.value));setDay(dayIndex);
+}
+function lithColor(l){
+ if(l.includes('gravel')||l==='boulders')return '#c98723';
+ if(l.includes('sand'))return '#eec86e';
+ if(['clay','silt','silt/clay','mud','organic mud'].includes(l))return '#ad5844';
+ if(['diamicton','till','interbedded'].includes(l))return '#3b7d85';
+ if(['topsoil','fill','gouge','fracture zone'].includes(l))return '#586974';
+ return '#66578c';
+}
+function subsurface(){
+ let columns='';
+ D.log.forEach((h,i)=>{
+  const x=80+103*i;
+  columns+=`<text x="${x}" y="16" fill="#163c35" font-weight="600" text-anchor="middle">${h.id.replace('WD14-','')}</text>`;
+  columns+=`<rect x="${x-16}" y="27" width="32" height="${1.52*h.depth_m}" fill="white" stroke="#c4d2ca"/>`;
+  h.log.forEach(([a,b,l],j)=>{
+   columns+=`<rect data-h="${i}" data-j="${j}" x="${x-16}" y="${27+1.52*a}" width="32" height="${1.52*(b-a)}" fill="${lithColor(l)}"><title>${h.id} · ${a}–${b} m · ${l}</title></rect>`;
+  });
+  columns+=`<text x="${x}" y="${42+1.52*h.depth_m}" text-anchor="middle" fill="#36594e">${h.depth_m} m</text>`;
+ });
+ detail.innerHTML=`<h2>Five holes, 206 logged intervals</h2>
+ <p class="sub">Lengths along each hole. Four surface holes are vertical. WUG11-05 begins underground and dips 5.48° below horizontal.</p>
+ <div class="switch">${[['holes','Holes'],['geology','Geology'],['ground','2011'],['air','2020'],['uav','2024']].map(([k,t])=>`<button data-layer="${k}" aria-pressed="${$('overlay').value===k}">${t}</button>`).join('')}</div>
+ <svg class="logsvg" viewBox="0 0 552 276" style="margin-top:15px"><text x="8" y="15" fill="#58756a">m</text>
+ ${[0,25,50,75,100,125,150].map(z=>`<text x="25" y="${31+1.52*z}" fill="#58756a" text-anchor="end">${z}</text><path d="M32 ${27+1.52*z} H548" stroke="#dfe5df"/>`).join('')}
+ ${columns}</svg>
+ <div class="key" style="margin:0">${[['#c98723','Gravel / boulders'],['#eec86e','Sand'],['#ad5844','Fines'],['#3b7d85','Mixed / till'],['#66578c','Rock / cuttings'],['#586974','Other']].map(v=>dot(...v)).join('')}</div>
+ <div class="gaugeRead" id="depthRead">Point to or tap a coloured interval to read its logged material and range.</div>
+ <p class="text">RC01 has no interpreted bedrock contact. The report interprets contacts near 87.5 m in RC02 and 68 m in RC03. CVG-10-10 first logs weathered schist at 49.07 m, with gravel below. Surface collar elevations are 3.14–10.82 m above modern LiDAR. We left gaps in the logs unfilled.</p>
+ ${divider}<h3>Mapped geology and geophysics</h3>
+ <p class="text">The bedrock map shows Snowshoe Group greenstone and greenschist (PS_C), undivided metamorphic rocks (HPS_C) and dioritic intrusions (LPd_C). A mapped thrust trace and ten field stations provide regional context.</p>
+ <p class="text">The 2011 ground profile has 172 approximate readings. A separate 2020 airborne survey provides 5,168 digital readings across part of the lower reach. The 2024 drone tracks lie south of the outlet.</p>
+ <div class="caveat">These observations do not determine gold content or feed the trapping model. The <a href="section.html" target="_blank">longitudinal section</a> projects off-channel observations to their nearest channel position.</div>`;
+ const read=e=>{
+  const b=e.target;if(!b.dataset.h)return;
+  const h=D.log[Number(b.dataset.h)],[from,to,l]=h.log[Number(b.dataset.j)];
+  $('depthRead').innerHTML=`<b>${h.id} &nbsp;·&nbsp; ${from}–${to} m &nbsp;·&nbsp; ${l}</b> &nbsp; ARIS ${h.source} &nbsp;·&nbsp; Collar ${h.offset} m off line`;
+ };
+ const el=detail.querySelector('.logsvg');el.onpointerover=read;el.onclick=read;
+}
+function render(){
+ setPressed('tabs','t',tab);
+ ({results,history:historyPanel,context:subsurface,uncertainty})[tab]();
+ inspect(-1);legend();
+}
+$('tabs').onclick=e=>{
+ const btn=e.target.closest('[data-t]');if(!btn)return;
+ tab=btn.dataset.t;
+ if(tab==='context'){$('overlay').value='holes';setMode('rest')}
+ if(tab==='history'){$('overlay').value='atlas';setMode('rest')}
+ if(tab==='results'||tab==='uncertainty')$('overlay').value='terrain';
+ render();
+};
+$('overlay').onchange=()=>{inspect(-1);legend();if(tab==='context')subsurface()};
+detail.onclick=e=>{
+ const btn=e.target.closest('button');
+ if(!btn)return;
+ if(btn.dataset.flow){selected=Number(btn.dataset.flow);render()}
+ if(btn.dataset.window){windowIndex=Number(btn.dataset.window);historyPanel()}
+ if(btn.dataset.layer){$('overlay').value=btn.dataset.layer;render()}
+};
+$('how').onclick=()=>{$('methods').open=true};
+bg.onload=fit;bg.src='data:image/jpeg;base64,'+D.relief;
+new ResizeObserver(fit).observe(map);
+setMode('rest');render();
+</script>
+</body>
+</html>
+

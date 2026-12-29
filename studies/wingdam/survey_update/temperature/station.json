@@ -1,0 +1,21 @@
+{
+  "site": "LIG001",
+  "location": "Lightning Creek at Swift River FSR",
+  "responsible": "BC WLRS",
+  "indicator": "TW.Logger@LIG001",
+  "url": "https://bcmoe-prod.aquaticinformatics.net/Data/Location/Summary/Location/LIG001/Interval/Latest",
+  "export": "Export all Data (CSV), TW.Logger archive member",
+  "sha256_unzipped": "0267828d6e2f7edcf3ba795deab7f9641db2442318350472243ff58490e11019",
+  "retrieved_utc": "2026-12-28",
+  "timezone": "UTC-08:00",
+  "latitude": 53.01674,
+  "longitude": -122.08298,
+  "crs": "EPSG:4326",
+  "altitude_m": 846,
+  "distance_to_route_m": 7782.662920465584,
+  "distance_to_zone08_m": 8987.61256532112,
+  "distance_to_zone18_m": 7974.882501522379,
+  "status": "Inactive. The exported values lack per-value grades.",
+  "permission": "BC public viewer. Check the source terms before redistribution.",
+  "use": "Sensitivity only. No contemporaneous temperature known for the replay."
+}

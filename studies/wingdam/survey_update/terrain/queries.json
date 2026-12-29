@@ -1,0 +1,19 @@
+{
+  "level.html": "https://wateroffice.ec.gc.ca/report/data_availability_e.html?parameter_type=Level&station=08KE004&type=historical",
+  "fhap.html": "https://www.env.gov.bc.ca/cariboo/env_stewardship/wrp/reports/combined/cottonwood/cottonwood_fhap_level1/fhap_final/cottonwood_fhap_report_final.html",
+  "canada.json": "https://open.canada.ca/data/api/3/action/package_show?id=d3881c4c-650d-4070-bf9b-1e00aabf0a1d",
+  "basemap225.json": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/225?f=pjson",
+  "bathy225.json": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/225/query?geometry=568680%2C5876830%2C570420%2C5879380&geometryType=esriGeometryEnvelope&inSR=3157&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+  "NONNA10.zip": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d3881c4c-650d-4070-bf9b-1e00aabf0a1d/attachments/NONNA10.zip",
+  "NONNA100.zip": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d3881c4c-650d-4070-bf9b-1e00aabf0a1d/attachments/NONNA100.zip",
+  "ENV_CABIN_BIOASSESSMENTS_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_ENVIRONMENTAL_MONITORING.ENV_CABIN_BIOASSESSMENTS_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=558680,5866830,580420,5889380,EPSG:3157&maxFeatures=5000",
+  "BATH_LAKE_BATHYMETRIC_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.BATH_LAKE_BATHYMETRIC_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=558680,5866830,580420,5889380,EPSG:3157&maxFeatures=5000",
+  "BATH_SURVEY_MAP_SHEETS_SVW.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_FISH.BATH_SURVEY_MAP_SHEETS_SVW&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=558680,5866830,580420,5889380,EPSG:3157&maxFeatures=5000",
+  "EMDS_MONITORING_LOCNS_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_ENVIRONMENTAL_MONITORING.EMDS_MONITORING_LOCNS_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=558680,5866830,580420,5889380,EPSG:3157&maxFeatures=5000",
+  "TRIM_TRANSPORTATION_LINES.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.TRIM_TRANSPORTATION_LINES&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=568680,5876830,570620,5879580,EPSG:3157&maxFeatures=5000",
+  "TRIM_TRANSPORTATION_POINTS.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.TRIM_TRANSPORTATION_POINTS&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=568680,5876830,570620,5879580,EPSG:3157&maxFeatures=5000",
+  "MOT_ROAD_STRUCTURE_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.MOT_ROAD_STRUCTURE_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=568680,5876830,570620,5879580,EPSG:3157&maxFeatures=5000",
+  "DRA_DGTL_ROAD_ATLAS_MPAR_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=568680,5876830,570620,5879580,EPSG:3157&maxFeatures=5000",
+  "MOT_ROAD_FEATURES_INVNTRY_SP.json": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.MOT_ROAD_FEATURES_INVNTRY_SP&outputFormat=application%2Fjson&srsName=EPSG:3157&bbox=568680,5876830,570620,5879580,EPSG:3157&maxFeatures=5000",
+  "cotton.html": "https://www.env.gov.bc.ca/cariboo/env_stewardship/wrp/reports/combined/cottonwood/cottonwood_fhap_level1/cottonwood_fhap_data/cotton.html"
+}
