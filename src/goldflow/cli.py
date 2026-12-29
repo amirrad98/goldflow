@@ -1,18 +1,25 @@
 """GoldFlow command line."""
 
 import argparse
+import sys
 from pathlib import Path
-
-from goldflow.core.config import load_config
-from goldflow.export import export, output_folder
-from goldflow.pipeline import run
 
 DEMO = Path(__file__).with_name("demo.yaml")
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "results":
+        from goldflow.results.__main__ import main as results_main
+
+        return results_main(sys.argv[2:])
+
+    from goldflow.core.config import load_config
+    from goldflow.export import export, output_folder
+    from goldflow.pipeline import run
+
     parser = argparse.ArgumentParser(description="Simulate particle transport on a reach network.")
     sub = parser.add_subparsers(required=True)
+    sub.add_parser("results", help="Build the results website or pack completed reports")
     for name in ("run", "demo", "cycles"):
         command = sub.add_parser(name)
         command.set_defaults(replay=name == "cycles")

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore GoldFlow results locally and follow the source code behind its simulations, maps and reports."
+    />
+    <title>GoldFlow · Results library</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163b37'/%3E%3Ctext x='4' y='25' font-size='31' fill='%23f0c575'%3E≈%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="#library" aria-label="GoldFlow results library"
+        ><span class="mark" aria-hidden="true">≈</span> GOLDFLOW
+        <span class="edition">Research workbench</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#library">Results</a><a href="#pipeline">How it works</a
+        ><a href="https://github.com/amirrad98/goldflow">Source ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section id="library" class="intro">
+        <div>
+          <p class="eyebrow">From flow to a recorded journey</p>
+          <h1>Your results.<br />The whole experiment.</h1>
+          <p class="lede">
+            Open completed GoldFlow results to explore the maps, compare
+            experiments and replay particle journeys. The viewing tools live
+            here; your files stay on your computer.
+          </p>
+        </div>
+        <div class="load-panel">
+          <span class="step">01 / OPEN A COLLECTION</span>
+          <h2>Bring your results</h2>
+          <p>
+            Choose a results bundle or an existing GoldFlow output folder.
+            Nothing is uploaded.
+          </p>
+          <button id="choose" class="primary">
+            Choose results folder <span aria-hidden="true">↗</span>
+          </button>
+          <input
+            id="folder"
+            type="file"
+            webkitdirectory
+            multiple
+            hidden
+            aria-label="Choose results folder"
+          />
+          <button id="choose-files" class="quiet">
+            Or select individual HTML reports
+          </button>
+          <input
+            id="files"
+            type="file"
+            accept=".html"
+            multiple
+            hidden
+            aria-label="Select HTML reports"
+          />
+          <p class="hint">
+            No Python, server or simulation data needed to view a completed
+            report.
+          </p>
+        </div>
+      </section>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore</p>
+            <h2 id="collection-title">Five ways into the results</h2>
+          </div>
+          <button id="forget" class="quiet" hidden>Clear loaded files</button>
+        </div>
+        <p id="collection-note" class="muted">
+          Load a folder to activate the views it contains. These tools use the
+          same source templates as the original reports.
+        </p>
+        <div id="view-list" class="view-list"></div>
+      </section>
+      <section id="workspace" hidden aria-labelledby="active-title">
+        <div class="workspace-bar">
+          <div>
+            <p id="active-path" class="eyebrow"></p>
+            <h2 id="active-title"></h2>
+          </div>
+          <div class="actions">
+            <a id="generator" target="_blank" rel="noopener">View generator ↗</a
+            ><a id="download" download hidden>Download file</a
+            ><button id="expand" class="quiet">Expand view</button
+            ><button id="close" class="quiet">Close</button>
+          </div>
+        </div>
+        <iframe
+          id="report"
+          title="GoldFlow interactive results"
+          sandbox="allow-scripts allow-downloads"
+        ></iframe>
+        <details id="companions" hidden>
+          <summary>
+            Companion reports &amp; exports <span id="asset-count"></span>
+          </summary>
+          <div id="asset-list"></div>
+        </details>
+      </section>
+      <section id="pipeline" class="pipeline" aria-labelledby="pipeline-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trace the calculation</p>
+            <h2 id="pipeline-title">The work behind every view</h2>
+          </div>
+          <a
+            href="https://github.com/amirrad98/goldflow/blob/main/docs/RESULTS.md"
+            >Viewing &amp; sharing guide ↗</a
+          >
+        </div>
+        <p class="section-intro">
+          The repository contains the equations, study choices, processing
+          steps, verification and presentation code. Each stage below links to
+          its implementation. Rebuilding an experiment also requires its
+          documented input data.
+        </p>
+        <div class="stages">
+          <article>
+            <span>01</span>
+            <h3>Assemble the evidence</h3>
+            <p>
+              Register terrain, dated gauge windows, gravel observations,
+              historical sections and geological context.
+            </p>
+            <a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/README.md"
+              >Survey workflow ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/tree/main/src/goldflow/data"
+              >Data acquisition ↗</a
+            >
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Resolve the water</h3>
+            <p>
+              Build the channel mesh, solve shallow-water flow and carry
+              verified fields into the transport model.
+            </p>
+            <a
+              href="https://github.com/amirrad98/goldflow/tree/main/studies/wingdam/hydro2d"
+              >Mesh &amp; hydraulics ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/water_fields.py"
+              >Survey water fields ↗</a
+            >
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Follow the grains</h3>
+            <p>
+              Advance settling, motion, gravel access, burial, scour and restart
+              across individual or ordered flow windows.
+            </p>
+            <a
+              href="https://github.com/amirrad98/goldflow/tree/main/src/goldflow/particles"
+              >Particle physics ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/sequence.py"
+              >Sequence pipeline ↗</a
+            >
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Test the interpretation</h3>
+            <p>
+              Check ledgers, shared particle identities, spatial agreement,
+              sensitivity and the limits of field evidence.
+            </p>
+            <a
+              href="https://github.com/amirrad98/goldflow/blob/main/VALIDATION.md"
+              >Validation record ↗</a
+            ><a href="https://github.com/amirrad98/goldflow/tree/main/tests"
+              >Scientific &amp; integration tests ↗</a
+            >
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Make the result readable</h3>
+            <p>
+              Produce interactive maps, sections, figures, PDF reports, GIS
+              packages and the recorded replay.
+            </p>
+            <a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/report.py"
+              >PDF report ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/plates.py"
+              >Figures ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/geodata.py"
+              >GIS exports ↗</a
+            ><a
+              href="https://github.com/amirrad98/goldflow/blob/main/studies/wingdam/survey_update/movie.py"
+              >Replay production ↗</a
+            >
+          </article>
+        </div>
+        <aside class="scope">
+          <strong>Read the assumptions with the results.</strong> GoldFlow
+          describes simulated particle transport under stated inputs and
+          hypotheses. Its maps do not establish natural gold grade or commercial
+          potential.
+          <a
+            href="https://github.com/amirrad98/goldflow/blob/main/SCIENTIFIC_METHODS.md"
+            >Methods &amp; limitations ↗</a
+          >
+        </aside>
+      </section>
+      <section class="sharing">
+        <div>
+          <p class="eyebrow">Prepare once. Explore anywhere.</p>
+          <h2>A small handoff for a large experiment.</h2>
+          <p>
+            Share only the display payloads already embedded in your completed
+            reports. Add PDFs, images, video and linked exports when needed. The
+            original results remain unchanged.
+          </p>
+        </div>
+        <div>
+          <code
+            >goldflow results pack --input outputs --output dist/results</code
+          >
+          <p>
+            Add <code>--attachments</code> for companion reports and exports.
+            Unzip a shared bundle before choosing its folder.
+          </p>
+          <a
+            href="https://github.com/amirrad98/goldflow/blob/main/docs/RESULTS.md"
+            >Build a local copy of this website ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>GoldFlow · Local files, open methods.</span
+      ><a href="https://github.com/amirrad98/goldflow"
+        >Explore the repository ↗</a
+      >
+    </footer>
+    <script id="catalogue" type="application/json">
+      /*CATALOG*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

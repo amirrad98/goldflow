@@ -588,7 +588,10 @@ function page(name){
   if(name==="sections")chooseSlice();
 }
 for(const b of $$(".tabs button"))b.onclick=()=>{
-  history.replaceState(null,"","#"+b.dataset.view);page(b.dataset.view);window.scrollTo(0,0);
+  // The results website uses an opaque sandbox, where browser history can be unavailable.
+  try{history.replaceState(null,"","#"+b.dataset.view)}
+  catch(error){if(error.name!=="SecurityError")throw error}
+  page(b.dataset.view);window.scrollTo(0,0);
 };
 window.addEventListener("hashchange",()=>{page(location.hash.slice(1));window.scrollTo(0,0)});
 let resize;

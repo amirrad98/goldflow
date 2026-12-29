@@ -1,0 +1,73 @@
+[
+  {
+    "id": "survey",
+    "filename": "Survey.html",
+    "title": "Survey & three-year sequence",
+    "description": "Compare channel beds, gravel access, flow histories, cross-sections and particle residence.",
+    "template": "studies/wingdam/survey_update/viewer.html",
+    "marker": "/*DATA*/",
+    "variable": "DATA",
+    "scripts": {
+      "/*APPLICATION*/": "studies/wingdam/survey_update/viewer.js",
+      "/*SECTIONS*/": "studies/wingdam/survey_update/sections.js"
+    },
+    "required": [
+      "geometry",
+      "flow",
+      "counts",
+      "motion",
+      "sizes",
+      "members",
+      "evidence"
+    ],
+    "generator": "studies/wingdam/survey_update/viewer.py"
+  },
+  {
+    "id": "persistence",
+    "filename": "Persistence.html",
+    "title": "Flood storage & persistence",
+    "description": "Explore repeated floods, retained populations, sensitivity and conditional bedrock shelter.",
+    "template": "studies/wingdam/scripts/persistence.html",
+    "marker": "/*DATA*/",
+    "variable": null,
+    "scripts": { "/*VIEWER*/": "studies/wingdam/scripts/persistence.js" },
+    "required": ["days", "fields", "scenarios"],
+    "generator": "studies/wingdam/scripts/persistence.py"
+  },
+  {
+    "id": "paths",
+    "filename": "Paths.html",
+    "title": "Individual 2D journeys",
+    "description": "Follow recorded motion through the triangular flow mesh and inspect individual grains.",
+    "template": "studies/wingdam/scripts/paths.html",
+    "marker": "/*DATA*/",
+    "variable": null,
+    "scripts": { "/*VIEWER*/": "studies/wingdam/scripts/paths.js" },
+    "required": ["line", "days", "fields", "points", "examples"],
+    "generator": "studies/wingdam/scripts/paths.py"
+  },
+  {
+    "id": "lightning",
+    "filename": "Lightning_Creek.html",
+    "title": "Lightning Creek study",
+    "description": "Inspect terrain, geological evidence, flow scenarios and the one-hour and four-hour experiments.",
+    "template": "studies/wingdam/scripts/study.html",
+    "marker": "/*DATA*/null",
+    "variable": "D",
+    "scripts": {},
+    "required": ["bounds", "network", "cases"],
+    "generator": "studies/wingdam/scripts/brief.py"
+  },
+  {
+    "id": "experiment",
+    "filename": "viewer.html",
+    "title": "Experiment workbench",
+    "description": "Replay flow scenarios, particle sizes, accumulation, bed shear and contextual layers.",
+    "template": "src/goldflow/visualization/viewer.html",
+    "marker": "__PAYLOAD__",
+    "variable": "D",
+    "scripts": {},
+    "required": ["cases", "box", "start", "end", "image", "project"],
+    "generator": "src/goldflow/visualization/__init__.py"
+  }
+]

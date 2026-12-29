@@ -26,7 +26,7 @@ goldflow = "goldflow.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-goldflow = ["visualization/*.html", "*.yaml"]
+goldflow = ["visualization/*.html", "*.yaml", "results/*.json", "results/web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,5 +1,15 @@
 # GoldFlow
 
+## Results website and source pipelines
+
+[Open the results website](https://amirrad98.github.io/goldflow/) · [View and share local results](docs/RESULTS.md) · [Follow the pipelines and features](docs/PIPELINES.md)
+
+Choose a completed results folder to load the interactive maps, playback, comparisons and cross-sections. Files stay on your computer. The website includes the original viewer logic and links to the code that generates reports, figures, GIS exports and video. It needs no Python installation to view results.
+
+Create a compact viewing bundle from existing reports with `goldflow results pack --input outputs --output dist/results`. Add `--attachments` to include companion reports and exports. Build an offline copy of the website with `PYTHONPATH=src python3 -m goldflow.results site --source . --output dist/website`.
+
+Generated `outputs/` links below refer to local result files. Open those products through the website after selecting your folder; the GitHub repository supplies the source and prepared study inputs. See the [results guide](docs/RESULTS.md) for viewing, sharing and scientific reproduction requirements.
+
 ## Survey update for Lightning Creek at Wingdam
 
 [Explore the three-year sequence](outputs/wingdam_surveys/Survey.html#sequence) · [Compare channel beds](outputs/wingdam_surveys/Survey.html#beds) · [Inspect cross-sections](outputs/wingdam_surveys/Survey.html#sections) · [Watch the replay](outputs/wingdam_surveys/Replay.mp4) · [Read the report](outputs/wingdam_surveys/Survey.pdf) · [Check measurements and assumptions](studies/wingdam/survey_update/README.md) · [Numerical comparisons](outputs/wingdam_surveys/tables/focus.csv)

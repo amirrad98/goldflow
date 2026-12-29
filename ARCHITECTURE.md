@@ -1,5 +1,11 @@
 # GoldFlow architecture
 
+## Source-only results website
+
+`goldflow.results` separates completed display payloads from the viewer code. A standard-library build compiles the five canonical HTML/JavaScript templates into a portable website, without reading any result directory. The browser accepts a local output folder or a versioned manifest with gzip JSON payloads, parses data without evaluating imported report scripts, and renders the canonical template in a sandboxed frame. Companion reports and exports remain separate local files. Existing scientific generators retain their standalone HTML output.
+
+The optional `goldflow results pack` command extracts the exact display payloads from completed HTML reports. It does not rerun models or read raw numerical archives. See [the results contract](docs/RESULTS.md) and [pipeline map](docs/PIPELINES.md). Full-precision simulation records remain necessary for independent analysis and scientific reproduction.
+
 ## Survey inputs and model comparisons in 0.3
 
 The [survey study](studies/wingdam/survey_update/README.md) keeps all site coordinates, source records, dates, interpretation choices and solver settings outside the library. It can rerun the 0.2 model and use its prepared water fields. The new interfaces are optional.

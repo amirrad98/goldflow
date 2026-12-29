@@ -11,3 +11,6 @@ data/metadata/
 build/
 dist/
 .streamlit/secrets.toml
+_site/
+output/playwright/
+.playwright-cli/

@@ -1,5 +1,11 @@
 # GoldFlow verification record
 
+## Portable results website
+
+The results-website update passed **135 tests**. Eight new checks cover extraction of all five viewer payload formats, lossless bundle round trips, companion selection, incomplete inputs, path boundaries and compilation from canonical templates. The six current report payloads were also compared against the original HTML exports and matched exactly after gzip decompression and JSON parsing.
+
+The [offline browser check](tests/browser/check_results_site.py) loaded all six current reports in Chrome without HTTP requests. It exercised survey tabs and day selection, flood tabs, recorded journeys, both Plotly companions, original HTML import, an incomplete bundle and a 390-pixel-wide layout. The survey navigation now tolerates unavailable browser history inside a sandbox. These checks verify presentation and transport of existing results; no scientific computation or field-validation claim was added. The standard-library website build does not read the output or raw-data directories.
+
 **Scope.** These tests check the equations as implemented, units, numerical behavior and software integration. The engineering tests establish implementation accuracy. No field tracer recoveries or grade measurements were used to validate particle outcomes. The synthetic channels, contacts and survey cannot establish predictive skill.
 
 ## GoldFlow 0.3 field evidence and transport tests
